@@ -6,28 +6,116 @@ const BOOKS_CACHE = "gami-books";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
-  "./Math_with_Gami.html",
+  "./room.html",
+  "./you.html",
   "./manifest.json",
   "./pwa-icon-512-modified.png",
-  "./lib/pdf.min.js",
-  "./lib/pdf.worker.min.js",
+  "./assets/dance.webp",
   "./assets/face_icon.png",
   "./assets/jump.webp",
-  "./assets/think.webp",
-  "./assets/ok.webp",
-  "./assets/wave.webp",
-  "./assets/point.webp",
-  "./assets/dance.webp",
   "./assets/levitate.webp",
   "./assets/nice.webp",
+  "./assets/ok.webp",
+  "./assets/point.webp",
   "./assets/sit.webp",
   "./assets/stretch.webp",
   "./assets/tear.webp",
-  "https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js",
+  "./assets/think.webp",
+  "./assets/wave.webp",
+  "./css/reader.css",
+  "./css/site.css",
+  "./data/books.js",
+  "./data/old-map.js",
+  "./data/steps-1.js",
+  "./data/steps-2.js",
+  "./data/steps-3.js",
+  "./data/steps-4.js",
+  "./data/stones.js",
+  "./js/boot.js",
+  "./js/gami-talk.js",
+  "./js/home.js",
+  "./js/lzstring.js",
+  "./js/offline.js",
+  "./js/reader.js",
+  "./js/room.js",
+  "./js/save.js",
+  "./js/store.js",
+  "./js/sync.js",
+  "./js/topic.js",
+  "./js/ui.js",
+  "./js/you.js",
+  "./lib/pdf.min.js",
+  "./lib/pdf.worker.min.js",
+  "./animations/gami_t.png",
+  "./topics/arithmetic.html",
+  "./topics/pre-algebra.html",
+  "./topics/school-algebra.html",
+  "./topics/school-geometry.html",
+  "./topics/basic-probability.html",
+  "./topics/trigonometry.html",
+  "./topics/precalculus.html",
+  "./topics/calculus.html",
+  "./topics/linear-algebra.html",
+  "./topics/reading-and-writing-proofs.html",
+  "./topics/statistics.html",
+  "./topics/game-theory.html",
+  "./topics/enumerative-combinatorics.html",
+  "./topics/elementary-number-theory.html",
+  "./topics/set-theory.html",
+  "./topics/algorithms.html",
+  "./topics/graph-theory.html",
+  "./topics/multivariable-calculus.html",
+  "./topics/differential-equations.html",
+  "./topics/probability-theory.html",
+  "./topics/group-theory.html",
+  "./topics/mathematical-logic.html",
+  "./topics/cryptography.html",
+  "./topics/real-analysis.html",
+  "./topics/partial-differential-equations.html",
+  "./topics/numerical-analysis.html",
+  "./topics/markov-chains.html",
+  "./topics/rings-and-fields.html",
+  "./topics/point-set-topology.html",
+  "./topics/measure-theory.html",
+  "./topics/complex-analysis.html",
+  "./topics/fourier-analysis.html",
+  "./topics/galois-theory.html",
+  "./topics/differential-geometry.html",
+  "./topics/optimization.html",
+  "./topics/information-theory.html",
+  "./topics/computability-and-complexity.html",
+  "./topics/non-euclidean-geometry.html",
+  "./topics/dynamical-systems.html",
+  "./topics/representation-theory.html",
+  "./topics/commutative-algebra.html",
+  "./topics/functional-analysis.html",
+  "./topics/smooth-manifolds.html",
+  "./topics/algebraic-number-theory.html",
+  "./topics/algebraic-topology.html",
+  "./topics/lie-groups.html",
+  "./topics/algebraic-geometry.html",
+  "./topics/analytic-number-theory.html",
+  "./topics/brownian-motion.html",
+  "./topics/stochastic-calculus.html",
+  "./topics/riemannian-geometry.html",
+  "./topics/modern-pdes.html",
+  "./topics/ergodic-theory.html",
+  "./topics/elliptic-curves.html",
+  "./topics/category-theory.html",
+  "./topics/model-theory-and-forcing.html",
+  "./topics/machine-learning.html",
   "https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css",
   "https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js",
   "https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
 ];
+
+// A host may answer room.html with a redirect to /room. A redirected answer can't be
+// replayed for a page later, so store a plain copy of what arrived.
+async function keep(cache, url) {
+  const res = await fetch(url, { cache: "no-cache" });
+  if (!res.ok) return;
+  await cache.put(url, res.redirected ? new Response(await res.blob(), { headers: res.headers }) : res);
+}
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -35,7 +123,7 @@ self.addEventListener("install", (event) => {
       // addAll fails atomically if any single asset fails; cache each
       // individually so one miss (e.g. running from a different filename
       // locally) doesn't kill offline support for everything else.
-      return Promise.allSettled(ASSETS_TO_CACHE.map((url) => cache.add(url)));
+      return Promise.allSettled(ASSETS_TO_CACHE.map((url) => keep(cache, url)));
     }).then(() => self.skipWaiting())
   );
 });
@@ -132,15 +220,12 @@ self.addEventListener("fetch", (event) => {
           }
           // If the exact request isn't in cache and it's a page load, try the root files
           if (event.request.mode === "navigate" || event.request.destination === "document") {
-            return caches.match("./").then(res1 => {
-              if (res1) return res1;
-              return caches.match("./index.html").then(res2 => {
-                if (res2) return res2;
-                return caches.match("./Math_with_Gami.html").then(res3 => {
-                  return res3 || Response.error();
-                });
-              });
-            });
+            const url = new URL(event.request.url);
+            const page = url.origin + url.pathname;
+            return caches.match(page)
+              .then((r) => r || caches.match(page.replace(/\/$/, "") + ".html"))
+              .then((r) => r || caches.match("./index.html"))
+              .then((r) => r || Response.error());
           }
           return Response.error();
         });

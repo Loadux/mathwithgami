@@ -1,1 +1,14 @@
-.git
+_archive
+pdfs/_unused
+diagram_fix
+.claude
+.assetsignore
+worker.js
+wrangler.toml
+make-pages.js
+desktop.ini
+*.md
+*.txt
+animations/*.mp4
+animations/positions.png
+pdfs/_compress_me

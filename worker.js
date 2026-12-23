@@ -7,8 +7,12 @@
 // generate at pairing. Nothing is written until a pair exists, so solo
 // users never touch KV at all.
 //
-// TTL is 30 days, refreshed on every write. An active group never expires;
-// an abandoned one deletes itself and we run no cleanup.
+// TTL is 30 days, refreshed on every write. An active pair never expires; an
+// abandoned one deletes itself and we run no cleanup.
+//
+// A 404 therefore has two causes - expired, or the partner unsynced and the
+// tombstone was missed - and the client tells them apart by how long it has been
+// since its own last successful sync. It does not guess.
 
 const TTL = 60 * 60 * 24 * 30;      // 30 days
 const MAX_BYTES = 2 * 1024 * 1024;  // generous: heaviest realistic save is ~41 KB
@@ -48,9 +52,9 @@ export default {
     if (request.method === "GET") {
       const rec = await env.SYNC.get(groupId);
       if (rec === null) {
-        // expired or never existed: the client treats this as "sync ended,
-        // keep local data, clear the pairing"
-        return json({ error: "expired" }, 404);
+        // expired, never existed, or the partner unsynced and deleted it. The
+        // client keeps its local data and clears the pairing either way.
+        return json({ error: "gone" }, 404);
       }
       return new Response(rec, {
         headers: { "Content-Type": "application/json", ...cors }
@@ -66,25 +70,25 @@ export default {
       try { incoming = JSON.parse(body); }
       catch { return json({ error: "not json" }, 400); }
 
-      // Optimistic concurrency: the client sends the version it last read.
-      // If the stored version moved on, someone else wrote first and the
+      // Optimistic concurrency: the client sends the token it last read.
+      // If the stored token changed, someone else wrote first and the
       // client must re-read and resolve before overwriting.
       const existingRaw = await env.SYNC.get(groupId);
       if (existingRaw) {
         const existing = JSON.parse(existingRaw);
         const expected = request.headers.get("If-Match");
-        if (expected !== null && String(existing.version) !== expected) {
+        if (expected !== null && String(existing.rev) !== expected) {
           return json({ error: "conflict", current: existing }, 409);
         }
-        incoming.version = (existing.version || 0) + 1;
-      } else {
-        incoming.version = 1;
       }
+      // A fresh opaque token on every write. Nothing reads it but the
+      // If-Match check, so it only has to differ from what came before.
+      incoming.rev = crypto.randomUUID();
 
       incoming.lastModified = Date.now();
       // writing refreshes the 30 day window
       await env.SYNC.put(groupId, JSON.stringify(incoming), { expirationTtl: TTL });
-      return json({ ok: true, version: incoming.version, lastModified: incoming.lastModified });
+      return json({ ok: true, rev: incoming.rev, lastModified: incoming.lastModified });
     }
 
     // ---- teardown ------------------------------------------------------

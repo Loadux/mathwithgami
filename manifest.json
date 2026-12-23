@@ -2,17 +2,25 @@
   "id": "/",
   "name": "Math with Gami",
   "short_name": "Math with Gami",
-  "description": "An interactive map of mathematics: 152 stones covering school arithmetic through the frontier, each with a lesson, paper-first practice, a rigorous treatment, and a full-depth textbook.",
+  "description": "A path through mathematics, from counting to Galois theory: 44 topics, each with one good free book, short steps, and problems to work on paper.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui", "browser"],
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
   "orientation": "any",
   "background_color": "#f2f2f2",
   "theme_color": "#f2f2f2",
   "lang": "en",
   "dir": "ltr",
-  "categories": ["education", "books", "productivity"],
+  "categories": [
+    "education",
+    "books",
+    "productivity"
+  ],
   "prefer_related_applications": false,
   "icons": [
     {

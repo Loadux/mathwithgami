@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You · Math with Gami</title>
+<meta name="description" content="Your progress, your notes and your settings. All of it stays in your browser.">
+<meta property="og:title" content="You · Math with Gami">
+<meta property="og:description" content="Your progress, your notes and your settings. All of it stays in your browser.">
+<meta name="theme-color" content="#f7f9fb">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/face_icon.png">
+<link rel="apple-touch-icon" href="pwa-icon-512-modified.png">
+<script src="js/boot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Comic+Neue:wght@400;700&family=Fira+Sans:wght@400;600;700&family=Lora:wght@400;600;700&family=Noto+Sans:wght@400;600;700&family=Shantell+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script defer src="data/stones.js"></script>
+<script defer src="data/steps-1.js"></script>
+<script defer src="data/steps-2.js"></script>
+<script defer src="data/steps-3.js"></script>
+<script defer src="data/steps-4.js"></script>
+<script defer src="data/books.js"></script>
+<script defer src="js/store.js"></script>
+<script defer src="js/ui.js"></script>
+<script defer src="js/sync.js"></script>
+<script defer src="data/old-map.js"></script>
+<script defer src="js/lzstring.js"></script>
+<script defer src="js/save.js"></script>
+<script defer src="js/offline.js"></script>
+<script defer src="js/you.js"></script>
+</head>
+<body data-page="you">
+<header id="top"></header>
+<main><div class="you">
+<h1>You</h1>
+<section><div class="three" id="levels"></div></section>
+<section id="fire" hidden><h2>In the fire</h2><div id="burning"></div></section>
+<section id="again"><h2>Worth another go</h2><div id="due"></div></section>
+<section><h2>Your notes</h2><div id="notes"></div></section>
+<section><h2>How it reads</h2><div class="set">
+<label>Text size <input type="range" id="size" min="85" max="150" step="5"></label>
+<label>Font <select id="font"><option value="default">Atkinson Hyperlegible</option><option value="verdana">Noto Sans</option><option value="georgia">Lora, with serifs</option><option value="trebuchet">Fira Sans</option><option value="easyread">Comic Neue</option></select></label>
+</div></section>
+<section><h2>Two devices</h2>
+<div id="sync-idle"><p>Keep a phone and a computer in step. Type each device’s code into the other. No account needed.</p>
+<p>This device’s code: <span class="sync-code" id="sync-mycode"></span></p>
+<div class="row"><input id="sync-input" aria-label="The other device’s code" placeholder="The other code" autocomplete="off" autocapitalize="characters"><button type="button" class="btn" id="sync-pair">Pair</button></div><p class="sync-msg" id="sync-msg" role="status"></p></div>
+<div id="sync-wait" style="display:none"><p>Now type <span class="sync-code" id="sync-wait-me"></span> into the other device and press Pair there. Then come back and press Check.</p>
+<div class="row"><button type="button" class="btn go" id="sync-check">Check</button><button type="button" class="linkish" id="sync-cancel">Cancel</button></div><p class="sync-msg" id="sync-msg3" role="status"></p></div>
+<div id="sync-live" style="display:none"><p>Paired. Last synced: <span id="sync-when"></span>.</p>
+<div class="row"><button type="button" class="btn" id="sync-now">Sync now</button><button type="button" class="linkish" id="sync-off">Stop syncing</button></div><p class="sync-msg" id="sync-msg2" role="status"></p></div>
+</section>
+<section id="ud-books-sec" style="display:none"><h2>Saved books (<span id="ob-count">0</span>)</h2><p id="ob-meta"></p><div class="ob-meter"><div id="ob-meter-fill" class="ob-meter-fill"></div></div><div id="ob-list"></div><p><button type="button" class="linkish" id="ob-clear">Remove them all</button></p></section>
+<section id="install" hidden><h2>Keep it on your device</h2><p>Install the site as an app and you can save books to read without internet.</p><button type="button" class="btn">Install</button></section>
+<section><h2>Backup</h2><p>Everything lives in this browser and nowhere else. Clear the browser’s data and it goes too, so keep a copy.</p>
+<div class="row"><button type="button" class="btn" id="copy">Copy a save link</button><button type="button" class="btn" id="paste">Load from a link</button><button type="button" class="btn" id="tofile">Save to a file</button><button type="button" class="btn" id="fromfile">Load from a file</button></div>
+<input type="file" id="file" accept=".json,application/json" hidden><p class="sync-msg" id="told" role="status"></p>
+<p><button type="button" class="linkish" id="erase">Erase everything in this browser</button></p></section>
+</div></main>
+<div class="sync-choice" id="sync-choice"><div class="sync-choice-in"><h3>Two devices, two sets of progress</h3><p id="sync-choice-p">Pick the one to keep. Both devices will use it, and the other is discarded.</p>
+<button type="button" class="sync-opt" id="sync-take-cloud"><b>The other device</b><span id="sync-cloud-when"></span></button><button type="button" class="sync-opt" id="sync-take-local"><b>This device</b><span id="sync-local-when"></span></button></div></div>
+</body>
+</html>
