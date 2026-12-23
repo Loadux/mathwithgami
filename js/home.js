@@ -125,11 +125,12 @@
       lines.forEach(function (t, i) { node('text', { y: lines.length === 1 ? 5 : -4 + i * 17.5 }, g).textContent = t; });
       if (st === 'got') node('path', { d: 'M' + (W - 13) + ' ' + (-H + 1) + ' l6 8 l13 -17', 'class': 'tick' }, g);
       if (s.id === goal) node('path', { d: 'M' + (-W + 10) + ' ' + (-H + 4) + ' v-30 l24 8 l-24 9', 'class': 'flag' }, g);
-      if (s.id === nxt) node('image', { href: SITE + 'animations/gami_t.png', x: -25, y: -H - 48, width: 50, height: 51, 'class': 'gami-svg' }, g);
     });
+    MapGami.place({ svg: svg, grad: grad, tall: tall, at: at, W: W, H: H, next: nxt });
     if (sel) light(sel);
   }
   function light(id) {
+    MapGami.look(id);
     document.querySelectorAll('#v-map .edge').forEach(function (e) { e.classList.toggle('on', !!id && (e.dataset.a === id || e.dataset.b === id)); });
     document.querySelectorAll('#v-map .stone').forEach(function (g) { g.classList.toggle('sel', g.dataset.id === id); });
   }
@@ -165,9 +166,9 @@
       if (act === 'known') { Store.setKnown([id], st !== 'known'); refresh(); open(id); }
     };
   }
-  function shut() {
+  function shut(stay) {                                  /* stay: leave the focus where the click put it */
     var id = sel; sel = null; panel.hidden = true; light(null);
-    var g = id && stoneAt(id); if (g && g.getClientRects().length) g.focus({ preventScroll: true });
+    var g = stay !== true && id && stoneAt(id); if (g && g.getClientRects().length) g.focus({ preventScroll: true });
   }
 
   /* ---- the path, as a list ---- */
@@ -280,10 +281,17 @@
     document.getElementById('t-map').onclick = function () { view('map'); };
     document.getElementById('t-path').onclick = function () { view('path'); };
     [svg, grad].forEach(function (svg) {
-    svg.addEventListener('click', function (e) { var g = e.target.closest('.stone'); if (g) open(g.dataset.id); else if (sel) shut(); });
+    svg.addEventListener('click', function (e) { var g = e.target.closest('.stone'); if (g) open(g.dataset.id); });
     svg.addEventListener('keydown', function (e) { var g = e.target.closest('.stone'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(g.dataset.id); panel.querySelector('.go').focus(); } });
     svg.addEventListener('mouseover', function (e) { var g = e.target.closest('.stone'); if (!sel) light(g ? g.dataset.id : null); });
     });
+    /* a click anywhere outside the panel closes it. A stone opens its own instead, and dragging out of the panel to select text is not a click outside. */
+    var inside = false;
+    document.addEventListener('mousedown', function (e) { inside = panel.contains(e.target); }, true);
+    document.addEventListener('click', function (e) {
+      var from = inside; inside = false;
+      if (!panel.hidden && !from && !panel.contains(e.target) && !(e.target.closest && e.target.closest('.stone'))) shut(true);
+    }, true);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) shut(); });
     refresh();
     /* links from the old site look like #calculus, #something/calculus or #gami */

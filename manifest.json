@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Math with Gami",
   "short_name": "Math with Gami",
-  "description": "A path through mathematics, from counting to Galois theory: 44 topics, each with one good free book, short steps, and problems to work on paper.",
+  "description": "Learn mathematics step by step on a map of 57 topics, from counting to graduate level. Free books, short steps and problems with solutions.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -12,8 +12,8 @@
     "browser"
   ],
   "orientation": "any",
-  "background_color": "#f2f2f2",
-  "theme_color": "#f2f2f2",
+  "background_color": "#15181d",
+  "theme_color": "#15181d",
   "lang": "en",
   "dir": "ltr",
   "categories": [
@@ -24,10 +24,34 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "./pwa-icon-512-modified.png",
+      "src": "./assets/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/app-256.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/opening.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "./assets/app-mask-432.png",
+      "sizes": "432x432",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./assets/opening-mask.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

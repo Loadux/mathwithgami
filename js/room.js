@@ -23,8 +23,8 @@ function gotoNode(id) { location.href = UI.topicUrl(id); }
 
   /* The room has two arrangements of the same things: wide, after the sketch, and upright for narrow
      screens, where the shield hangs above a low hearth and Gami sits in front. Nothing ever slides. */
-  var WIDE = { box: '0 0 1200 584', floor: [[0, 500, 380, 506], [462, 505, 830, 503], [826, 504, 1200, 508]], crest: '', clock: '', hearth: '', pot: '', potAt: [0, 0, 1], walk: [30, 1170, 520, 556], gami: [622, 572, 246], crests: [[128, 250], [320, 250], [222, 390], [224, 292]], under: 80 };
-  var TALL = { box: '-9 -7 449 499', floor: [[0, 420, 236, 422]], crest: 'translate(224 -34) scale(.52)', clock: 'translate(-277 5) scale(.64)', hearth: 'translate(-213 137) scale(.56)', low: true, pot: 'translate(-359 -43) scale(.95)', potAt: [-359, -43, .95], walk: [8, 424, 438, 476], gami: [215.5, 482, 186], crests: [[125, 227], [326, 227], [225, 362], [225, 268]], under: 83, mantel: 'M238 233 L446 231 L446 242 L240 243 Z' };
+  var WIDE = { box: '0 0 1200 584', floor: [[0, 500, 380, 506], [462, 505, 830, 503], [826, 504, 1200, 508]], crest: '', clock: '', hearth: '', pot: '', potAt: [0, 0, 1], walk: [30, 1170, 520, 556], gami: [622, 572, 246], roam: [225, 790], fire: [1014, 440], face: [622, 150], crests: [[128, 250], [320, 250], [222, 390], [224, 292]], under: 80 };
+  var TALL = { box: '-9 -7 449 499', floor: [[0, 420, 236, 422]], crest: 'translate(224 -34) scale(.52)', clock: 'translate(-277 5) scale(.64)', hearth: 'translate(-213 137) scale(.56)', low: true, pot: 'translate(-359 -43) scale(.95)', potAt: [-359, -43, .95], walk: [8, 424, 438, 476], gami: [215.5, 482, 186], roam: [105, 330], fire: [355, 372], face: [121, 100], crests: [[125, 227], [326, 227], [225, 362], [225, 268]], under: 83, mantel: 'M238 233 L446 231 L446 242 L240 243 Z' };
   var L = WIDE;
 
   /* ---- a hand that is not quite steady ---- */
@@ -178,19 +178,21 @@ function gotoNode(id) { location.href = UI.topicUrl(id); }
   }
   function aim(d) { d.tx = Math.max(L.walk[0], Math.min(L.walk[1], d.x + between(-1, 1) * (L.walk[1] - L.walk[0]) * .55)); d.ty = between(L.walk[2], L.walk[3]); }
   function put(d) {
+    if (d.dimo) return putDimo(d);
     var a = d.moving ? Math.sin(d.step) * 3.4 : 0, up = d.moving ? Math.abs(Math.sin(d.step)) * 1.6 : 0;
-    d.el.setAttribute('transform', 'translate(' + d.x.toFixed(1) + ' ' + d.y.toFixed(1) + ') scale(' + (d.face * d.size).toFixed(2) + ' ' + d.size.toFixed(2) + ')');
+    d.el.setAttribute('transform', 'translate(' + d.x.toFixed(1) + ' ' + (d.y - (d.up || 0)).toFixed(1) + ') scale(' + (d.face * d.size).toFixed(2) + ' ' + d.size.toFixed(2) + ')');
     d.el.setAttribute('opacity', d.show.toFixed(2));
     d.legs.setAttribute('d', d.fall ? 'M-2.5 -7 L-4 -2 M2.5 -7 L4 -2' : 'M-2.5 -7 L' + (-2.5 + a).toFixed(1) + ' 0 M2.5 -7 L' + (2.5 - a).toFixed(1) + ' 0');
     d.bod.setAttribute('transform', 'translate(0 ' + (-up).toFixed(1) + ')');
   }
   function many() { return [0, 0, 0, 1, 3, 5, 8][window.__plantState().phase]; }
   function settle(svg) {
-    svg.querySelector('#dots').innerHTML = svg.querySelector('#dots-near').innerHTML = ''; dots = [];
+    svg.querySelector('#dots').innerHTML = svg.querySelector('#dots-near').innerHTML = svg.querySelector('#dots-top').innerHTML = ''; dots = [];
     var n = many(), out = still.matches ? n : n - 1;
     /* most are already up and about; the last one is still to come */
     for (var i = 0; i < out; i++) { var d = dot(L.walk[0] + (L.walk[1] - L.walk[0]) * (i + between(.2, .8)) / out, between(L.walk[2], L.walk[3])); put(d); }
     due = 3; if (n && !still.matches && !running) { running = true; before = performance.now(); requestAnimationFrame(frame); }
+    dimoHome();
   }
   function hatch() {
     var i = turn++ % sacs.length, el = svg.querySelectorAll('.sac')[i], from = sacs[i], home = L;
@@ -207,8 +209,9 @@ function gotoNode(id) { location.href = UI.topicUrl(id); }
     if (still.matches || !many()) { running = false; return; }
     due -= dt; if (due <= 0) { due = between(7, 13); if (dots.length < many()) hatch(); }
     dots = dots.filter(function (d) {
-      d.moving = false;
-      if (d.fall) { d.fall += dt * 260; d.y += d.fall * dt; if (d.y >= d.ground) { d.y = d.ground; d.fall = d.fall > 70 ? -d.fall * .3 : 0; if (d.fall > -20) d.fall = 0; } }
+      d.moving = false; if (d.ride) return true;
+      cheer(d, dt);
+      if (d.fall) { d.fall = d.fall + dt * 260 || .1; d.y += d.fall * dt; if (d.y >= d.ground) { d.y = d.ground; d.fall = d.fall > 70 ? -d.fall * .3 : 0; if (d.fall > -20) d.fall = 0; } }
       else if (d.wait > 0) { d.wait -= dt; if (Math.random() < dt * .5) d.face *= -1; }
       else {
         d.life -= dt; if (d.life < 0) { d.tx = potX(); d.ty = L.walk[3]; }
@@ -260,39 +263,229 @@ function gotoNode(id) { location.href = UI.topicUrl(id); }
     document.getElementById('clock-t').textContent = 'It is ' + key.replace(/:(\d)$/, ':0$1');
   }
 
-  /* ---- Gami moving: [width, height, left, right, feet, milliseconds] measured from each drawing ---- */
-  var MOVES = {
-    dance: [600, 465, 103, 520, 442, 2400],
-    jump: [600, 465, 75, 518, 414, 1636],
-    levitate: [487, 514, 78, 397, 499, 3996],
-    nice: [600, 465, 91, 552, 447, 2324],
-    ok: [600, 465, 84, 534, 465, 2698],
-    point: [600, 465, 68, 516, 414, 2982],
-    sit: [600, 465, 70, 558, 433, 3700],
-    stretch: [600, 465, 102, 516, 456, 2109],
-    tear: [600, 465, 96, 544, 465, 3154],
-    think: [600, 465, 92, 540, 465, 4686],
-    wave: [600, 465, 96, 544, 407, 3550]
-  };
-  var STILL = [185, 188, 24, 154, 141, 0], img, timer;
+  var img, timer;
   function pose(name) {
-    var m = name ? MOVES[name] : STILL, k = L.gami[2] / (m[3] - m[2]);
+    img.style.display = name ? '' : 'none'; rig.show.style.display = name ? 'none' : '';
+    if (!name) return drawGami();
+    var m = Gami.MOVES[name], k = L.gami[2] / (m[3] - m[2]);
     img.setAttribute('width', m[0] * k); img.setAttribute('height', m[1] * k);
-    img.setAttribute('x', L.gami[0] - (m[2] + m[3]) / 2 * k); img.setAttribute('y', L.gami[1] - m[4] * k);
-    img.setAttribute('href', SITE + (name ? 'assets/' + name + '.webp' : 'animations/gami_t.png'));
+    img.setAttribute('x', here() - (m[2] + m[3]) / 2 * k); img.setAttribute('y', L.gami[1] - m[4] * k);
+    img.setAttribute('href', SITE + 'assets/' + name + '.webp');
   }
   var busy = 0;
   function move(name) {
-    if (!MOVES[name] || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var ms = Math.max(1500, MOVES[name][5] || 2500);
-    clearTimeout(timer); pose(name); busy = Date.now() + ms; timer = setTimeout(function () { pose(); }, ms);
+    if (!Gami.MOVES[name] || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var ms = Math.max(1500, Gami.MOVES[name][5] || 2500);
+    rest(); clearTimeout(timer); pose(name); busy = Date.now() + ms; timer = setTimeout(function () { pose(); }, ms);
   }
-  /* Left alone, he finds something to do. About two times in three, and the last few are rare. */
-  var IDLE = [['think', .08], ['ok', .08], ['jump', .08], ['sit', .08], ['stretch', .08], ['wave', .08], ['dance', .04], ['nice', .04], ['point', .04], ['levitate', .02], ['tear', .02]];
-  function idle() {
-    if (document.hidden || Date.now() < busy) return;
-    var r = Math.random();
-    for (var i = 0; i < IDLE.length; i++) if ((r -= IDLE[i][1]) < 0) return move(IDLE[i][0]);
+
+  /* Gami, moving by himself: his pieces and how they hang together are in gami.js, shared with the map. */
+  var MID = Gami.MID, SOLE = Gami.SOLE, SPEED = 170, SWING = .24, ARMS = Gami.arms(), deg = Gami.deg;
+  var me = { x: 0, by: 0, tilt: 0, ex: 0, ey: 0, blink: 3, t: 0, walk: 0, todo: [], look: null, glance: 0, pause: 2 }, rig = {}, last2 = 0, tip = function () {};
+  function K() { return L.gami[2] / 448; }
+  function toRoom(x, y) { return [L.gami[0] + (x - MID) * K(), L.gami[1] + (y - SOLE) * K()]; }
+  function toArt(x, y) { return [(x - L.gami[0]) / K() + MID, (y - L.gami[1]) / K() + SOLE]; }
+  function here() { return L.gami[0] + me.x * K(); }
+  function ease(dt, k) { return 1 - Math.exp(-dt * k); }
+  function body(p) { return Gami.body(me, p); }
+  function drawGami() { Gami.draw(rig, me, ARMS, 'translate(' + L.gami[0] + ' ' + L.gami[1] + ') scale(' + K().toFixed(4) + ')'); }
+  function rest() {
+    me.todo = []; me.pause = between(1.2, 2.5); me.look = null; me.by = me.tilt = me.ex = me.ey = me.walk = 0;
+    ARMS.forEach(function (m) { m.x = m.h[0] + me.x; m.y = m.h[1]; m.t = 1; m.bend = 1; m.to = m.arc = m.down = null; m.set = false; });
+    me.sit = 0; creatures().forEach(function (d) { if (d.ride) letGo(d); d.hide = false; });
+  }
+  /* off his head and down his back: behind him all the way, so there is no moment where it changes places */
+  function letGo(d) { d.ride = null; d.up = 0; d.fall = -80; d.ground = between(L.walk[2], L.walk[3]); d.wait = 1; svg.querySelector('#dots').appendChild(d.el); }
+  /* things to do, one after another; each is called with the time step until it says it is done */
+  function walkTo(x) {
+    x = Math.max(L.roam[0], Math.min(L.roam[1], x)); var to = (x - L.gami[0]) / K();
+    return function (dt) {
+      var far = to - me.x, go = Math.min(Math.abs(far), SPEED * dt) * (far < 0 ? -1 : 1);
+      me.x += go; me.walk = Math.abs(far) > 1 ? (far < 0 ? -1 : 1) : 0; me.look = me.walk ? [here() + me.walk * 200, L.gami[1] - 90] : null; tip();
+      return !me.walk && ARMS.every(function (m) { return m.t >= 1 && Math.abs(m.x - me.x - m.h[0]) < 3; });
+    };
+  }
+  /* A hand goes up, and comes down, by way of straight out to the side. An arm has its elbow above the hand when
+     the hand is down and below it when the hand is up, and only a straight arm can change from one to the other.
+     Angles are from the shoulder, outwards and up. */
+  function polar(m, x, y) { var S = body(m.s), o = -m.side * (x - S[0]), u = S[1] - y; return [Math.atan2(u, o), Math.hypot(o, u)]; }
+  function along(m, from, to, u) {
+    var e = u * u * (3 - 2 * u), full = m.up + m.low - .35, S = body(m.s), k = e < .5 ? e * 2 : e * 2 - 1, p = e < .5 ? from : [0, full], q = e < .5 ? [0, full] : to;
+    var a = p[0] + (q[0] - p[0]) * k, l = Math.min(full, p[1] + (q[1] - p[1]) * k); return [S[0] - m.side * Math.cos(a) * l, S[1] - Math.sin(a) * l, e < .5];
+  }
+  function raise(m, dt, sec, x, y) {                    /* call every step while the hand is up; true once it is there */
+    if (!m.arc) { m.arc = polar(m, m.x, m.y); m.arc.u = 0; }
+    m.arc.u = Math.min(1, m.arc.u + dt / sec); var p = along(m, m.arc, polar(m, x, y), m.arc.u);
+    m.to = [p[0], p[1]]; m.bend = p[2] ? 1 : -1; m.set = true; return m.arc.u === 1;
+  }
+  function drop(m) { m.to = null; m.set = false; m.arc = null; }
+  /* what he has picked up settles into the hand instead of jumping to it */
+  function carry(m, d, dt, low) {
+    var p = toRoom(m.at[0], m.at[1]); if (!d.off) d.off = [d.x - p[0], d.y - p[1]];
+    var e = ease(dt, 7); d.off[0] += -d.off[0] * e; d.off[1] += (low - d.off[1]) * e; d.x = p[0] + d.off[0]; d.y = p[1] + d.off[1]; put(d);
+  }
+  function hold(sec, fn) { var t = 0; return function (dt) { t += dt; if (fn) fn(t, dt); return t >= sec; }; }
+  function free() { return creatures().filter(function (d) { return !d.hide && !(d.fold < 1) && !d.ride && !d.fall && d.life > 12 && d.el.parentNode.id === 'dots' && d.x > L.roam[0] - 60 && d.x < L.roam[1] + 60; }); }
+  /* go and stand so that this creature is by one of his hands */
+  function visit(d, then) {
+    var i = d.x > here() ? 1 : 0, reach = (ARMS[i].h[0] - MID) * K(); if (d.x - reach < L.roam[0]) i = 0; if (d.x - reach > L.roam[1]) i = 1;
+    d.wait = 14; me.look = d; me.todo.push(walkTo(d.x - (ARMS[i].h[0] - MID) * K()), function (dt) { me.look = d; return then(ARMS[i], dt); });
+  }
+  function touch(m, d) { var p = toArt(d.x, d.y - 24 * d.size); m.to = p; return Math.hypot(m.x - p[0], m.y - p[1]) < 14; }
+  /* a free place on his head, on the side of the hand that is lifting */
+  function spot(side) {
+    var on = creatures().filter(function (d) { return d.ride && typeof d.ride !== 'string'; });
+    return (side > 0 ? [262, 292, 236, 322, 350] : [328, 298, 354, 268, 240]).filter(function (x) { return !on.some(function (d) { return Math.abs(d.ride.at - x) < 24; }); })[0] || 295;
+  }
+  /* not to stand in front of the plant for long */
+  function aside() { if (L === WIDE && Math.abs(here() - potX()) < 150) me.todo.push(walkTo(between(600, 700))); }
+  /* He is black and so are his hands: a hand in front of him or behind him is a hand that is gone. So no
+     move of his takes one across his body. He scoops the creature up at his side and throws it, and it
+     lands on his head by itself. */
+  function lift(d) {
+    var t = 0, got = 0, on, from;
+    visit(d, function (m, dt) {
+      if (!d.el.isConnected) { m.to = null; return true; }
+      t += dt;
+      if (!got) { if (touch(m, d) && t > .5) { got = 1; t = 0; d.off = null; svg.querySelector('#dots-top').appendChild(d.el); d.ride = 'hand'; } else if (t > 4) { m.to = null; return true; } return false; }
+      if (got === 1) {
+        var S = body(m.s), there = raise(m, dt, .8, S[0] - m.side * 112, S[1] - 62); carry(m, d, dt, 12 * d.size);
+        if (there) { got = 2; t = 0; on = spot(m.side); from = [d.x, d.y]; d.ride = 'air'; }
+        return false;
+      }
+      /* straight up well above him, a moment at the top, and down: thrown, not carried */
+      var v = Math.min(1, t / 1.25), q = crown(on), top = q[1] - 200 * K(), up = Math.sqrt(from[1] - top), down = Math.sqrt(q[1] - top), w = v * (up + down) - up;
+      if (v > .3) drop(m);
+      d.x = from[0] + (q[0] - from[0]) * v * v * (3 - 2 * v); d.y = top + w * w; put(d);
+      if (v < 1) return false;
+      d.ride = { at: on, left: between(14, 26) }; d.joy = .5; me.by += 12; me.look = null; aside(); return true;
+    });
+  }
+  function crown(x) { var p = body([x, x < 250 ? 131 - (x - 238) * .5 : x > 335 ? 121 + (x - 335) * .25 : 124]); p = toRoom(p[0], p[1]); p[1] += 1.5; return p; }
+  function pat(d) {
+    var t = 0;
+    visit(d, function (m, dt) {
+      if (!d.el.isConnected) { m.to = null; return true; }
+      t += dt; touch(m, d); if (t > .5) { m.to[1] += Math.sin(t * 13) * 9 - 6; d.joy = .3; }
+      if (t < 2.4) return false;
+      m.to = null; d.joy = 1.2; d.wait = 1.6; aside(); return true;
+    });
+  }
+  function warm() {
+    var f = L.fire; me.todo.push(walkTo(f[0] - L.gami[2] * .5 - 66 * (L === WIDE ? 1 : .2)), hold(3.8, function (t, dt) { var p = toArt(f[0] - (L === WIDE ? 104 : 74), f[1]); me.look = f; var S = body(ARMS[1].s); raise(ARMS[1], dt, .9, Math.max(S[0] + 125, p[0]), Math.max(S[1] - 70, p[1]) + Math.sin(t * 3) * 7);   /* out towards it, never up by his own face */ }), hold(.1, function () { drop(ARMS[1]); }));
+  }
+  function gaze(at, sec) { me.todo.push(hold(sec || 2.6, function () { me.look = at; }), hold(.05, function () { me.look = null; })); }
+  function goLook(x, at) { me.todo.push(walkTo(x)); gaze(at, 3); }
+  function gamiFrame(now) {
+    requestAnimationFrame(gamiFrame);
+    if (now - last2 < 30) return;                      /* thirty a second is plenty for a drawing */
+    var dt = Math.min(.06, (now - last2) / 1000); last2 = now; me.t += dt;
+    if (still.matches) return;
+    dimoStep(dt);
+    if (Date.now() < busy) return;
+    if (me.todo[0]) { if (me.todo[0](dt)) me.todo.shift(); me.pause = between(1.2, 3.8); }
+    else if ((me.pause -= dt) < 0) next();
+    /* hands: planted until the body has left them behind, then one at a time they step */
+    var swinging = ARMS.some(function (m) { return m.t < 1; });
+    ARMS.map(function (m) { return [m, (me.x + m.h[0] - m.x) * (me.walk || 1)]; }).sort(function (a, b) { return Math.abs(b[1]) - Math.abs(a[1]); }).forEach(function (q) {
+      var m = q[0], home = me.x + m.h[0];
+      if (m.to && m.set) { m.x = m.to[0]; m.y = m.to[1]; m.t = 1; return; }
+      if (m.to) { var gx = m.to[0] - m.x, gy = m.to[1] - m.y, e = Math.min(ease(dt, 9), 620 * dt / Math.max(1, Math.hypot(gx, gy))); m.x += gx * e; m.y += gy * e; m.t = 1; return; }
+      if (m.t >= 1 && m.bend < 0) { m.t = 0; m.down = polar(m, m.x, m.y); swinging = true; }
+      if (m.t >= 1 && !swinging && (me.walk ? q[1] > 4 : Math.abs(q[1]) > 1.5 || Math.abs(m.y - m.h[1]) > 1.5)) { m.t = 0; m.fx = m.x; m.fy = m.y; swinging = true; }
+      if (m.t < 1) {
+        m.t = Math.min(1, m.t + dt / (m.down ? .6 : SWING));
+        if (m.down) { var w = along(m, m.down, polar(m, home, m.h[1]), m.t); m.x = w[0]; m.y = w[1]; m.bend = w[2] ? -1 : 1; if (m.t >= 1) m.down = null; return; }
+        var c = m.t * m.t * (3 - 2 * m.t), end = home + me.walk * 30;
+        m.x = m.fx + (end - m.fx) * c; m.y = m.fy + (m.h[1] - m.fy) * c - Math.sin(Math.PI * m.t) * (me.walk ? 26 : 12);
+      }
+    });
+    ARMS.forEach(function (m) {                          /* never across the body: push the hand back out to the edge */
+      var x = (m.x - 316 - me.x) / 152, y = (m.y - 224 - me.by) / 124, v = Math.hypot(x, y);
+      if (v < 1) { if (v < .05) { x = -m.side; y = 0; v = 1; } m.x = 316 + me.x + x / v * 152; m.y = 224 + me.by + y / v * 124; }
+    });
+    if (me.sit === 2 && ARMS.every(function (m) { return m.bend > 0; })) me.sit = 0;      /* up again once he has his hands down */
+    /* body: breathes, sinks a little to walk, leans to where he looks */
+    var air = ARMS.filter(function (m) { return m.t < 1; })[0], reach = ARMS.filter(function (m) { return m.to; })[0], e = ease(dt, 8);
+    me.by += ((me.sit ? 68 : me.walk ? 20 : reach ? 14 : 2.5 + 2.5 * Math.sin(me.t * 1.9)) - (air && me.walk ? 9 * Math.sin(Math.PI * air.t) : 0) - me.by) * ease(dt, 14);
+    me.tilt += ((me.walk && air ? air.side * -.05 : 0) + (reach && !me.sit ? reach.side * -.05 : 0) + me.walk * .03 - me.tilt) * e;
+    if (!me.look && (me.glance -= dt) < 0) { me.glance = between(1.6, 4.5); var near = creatures().filter(function (d) { return !d.ride && !d.hide; }), r = Math.random(); me.idly = r < .45 && near.length ? pick(near) : r < .6 ? L.fire : r < .7 ? L.face : null; }
+    var at = me.look || me.idly, gx = 0, gy = 0;
+    if (at) { var head = toRoom(316 + me.x, 200), ax = (at.x == null ? at[0] : at.x) - head[0], ay = (at.y == null ? at[1] : at.y - 13) - head[1], n = Math.max(60, Math.hypot(ax, ay)); gx = ax / n * 11; gy = ay / n * 9; }
+    me.ex += (gx - me.ex) * e; me.ey += (gy - me.ey) * e;
+    if ((me.blink -= dt) < 0) me.blink = between(2.5, 7);
+    drawGami();
+    creatures().forEach(function (d) {
+      if (!d.ride || typeof d.ride === 'string') return;
+      var p = crown(d.ride.at); d.x = p[0]; d.y = p[1];
+      d.ride.left -= dt; if (d.ride.left < 0) return letGo(d);
+      if (!(d.joy > 0) && Math.random() < dt * .35) d.joy = between(.5, 1.4); cheer(d, dt); put(d);
+    });
+  }
+  function cheer(d, dt) { if (d.joy > 0) { d.joy -= dt; d.beat = (d.beat || 0) + dt * 10; d.up = Math.abs(Math.sin(d.beat)) * 9; } else if (d.up) { d.beat = 0; d.up = Math.max(0, d.up - dt * 60); } }
+
+
+  /* ---- Dimo, drawn by gami.js: here from the first day, so Gami has company before anything hatches ---- */
+  var dimo = null;
+  function putDimo(d) { var g = toRoom(316 + me.x, 200); Gami.dimo(d, d.ride ? 21 : 27 + 3 * Math.sin(d.t * 1.7), g[0], g[1], d.ride || d.fall); }
+  function dimoHome() {                                  /* called whenever the room is laid out again */
+    var el = dimoEl;
+    if (!dimo) dimo = Gami.newDimo(el);
+    dimo.ride = null; dimo.fall = 0; dimo.up = 0; dimo.hide = false; dimo.fold = 1; dimo.wait = 2; dimo.joy = 0;
+    dimo.x = L.gami[0] + L.gami[2] * .78; dimo.y = L.walk[2] + 8; dimoAim(); svg.querySelector('#dots').appendChild(el); putDimo(dimo);
+  }
+  function dimoAim() { dimo.tx = Math.max(L.walk[0] + 20, Math.min(L.walk[1] - 20, here() + between(-1.3, 1.3) * L.gami[2])); dimo.ty = between(L.walk[2], L.walk[3]); }
+  function dimoStep(dt) {
+    var d = dimo, want = d.ride === 'air' ? 6 : d.hide || d.fold < 1 ? 7 : d.joy > 0 ? 4 : 1;
+    Gami.turn(d, dt, want);
+    if (d.ride) return;                                  /* whoever has it puts it where it is */
+    if (d.fall) { d.fall = Math.min(95, d.fall + dt * 170) || .1; d.y += d.fall * dt; if (d.y >= d.ground) { d.y = d.ground; d.fall = 0; } }
+    else if (d.hide) { /* not in this room, strictly speaking */ }
+    else if (d.wait > 0) d.wait -= dt;
+    else { var dx = d.tx - d.x, dy = d.ty - d.y, far = Math.hypot(dx, dy * 2), go = 34 * dt; if (far < 2) { d.wait = between(1, 5); dimoAim(); } else { d.x += dx / far * go; d.y += dy / far * go; } }
+    cheer(d, dt); putDimo(d);
+  }
+  function creatures() { return dimo ? dots.concat(dimo) : dots; }
+  function dimoFree() { return !dimo.ride && !dimo.fall && !dimo.hide && dimo.fold === 1; }
+  /* he sits down and throws Dimo from one hand to the other, and the last one goes onto his head */
+  function juggle() {
+    var d = dimo, t = 0, got = 0, n = 0, turns = 3 + Math.floor(Math.random() * 3), m, from, on, dip = 0; if (!dimoFree()) return false;
+    visit(d, function (near, dt) {
+      t += dt; dip *= 1 - ease(dt, 9); m = m || near;
+      if (!got) { if (touch(m, d) && t > .5) { got = 1; t = 0; d.off = null; svg.querySelector('#dots-top').appendChild(d.el); d.ride = 'hand'; } else if (t > 4) { m.to = null; return true; } return false; }
+      if (got < 4) { me.sit = 1; ARMS.forEach(function (o) { var S = body(o.s); raise(o, dt, .9, S[0] - o.side * 104, S[1] - 66 + (o === m ? dip : 0)); }); }
+      if (got === 1 || got === 2) {                      /* in the hand */
+        carry(m, d, dt, 10);
+        if (t < (got === 1 ? 1 : .22)) return false;
+        from = [d.x, d.y]; t = 0; n++; got = 3; on = null; d.ride = 'air';
+        if (n > turns) { on = spot(m.side); got = 4; ARMS.forEach(drop); me.sit = 2; } else m = ARMS[m === ARMS[0] ? 1 : 0];
+        return false;
+      }
+      var v = Math.min(1, t / (on ? 1.2 : 1)), q = on ? crown(on) : toRoom(m.at[0], m.at[1]); if (!on) q[1] += 10;
+      var top = Math.min(q[1], from[1], toRoom(0, 122 + me.by)[1]) - 105 * K(), up = Math.sqrt(from[1] - top), down = Math.sqrt(q[1] - top), w = v * (up + down) - up;
+      d.x = from[0] + (q[0] - from[0]) * v; d.y = top + w * w; put(d);
+      if (v < 1) return false;
+      if (on) { d.ride = { at: on, left: between(10, 20) }; d.joy = 1; me.by += 10; me.look = null; aside(); return true; }
+      d.ride = 'hand'; d.off = [0, 10]; got = 2; t = 0; dip = 26; return false;
+    });
+  }
+  /* hide and seek, which is not fair: Dimo steps out of the room in a direction Gami cannot look, and comes back on his head */
+  function seek() {
+    var d = dimo; if (!dimoFree()) return false;
+    d.wait = 12; me.look = d;
+    me.todo.push(hold(.9, function () { me.look = d; }), function () { d.hide = true; return d.fold === 0; },
+      hold(1, function () { me.look = [here() - 300, L.gami[1] - 60]; }), hold(1, function () { me.look = [here() + 300, L.gami[1] - 60]; }), hold(.9, function () { me.look = [here(), L.gami[1] + 200]; }),
+      function () { d.ride = { at: spot(1), left: between(9, 16) }; svg.querySelector('#dots-top').appendChild(d.el); d.hide = false; return true; },
+      hold(1.6, function (t) { me.look = t > .4 ? [here(), L.gami[1] - 600] : null; if (t > .5 && !(d.joy > 0)) { d.joy = 1.3; me.by += 14; } }), hold(.05, function () { me.look = null; aside(); }));
+  }
+
+  function touched() { move(Gami.touched()); }
+  /* Left alone, he goes from one thing to the next with a short pause between. The numbers are how often each
+     comes up against the others. None of the drawn animations are here: those are for when he is touched. */
+  var OWN = [[lift, .16], [pat, .14], [warm, .1], [function () { me.todo.push(walkTo(L.gami[0])); }, .08], [function () { me.todo.push(walkTo(between(L.roam[0], L.roam[1]))); if (L === WIDE) me.todo.push(hold(3), function () { aside(); return true; }); }, .14], [function () { gaze(L.face); }, .04], [juggle, .16], [seek, .1]];
+  function next() {
+    var r = Math.random() * OWN.reduce(function (n, o) { return n + o[1]; }, 0), some = free();
+    for (var i = 0; i < OWN.length; i++) if ((r -= OWN[i][1]) < 0) return i > 1 ? OWN[i][0]() === false && OWN[4][0]() : some.length ? OWN[i][0](pick(some)) : OWN[4][0]();
   }
   var CUES = [[/bye/i, 'wave'], [/take me|learn next|do next/i, 'point'], [/riddle|question|why|how/i, 'think'], [/story|tell me/i, 'sit'], [/pat|genius|best/i, 'dance'], [/afraid|worst|regret|lost/i, 'tear'], [/map/i, 'point']];
 
@@ -310,12 +503,15 @@ function gotoNode(id) { location.href = UI.topicUrl(id); }
     '<g id="gami-wall-time"><title id="clock-t"></title><g id="clockbox">' + clockArt() + '</g></g>' +
     '<g id="gami-fireplace"><title>The fire. It is living on ' + UI.plural(window.__fireCount(), 'unproven question') + '.</title><g id="hearth">' + bricks() + fire() + '</g></g>' +
     '<path id="mantel" class="ink fillcard"/>' +
-    '<g id="dots"></g><g id="gami-flowers"></g><g id="dots-near"></g>' +          /* the dots walk in front of the hearth, behind the pot and behind Gami */
-    '<g id="gami-char"><title>Gami</title><image class="gami-svg"/></g>';
+    '<g id="dots">' + Gami.DIMO + '</g><g id="gami-flowers"></g><g id="dots-near"></g>' +          /* the dots walk in front of the hearth, behind the pot and behind Gami */
+    '<g id="gami-char"><title>Gami</title><image class="gami-svg"/>' + Gami.RIG + '</g><g id="dots-top"></g>';
+
+  var dimoEl = document.getElementById('gami-dimo');     /* kept, because laying out the room empties the floor */
 
   document.addEventListener('DOMContentLoaded', function () {
     var wrap = document.getElementById('roomwrap'), bubble = document.querySelector('.bubble');
     img = svg.querySelector('#gami-char image');
+    rig = Gami.pieces(svg);
     function arrange() {
       h = 4242;
       svg.setAttribute('viewBox', L.box); svg.setAttribute('class', L === TALL ? 'tall' : '');
@@ -325,21 +521,28 @@ function gotoNode(id) { location.href = UI.topicUrl(id); }
       svg.querySelector('#hearth').setAttribute('transform', L.hearth);
       if (L.low) svg.querySelector('#hearth').setAttribute('clip-path', 'url(#low)'); else svg.querySelector('#hearth').removeAttribute('clip-path');
       svg.querySelector('#mantel').setAttribute('d', L.mantel || '');
-      plant(svg); settle(svg); clearTimeout(timer); pose();
+      plant(svg); settle(svg); clearTimeout(timer); me.x = 0; rest(); pose();
     }
     /* point the speech bubble at Gami, wherever he is */
     function fit() {
       var want = wrap.clientWidth < 820 ? TALL : WIDE; if (want !== L || !svg.getAttribute('class') && !svg.querySelector('#gami-crest').firstChild) { L = want; arrange(); }
-      var m = svg.getScreenCTM(); if (m) bubble.style.setProperty('--tip', (L.gami[0] * m.a + m.e - bubble.getBoundingClientRect().left).toFixed(0) + 'px');
+      tip();
     }
-    fit(); window.addEventListener('resize', fit); tick(); setInterval(tick, 5000); setInterval(idle, 6500);
+    tip = function () {
+      var m = svg.getScreenCTM(), b = bubble.getBoundingClientRect(); if (m) bubble.style.setProperty('--tip', Math.max(30, Math.min(b.width - 30, here() * m.a + m.e - b.left)).toFixed(0) + 'px');
+    };
+    fit(); window.addEventListener('resize', fit); tick(); setInterval(tick, 5000); requestAnimationFrame(gamiFrame);
+    /* ask about something in the room and he goes over to it */
+    [['gami-dimo', function () { if (dimo.fold < 1) return; dimo.fall = 0; juggle(); }], ['gami-fireplace', warm], ['gami-flowers', function () { goLook(potX() + (L === WIDE ? 175 : 110), [potX(), L.walk[2] - 70]); }], ['gami-crest', function () { goLook(L === WIDE ? 330 : L.gami[0], [L === WIDE ? 225 : 340, 200]); }], ['gami-wall-time', function () { goLook(L.gami[0], L.face); }]].forEach(function (p) {
+      document.getElementById(p[0]).addEventListener('click', function () { if (still.matches) return; if (Date.now() < busy) { busy = 0; clearTimeout(timer); pose(); } rest(); p[1](); });
+    });
 
     document.getElementById('gami-talk').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       var cue = CUES.filter(function (c) { return c[0].test(b.textContent); })[0]; move(cue ? cue[1] : pick(['nice', 'ok', 'stretch', 'jump', 'levitate']));
       if (e.detail === 0) setTimeout(function () { var f = document.querySelector('#gami-talk button'); if (f) f.focus(); }, 0);
     }, true);
-    svg.querySelector('#gami-char').addEventListener('click', function () { move(pick(['jump', 'stretch', 'nice'])); });
+    svg.querySelector('#gami-char').addEventListener('click', touched);
 
     friend();
     document.getElementById('gami-overlay').classList.add('open');

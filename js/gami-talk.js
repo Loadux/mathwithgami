@@ -1500,6 +1500,12 @@
   })();
   (function(){
     var REACTS={
+      'gami-dimo':[
+        'That is Dimo. Dimo has four dimensions and has only ever shown me three. I try not to take it personally.',
+        'We play hide and seek. Dimo hides in a direction I cannot look. I have never once won.',
+        'It is not turning itself inside out. It is turning around. From where Dimo is standing, those are very different.',
+        'I threw Dimo once and caught it before I threw it. We agreed not to discuss that.'
+      ],
       'gami-crest':[
         'Careful with the shield. The polish is load-bearing.',
         'The little marks are creatures who came before. The three big spaces are reserved. <i>*looks at you meaningfully*</i>',

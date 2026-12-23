@@ -4,6 +4,7 @@ const fs = require('fs');
 const { STONES, LEVELS } = require('./data/stones.js');
 [1, 2, 3, 4].forEach(n => require('./data/steps-' + n + '.js'));
 const N = STONES.filter(s => s.level < 4).length; // Graduate is not counted: it stays folded away
+const HOME = 'https://mathwithgami.com/';
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 const head = (o) => `<!DOCTYPE html>
@@ -13,12 +14,20 @@ const head = (o) => `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.desc)}">
+<link rel="canonical" href="${HOME + o.url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math with Gami">
+<meta property="og:url" content="${HOME + o.url}">
 <meta property="og:title" content="${esc(o.title)}">
 <meta property="og:description" content="${esc(o.desc)}">
-<meta name="theme-color" content="#f7f9fb">
+<meta property="og:image" content="${HOME}assets/app-512.png">
+<meta property="og:image:alt" content="Gami looking down at a small one-eyed creature that has one hand on Dimo, a tesseract, under three stones marked plus, integral and infinity">
+<meta name="twitter:card" content="summary">
+${o.url ? '' : `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Math with Gami', url: HOME, description: o.desc })}</script>
+`}<meta name="theme-color" content="#f7f9fb">
 <link rel="manifest" href="${o.up}manifest.json">
 <link rel="icon" href="${o.up}assets/face_icon.png">
-<link rel="apple-touch-icon" href="${o.up}pwa-icon-512-modified.png">
+<link rel="apple-touch-icon" href="${o.up}assets/app-512.png">
 <script src="${o.up}js/boot.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,8 +47,8 @@ ${o.body}
 const DATA = ['data/stones', 'data/steps-1', 'data/steps-2', 'data/steps-3', 'data/steps-4', 'data/books'];
 const CORE = [...DATA, 'js/store', 'js/ui', 'js/sync'];
 
-fs.writeFileSync('index.html', head({ up: '', page: 'home', title: 'Math with Gami', css: ['site'], js: [...CORE, 'js/lzstring', 'js/save', 'js/home'],
-  desc: `A map of mathematics in ${N} topics, from counting to the end of a degree. Free books, problems with solutions, and a small creature called Gami.`,
+fs.writeFileSync('index.html', head({ up: '', url: '', page: 'home', title: 'Math with Gami: learn mathematics step by step, free', css: ['site'], js: [...CORE, 'js/lzstring', 'js/save', 'js/gami', 'js/map-gami', 'js/home'],
+  desc: `Learn mathematics step by step on a map of ${STONES.length} topics, from counting to graduate level. Free books, short steps and problems with solutions. No account.`,
   body: `<main>
 <div id="sheet" class="sheet" hidden></div>
 <div id="now" class="now"></div>
@@ -61,7 +70,7 @@ fs.writeFileSync('index.html', head({ up: '', page: 'home', title: 'Math with Ga
 fs.mkdirSync('topics', { recursive: true });
 const want = new Set(STONES.map(s => s.slug + '.html'));
 fs.readdirSync('topics').forEach(f => { if (!want.has(f)) fs.unlinkSync('topics/' + f); });
-STONES.forEach(s => fs.writeFileSync(`topics/${s.slug}.html`, head({ up: '../', page: 'topic', topic: s.id, title: s.name + ' · Math with Gami', desc: s.idea, css: ['site', 'reader'],
+STONES.forEach(s => fs.writeFileSync(`topics/${s.slug}.html`, head({ up: '../', url: 'topics/' + s.slug, page: 'topic', topic: s.id, title: s.name + ' · Math with Gami', desc: s.idea + ' A free book, short steps and problems with solutions.', css: ['site', 'reader'],
   js: [...CORE, 'lib/pdf.min', 'js/reader', 'js/offline', 'js/topic'],
   body: `<main>
 <h1>${esc(s.name)}</h1>
@@ -69,7 +78,7 @@ STONES.forEach(s => fs.writeFileSync(`topics/${s.slug}.html`, head({ up: '../', 
 <ol>${STEPS[s.id].steps.map(t => `<li>${esc(t.t)}: ${esc(t.q.replace(/\$/g, ""))}</li>`).join('')}</ol>
 </main>` })));
 
-fs.writeFileSync('room.html', head({ up: '', page: 'room', title: 'Gami’s room · Math with Gami', css: ['site'], js: [...CORE, 'js/room', 'js/gami-talk'],
+fs.writeFileSync('room.html', head({ up: '', url: 'room', page: 'room', title: 'Gami’s room · Math with Gami', css: ['site'], js: [...CORE, 'js/gami', 'js/room', 'js/gami-talk'],
   desc: 'Where Gami lives. Ask what to learn next, hear a story, or try a riddle.',
   body: `<main id="gami-overlay" class="room">
 <h1 style="position:absolute;left:-9999px">Gami’s room</h1>
@@ -87,7 +96,7 @@ fs.writeFileSync('room.html', head({ up: '', page: 'room', title: 'Gami’s room
 <p>Gami</p></details></div>
 </main>` }));
 
-fs.writeFileSync('you.html', head({ up: '', page: 'you', title: 'You · Math with Gami', css: ['site'], js: [...CORE, 'data/old-map', 'js/lzstring', 'js/save', 'js/offline', 'js/you'],
+fs.writeFileSync('you.html', head({ up: '', url: 'you', page: 'you', title: 'You · Math with Gami', css: ['site'], js: [...CORE, 'data/old-map', 'js/lzstring', 'js/save', 'js/offline', 'js/you'],
   desc: 'Your progress, your notes and your settings. All of it stays in your browser.',
   body: `<main><div class="you">
 <h1>You</h1>
@@ -119,3 +128,10 @@ fs.writeFileSync('you.html', head({ up: '', page: 'you', title: 'You · Math wit
 <button type="button" class="sync-opt" id="sync-take-cloud"><b>The other device</b><span id="sync-cloud-when"></span></button><button type="button" class="sync-opt" id="sync-take-local"><b>This device</b><span id="sync-local-when"></span></button></div></div>` }));
 
 console.log('Wrote index.html, room.html, you.html and ' + STONES.length + ' topic pages.');
+
+/* The list of pages for search engines. */
+fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${['', 'room', ...STONES.map(s => 'topics/' + s.slug)].map(u => `<url><loc>${HOME + u}</loc></url>`).join('\n')}
+</urlset>
+`);
