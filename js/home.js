@@ -224,7 +224,7 @@
     UI.math(box);
     var c = document.getElementById('check'); if (c) c.onclick = function () { Store.isNew() ? check(0, []) : goals(); };
     var a = document.getElementById('alone'); if (a) a.onclick = function () { Store.begin(); refresh(); var n = document.querySelector('#now a'); if (n) n.focus({ preventScroll: true }); };
-    var m = document.getElementById('more'); if (m) m.onclick = function () { view('map', 1); unfold(true); document.getElementById('grad').scrollIntoView({ block: 'nearest' }); };
+    var m = document.getElementById('more'); if (m) m.onclick = function () { view('map'); unfold(true); document.getElementById('grad').scrollIntoView({ block: 'nearest' }); };
     function count(list) { return list.filter(function (s) { return Store.learned(s.id); }).length; }
     var got = count(CORE), extra = count(BEYOND);
     document.getElementById('tally').textContent = got + ' of ' + CORE.length + ' learned' + (extra ? ', and ' + extra + ' beyond' : '');
@@ -260,12 +260,11 @@
     };
   }
 
-  function view(v, save) {
+  function view(v) {
     ['map', 'path'].forEach(function (k) {
       document.getElementById('v-' + k).hidden = k !== v;
       document.getElementById('t-' + k).setAttribute('aria-selected', k === v);
     });
-    if (save) try { localStorage.setItem('mwg_view', v); } catch (e) {}
   }
   /* the wide map needs about 880px before its writing gets too small to read */
   function fits() { return document.querySelector('main').clientWidth - 32 >= 860; }
@@ -277,10 +276,9 @@
     svg = document.getElementById('map'); grad = document.getElementById('gradmap');
     var fold = document.getElementById('grad'); fold.insertAdjacentHTML('afterbegin', FOLD); fold.open = Store.gradOpen(); watch(fold);
     panel = document.getElementById('panel'); sheet = document.getElementById('sheet');
-    var v = null; try { v = localStorage.getItem('mwg_view'); } catch (e) {}
-    view(v || 'map');
-    document.getElementById('t-map').onclick = function () { view('map', 1); };
-    document.getElementById('t-path').onclick = function () { view('path', 1); };
+    view('map');
+    document.getElementById('t-map').onclick = function () { view('map'); };
+    document.getElementById('t-path').onclick = function () { view('path'); };
     [svg, grad].forEach(function (svg) {
     svg.addEventListener('click', function (e) { var g = e.target.closest('.stone'); if (g) open(g.dataset.id); else if (sel) shut(); });
     svg.addEventListener('keydown', function (e) { var g = e.target.closest('.stone'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(g.dataset.id); panel.querySelector('.go').focus(); } });
