@@ -227,6 +227,12 @@ details > summary { cursor: pointer; font-family: var(--hand); font-weight: 700;
 
 footer { padding: 1.4rem clamp(1rem, 3vw, 2.2rem) 2.2rem; color: var(--soft); font-size: .9rem; }
 
+/* on a desktop everything sits a step smaller, and the map stops growing with the window */
+@media (min-width: 961px) {
+  html { font-size: calc(16px * var(--scale)); }
+  .now img { width: 96px; height: 98px; }
+  .map:not(.tall) { width: clamp(860px, 93%, 1420px); max-width: 100%; margin: 0 auto; }
+}
 @media (max-width: 960px) {
   .find { flex: 1 1 8rem; min-width: 0; } .find input { width: 100%; }
   .topic { grid-template-columns: minmax(0, 1fr); }
