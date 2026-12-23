@@ -218,7 +218,7 @@
     { t: 'Proof of impossibility', q: 'How do you convince somebody that a problem has no solution at all?', s: '8.2–8.3 Farkas’ Lemma; the Karush–Kuhn–Tucker Conditions', p: [131, 141], x: [
       [r`Show that no $x, y, z \ge 0$ satisfy both $x + y + z = 1$ and $x + 2y + 3z = 5$. Give a reason that fits on one line.`, r`Three times the first equation minus the second gives $2x + y = -2$, which cannot happen when $x, y \ge 0$. Farkas’ lemma says that a system like this one either has a solution or has a one-line refutation of exactly this kind. There is no third case.`] ] },
     { t: 'The other side of the problem', q: 'What would somebody pay for one more unit of what is holding you back?', s: '9.1–9.5 Duality', p: [147, 162], x: [
-      [r`Write the dual of: maximise $3x + 2y$ with $x + y \le 4$, $x \le 3$, $x, y \ge 0$. Solve it. What do its variables mean?`, r`Minimise $4a + 3b$ with $a + b \ge 3$, $a \ge 2$ and $a, b \ge 0$. The answer is $a = 2$, $b = 1$, with value $11$, the same as the original. They are prices: raising the $4$ to $5$ would gain you $2$, and raising the first $3$ to $4$ would gain you $1$.`] ] } ] };
+      [r`Write the dual of: maximise $3x + 2y$ with $x + y \le 4$, $x \le 3$, $x, y \ge 0$. Solve it. What do its variables mean?`, r`Minimise $4a + 3b$ with $a + b \ge 3$, $a \ge 2$ and $a, b \ge 0$. The answer is $a = 2$, $b = 1$, with value $11$, the same as the original. They are prices: relaxing $x + y \le 4$ to $x + y \le 5$ would gain you $2$, and relaxing $x \le 3$ to $x \le 4$ would gain you $1$.`] ] } ] };
 
   S.info = { main: 'pdfs/information_theory_d_mackay.pdf', steps: [
     { t: 'How surprised are you?', q: 'Can surprise be measured?', s: '2.4–2.5 Definition of Entropy; Decomposability', p: [44, 46], x: [
