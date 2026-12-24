@@ -297,7 +297,8 @@ footer { padding: 1.4rem clamp(1rem, 3vw, 2.2rem) 2.2rem; color: var(--soft); fo
 /* room above the map for Gami's head and his jumps. It lies over the tabs, so it lets every touch through. */
 #v-map > .mapwrap { padding-top: 6.5rem; margin-top: -5.9rem; overflow-y: hidden; position: relative; pointer-events: none; }
 #v-map > .mapwrap .map { overflow: visible; pointer-events: auto; }
-#v-map { position: relative; } #between { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+#v-map { position: relative; } #v-map::before { content: ""; display: table; } /* keeps the map section itself below the tabs: only the empty room above the map goes over them */
+#between { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 /* Gami on the map: only he and Dimo answer to a touch, never the space around them */
 #map-gami { pointer-events: none; } #map-gami .hit { fill: none; pointer-events: all; cursor: pointer; }
 /* the beast in the fireplace */
