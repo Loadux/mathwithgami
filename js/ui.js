@@ -45,7 +45,7 @@ var UI = (function () {
     function link(p, href, label) { return '<a href="' + SITE + href + '"' + (at === p ? ' aria-current="page"' : '') + '>' + label + '</a>'; }
     box.innerHTML =
       '<a class="brand" href="' + SITE + 'index.html"><img src="' + SITE + 'assets/face_icon.png" alt="" width="34" height="34"><span>Math with Gami</span></a>' +
-      '<nav aria-label="Main">' + link('home', 'index.html', 'Map') + link('room', 'room.html', 'Gami’s room') + link('you', 'you.html', 'You') + '</nav>' +
+      '<nav aria-label="Main">' + link('home', 'index.html', 'Map') + link('room', 'room.html', 'Gami’s room') + link('library', 'library.html', 'Library') + link('you', 'you.html', 'You') + '</nav>' +
       '<div class="find"><input type="search" id="find" placeholder="Find a topic" aria-label="Find a topic" autocomplete="off"><ul id="found" hidden></ul></div>' +
       '<button type="button" class="quiet" id="theme" aria-label="Switch between light and dark"></button>';
     var th = box.querySelector('#theme');

@@ -139,10 +139,10 @@
     var id=Store.next(), open=[], due=Store.due().length, goal=Store.route().goal;
     if(!id) return {text:'You have walked every road in my home. I have nothing left to point at, only a fire to share, fellow creature.'+(Store.gradShown()?'':' (There are thirteen more stones folded away under the map. I mention it because you would have found them anyway.)'), recs:[], farewell:true};
     Store.core.forEach(function(x){ if(!Store.done(x.id) && Store.ready(x.id) && x.id!==id && open.length<2) open.push(x.id); });
-    var again=due?' And '+due+' old problem'+(due===1?' has':'s have')+' come back to see whether you still know '+(due===1?'it':'them')+'; you will find '+(due===1?'it':'them')+' on your own page.':'';
+    var again=due?' And '+due+' old step'+(due===1?' has':'s have')+' come back to see whether you still know '+(due===1?'it':'them')+'; you will find '+(due===1?'it':'them')+' on your own page.':'';
     if(Store.held(id)) return {text:'What is left of <b>'+L[id]+'</b> is in the fire. Prove it and the road goes on.'+again, recs:[id].concat(open)};
     if(Store.started(id)) return {text:'You have a stone half-dug: <b>'+L[id]+'</b>, '+Store.stepsDone(id)+' of '+STEPS[id].steps.length+' steps in. Finish what you started. That is how knowledge settles in.'+again, recs:[id]};
-    if(!Store.problemsDone() && id==='arith') return {text:'Then we begin at the first stone. Everything above grows out of plain counting, so start here. Read a little, work a problem with paper beside you, and I will see where you have been.', recs:['arith']};
+    if(!Store.count() && id==='arith') return {text:'Then we begin at the first stone. Everything above grows out of plain counting, so start here. Read a little, close the book, see what stayed, and I will see where you have been.', recs:['arith']};
     if(goal && L[goal] && !Store.done(goal) && Store.path(goal).indexOf(id)>=0 && id!==goal) return {text:'You told me you were heading for '+L[goal]+'. The next stone on that road is <b>'+L[id]+'</b>.'+again, recs:[id]};
     return {text:'From where you stand, these doors are open:'+(again?'':''), recs:[id].concat(open)};
   }
@@ -167,10 +167,10 @@
   };
   DLG.tracking={
     say:'Every problem you work leaves a footprint, and I am a good tracker. A filled stone tells me the ground there is solid. A half-filled one tells me where you are still digging. A flag is a hill you mean to climb. The page with your name on it, well, the one that says You, keeps the full ledger. I only read it; you write it. Which makes me exactly as good a guide as you are an honest creature.',
-    opts:[['What if I say I solved one, and did not?','wrongmark'],['Read my map right now','__readmap']], back:'ROOT'
+    opts:[['What if I say I got one, and did not?','wrongmark'],['Read my map right now','__readmap']], back:'ROOT'
   };
   DLG.wrongmark={
-    say:'Then undo it. There is a small word beside every solved problem that takes the mark clean off, no harm done. <i>*shrugs*</i> There is no examiner here to fool except yourself, which is the whole difficulty of it. And I should warn you that problems come back. A week later, then a month, then three. They are very polite about it, and they do not care what you told me. The map is only as useful to you as it is true.',
+    say:'Then undo it. There is a small word at the end of every finished step that takes the mark clean off, no harm done. <i>*shrugs*</i> There is no examiner here to fool except yourself, which is the whole difficulty of it. And I should warn you that steps come back. A week later, then a month, then three. They are very polite about it, and they do not care what you told me. The map is only as useful to you as it is true.',
     back:'ROOT'
   };
   DLG.wander={
@@ -227,7 +227,7 @@
     if(got+learning+want===0){
       txt='<i>*squints at the map*</i> ...A perfectly blank trail. Not one footprint. Do you know what I see when I look at that? Every possibility at once. The map has never been more yours than it is right now, the first mark you make decides who you become on it.';
     }else{
-      txt='<i>*unrolls your trail and studies it*</i> Hm. '+got+' stone'+(got===1?'':'s')+' carried, '+learning+' being dug, '+Store.problemsDone()+' problem'+(Store.problemsDone()===1?'':'s')+' worked.';
+      txt='<i>*unrolls your trail and studies it*</i> Hm. '+got+' stone'+(got===1?'':'s')+' carried, '+learning+' being dug, '+Store.count()+' step'+(Store.count()===1?'':'s')+' taken.';
       if(strongest) txt+=' Your strongest ground is the <b>'+strongest.name.toLowerCase()+'</b> stretch, '+strongest.got+' of its '+strongest.total+' stones.';
       txt+=' Ask me about what I see.';
     }
@@ -772,7 +772,7 @@
     say:function(){
       var pr=progressMap(); var got=0;
       for(var k in pr){ if(pr[k]&&pr[k].status==='got') got++; }
-      if(got===0) return 'At this moment? It waits for yours. Go and learn a stone, every problem on it, and come back. I will have the polish ready.';
+      if(got===0) return 'At this moment? It waits for yours. Go and learn a stone, every step of it, and come back. I will have the polish ready.';
       return 'Yours, fellow creature, '+got+' stone'+(got===1?'':'s')+' of the map already carried. I remember each one clicking into place. Each crest fills from the bottom, like all good things.';
     },
     back:'homeMenu'
@@ -803,9 +803,9 @@
   DLG.plant={
     say:function(){
       var ps=plantNow();
-      var n=ps.best||0, said=n+' problem'+(n===1?'':'s'), more=ps.next?' It changes again at '+ps.next+'.':'';
+      var n=ps.best||0, said=n+' step'+(n===1?'':'s'), more=ps.next?' It changes again at '+ps.next+'.':'';
       return [
-        'A seed I found in the combinatorics fields. It does not drink water. It drinks solved problems. It has had none yet, and it is being extremely dignified about it.',
+        'A seed I found in the combinatorics fields. It does not drink water. It drinks the steps you finish. It has had none yet, and it is being extremely dignified about it.',
         said+', and it has come up. One eye, half open. It is deciding about you. Do not take it personally, it decided about me for a century.'+more,
         said+' in. Two stalks now, and both of them are watching the door. The loose splinters are not broken off, by the way. They are simply not finished arriving.'+more,
         said+'. It has grown a trunk, which nobody asked it to. Obsidian, all the way through. I tapped it once and it tapped back. It has also hung something over the side of the pot, and the something is moving.'+more,
@@ -898,7 +898,7 @@
     opts:[['So which of them really was first?','d_twins']]
   };
   DLG.useIt={
-    say:'Open a stone and you will find steps, five or six, sometimes more. Each step is a question worth having, a few pages of a real book, and a problem or two to work on paper before you look at mine. That is the whole machine. Do the steps and the stone is yours. The notes are yours as well; I do not read them. And if you get lost, there is one large button on the front page that always knows what comes next.',
+    say:'Open a stone and you will find steps, five or six, sometimes more. Each step is a question worth having, and a few pages of a real book. When you say you have it, I look at whether you were really in those pages. If I did not see you there I leave you some questions, and I do not tell you the answers. That is the whole machine. Do the steps and the stone is yours. The notes are yours as well; I do not read them. And if you get lost, there is one large button on the front page that always knows what comes next.',
     opts:[
       ['Which book do I read?','fullDepth'],
       ['How does a stone become learned?','marks'],
@@ -910,7 +910,7 @@
     back:'useIt'
   };
   DLG.marks={
-    say:'You work its problems, all of them, and tell me honestly how it went. Nobody marks you here, which is the uncomfortable part; a stone you talked yourself into is a stone that gives way under you later. Then, after a week, a few of the problems come back. If you still have them, they go away for a month, and then for three. That is all memory is, fellow creature: being asked again just as you were about to forget.',
+    say:'You read its steps, all of them, and tell me honestly when you have one. Nobody marks you here, which is the uncomfortable part; a stone you talked yourself into is a stone that gives way under you later. Then, after a week, the steps come back. If you still have them, they go away for a month, and then for three. That is all memory is, fellow creature: being asked again just as you were about to forget.',
     opts:[['Read my map right now','__readmap']], back:'mapMenu'
   };
   DLG.colors={
@@ -960,7 +960,7 @@
       var all=Store.finished();
       return (all?'<i>*stands up, which he does not often do*</i> Every stone. I have been working out what to say to you since you did your first one, and I had a speech, and I have forgotten it.<br><br>':'I will tell you now, since you ask, though there is no hurry about it. ')+
         'Follow whatever you kept thinking about when you should have been asleep. If it was symmetry, find <b>Dummit and Foote</b>, then <b>Serre</b> on representations. If it was space, <b>Lee</b> will walk you through manifolds, slowly and well, and <b>Hatcher</b> gives his topology away for free. If it was change, <b>Evans</b> on differential equations. If it was chance, <b>Williams</b>, a small book called <i>Probability with Martingales</i>. If it was number, <b>Ireland and Rosen</b>. If it was truth, <b>Enderton</b>, and then sit down for a while.<br><br>'+
-        (all?'You do not need the map any more. That was always the point of it. The door stays open, the fire stays lit, and the problems will still knock now and then. <b>Come back and tell me what you found.</b>':'But walk these first.');
+        (all?'You do not need the map any more. That was always the point of it. The door stays open, the fire stays lit, and the old steps will still knock now and then. <b>Come back and tell me what you found.</b>':'But walk these first.');
     },
     opts:function(){ return Store.finished() ? [['What is folded away under the map?','cloth']] : []; },
     back:'ROOT'
@@ -1060,7 +1060,7 @@
   function chapterScore(){
     var s=gState();
     var w=Store.work(), n=0;
-    for(var k in w) n+=w[k].n||0;                    // every solved problem, and every one solved again later
+    for(var k in w) n+=w[k].n||0;                    // every finished step, and every one finished again later
     n+=3*stonesGot();
     var f=CHAPTER_LADDER[s.floor||0];                // friends from the old map stay friends
     return Math.max(n, f?f.at:0);
@@ -1154,7 +1154,7 @@
   ],'shield');
   DLG.arcPlant=arcNode('arcPlant',[
     'The Corollary is doing something. <i>*peers at the plant*</i> It has been doing it for a few days and refuses to say what.',
-    'It drinks solved problems, as you know. Yours have been feeding it. I am reporting this neutrally and you may not read anything into my tone, which is neutral.',
+    'It drinks finished steps, as you know. Yours have been feeding it. I am reporting this neutrally and you may not read anything into my tone, which is neutral.',
     'It has put out a branch on the side facing the door. Plants do not have a side facing the door. It invented one.',
     'I looked it up. There is nothing to look up; I wrote all the books. <i>*sits down*</i> Fine. It is growing toward the person who keeps coming back. That is the whole mechanism. Botany is not always subtle.',
     '<i>*the plant has a small hard bud on the door-side branch*</i> I have not seen it do this. In six hundred years. I am not going to make a speech about it. I am simply going to leave this fact here, on the floor, between us.'
@@ -1513,7 +1513,7 @@
       ],
       'gami-flowers':[
         '<i>*the plant vibrates faintly*</i> It likes you. It bites the thieves, so this is meaningful.',
-        'Do not water it. It drinks solved problems, and you watering it would confuse the whole arrangement.',
+        'Do not water it. It drinks finished steps, and you watering it would confuse the whole arrangement.',
         'The Corollary says hello. In branch. It only speaks branch.'
       ],
       'gami-fireplace':[
@@ -1682,7 +1682,7 @@
     'Somewhere on this map is the idea that makes everything else make sense. It is a different stone for every creature.',
     'Euler. Now <i>there</i> was a fellow creature.',
     'I keep the infinities in the attic. They take up no space at all, which is the strange part.',
-    'My plant is doing well. It drinks solved problems instead of water.',
+    'My plant is doing well. It drinks finished steps instead of water.',
     'A proof is a road that cannot crumble. I have walked some crumbly ones. Never again.',
     'If a question beats you, <i>feed the fire</i> and step away. It is the most honest button I own. The question will still be burning tomorrow. So will I, in a manner of speaking.',
     'The lost lands were quiet. That is what happens when a place forgets its mathematics.',

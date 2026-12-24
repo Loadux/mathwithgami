@@ -1,23 +1,20 @@
 /* Your own page: how far you are, problems that came back, notes, settings, backups. */
 (function () {
   function $(id) { return document.getElementById(id); }
-  function problemsIn(s) { return STEPS[s.id].steps.reduce(function (n, t) { return n + t.x.length; }, 0); }
 
   function drawLevels() {
-    var w = Store.work();
     $('levels').innerHTML = (Store.gradShown() ? [1, 2, 3, 4] : [1, 2, 3]).map(function (l) {
-      var list = STONES.filter(function (s) { return s.level === l; }), got = list.filter(function (s) { return Store.learned(s.id); }).length, all = 0, did = 0;
-      list.forEach(function (s) { all += problemsIn(s); });
-      Object.keys(w).forEach(function (k) { var s = Store.byId[k.split('/')[0]]; if (s && s.level === l && w[k].n) did++; });
-      return '<div class="lv' + l + '"><div class="level">' + LEVELS[l].name + '</div><div class="meter"><i style="width:' + got / list.length * 100 + '%"></i></div><p class="small">' + got + ' of ' + list.length + ' topics, ' + did + ' of ' + all + ' problems</p></div>';
+      var list = STONES.filter(function (s) { return s.level === l; }), got = list.filter(function (s) { return Store.learned(s.id); }).length, all = list.reduce(function (n, s) { return n + STEPS[s.id].steps.length; }, 0);
+      return '<div class="lv' + l + '"><div class="level">' + LEVELS[l].name + '</div><div class="meter"><i style="width:' + got / list.length * 100 + '%"></i></div><p class="small">' + got + ' of ' + list.length + ' topics, ' + Store.count(list) + ' of ' + all + ' steps</p></div>';
     }).join('');
   }
 
-  var open = {};
+  /* A step that comes back brings one of its questions, a different one each time, or else the question it is named for. */
   function card(d, hot) {
-    var x = STEPS[d.id].steps[d.s].x[d.x], k = d.id + '/' + d.s + '/' + d.x, s = Store.byId[d.id];
-    return '<div class="notecard lv' + s.level + '" data-k="' + k + '"><a class="small" href="' + UI.topicUrl(d.id, d.s) + '">' + UI.esc(s.name) + '</a><div class="prob" style="border:0;padding:.3rem 0 0">' + (hot ? UI.burn(x[0]) : '<div class="q">' + x[0] + '</div>') +
-      (open[k] ? '<div class="a">' + x[1] + '</div><div class="row"><button type="button" class="btn go" data-r="yes">' + (hot ? 'I got it' : 'Still got it') + '</button><button type="button" class="btn feed" data-r="feed">' + (hot ? 'Leave it burning' : 'Feed the fire') + '</button></div>' : '<button type="button" class="btn" data-r="show">Compare with the solution</button>') + '</div></div>';
+    var st = STEPS[d.id].steps[d.s], asks = ((window.ASK || {})[d.id] || [])[d.s] || [], x = hot ? d.x : (d.n - 1) % asks.length, q = (asks[x] || [st.q])[0], s = Store.byId[d.id];
+    return '<div class="notecard lv' + s.level + '" data-k="' + d.id + '/' + d.s + '/' + x + '"><a class="small" href="' + UI.topicUrl(d.id, d.s) + '">' + UI.esc(s.name) + ', ' + UI.esc(st.t) + '</a><div class="prob" style="border:0;padding:.3rem 0 0">' + (hot ? UI.burn(q) : '<div class="q">' + q + '</div>') +
+      '<div class="row"><button type="button" class="btn go" data-r="yes">' + (hot ? 'Oh, I got it now' : 'Still got it') + '</button>' + (hot || !asks.length ? '' : '<button type="button" class="btn feed" data-r="feed">Feed the fire</button>') +
+      (asks[x] ? '<a class="small" href="' + UI.topicUrl(d.id, d.s) + '-page-' + asks[x][1] + '">Open page ' + asks[x][1] + '</a>' : '') + '</div></div></div>';
   }
   function drawFire() {
     var f = Store.fires(), box = $('burning');
@@ -28,9 +25,9 @@
   function drawAgain() {
     var due = Store.due(), box = $('due');
     if (!due.length) {
-      box.innerHTML = '<p>Nothing today. A problem you solve comes back after a week, then a month, then three months, so you find out whether it stayed.</p>'; return;
+      box.innerHTML = '<p>Nothing today. A step you finish comes back after a week, then a month, then three months, so you find out whether it stayed.</p>'; return;
     }
-    box.innerHTML = '<p>' + (due.length === 1 ? 'One problem has' : due.length + ' problems have') + ' come back. Do a few on paper. The rest will wait.</p>' + due.slice(0, 5).map(function (d) { return card(d, false); }).join('');
+    box.innerHTML = '<p>' + (due.length === 1 ? 'One step has' : due.length + ' steps have') + ' come back. See if you can still answer. The rest will wait.</p>' + due.slice(0, 5).map(function (d) { return card(d, false); }).join('');
     UI.math(box);
   }
 
@@ -56,10 +53,8 @@
     $('due').onclick = $('burning').onclick = function (e) {
       var b = e.target.closest('[data-r]'); if (!b) return;
       var k = b.closest('[data-k]').dataset.k, q = k.split('/'), act = b.dataset.r;
-      if (act === 'show') open[k] = 1;
       var hot = b.closest('.prob').querySelector('.burning'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (act !== 'show') delete open[k];
-      if (act === 'yes') Store.solve(q[0], +q[1], +q[2]);
+      if (act === 'yes') { if (hot) Store.prove(q[0], +q[1], +q[2]); else Store.solveStep(q[0], +q[1]); }
       if (act === 'feed' && !hot) Store.feed(q[0], +q[1], +q[2]);
       function redraw() { drawFire(); drawAgain(); drawLevels(); }
       if (act === 'yes' && hot && !calm) { hot.classList.add('out'); b.closest('.row').inert = true; setTimeout(redraw, 750); } else redraw();

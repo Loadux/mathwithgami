@@ -1,0 +1,75 @@
+/* Gami's weird library: bookcases with four dimensions. Nothing here is animated but the creatures. */
+/* Here is ink on paper, as everywhere on the site. Colour belongs to the shelves. */
+body[data-page="library"] { --edge: var(--ink); --plate: var(--card); }
+body[data-page="library"] #top { background: var(--paper); border-bottom: 2px solid var(--ink); position: relative; z-index: 20; }
+#library { max-width: 84rem; margin: 0 auto; }
+.door { display: flex; align-items: center; gap: .4rem 1rem; margin: 1rem 0 .5rem; width: fit-content; max-width: 100%; background: var(--plate); border: 2px solid var(--edge); border-radius: 20px 16px 22px 15px; padding: .7rem 1.3rem .7rem .6rem; } #gami-here { width: 200px; flex: none; overflow: visible; cursor: pointer; }
+.door h1 { font-size: clamp(1.45rem, 3.4vw, 2.1rem); } .door p { font-family: var(--hand); font-size: 1.05rem; line-height: 1.4; margin: .25rem 0 0; max-width: 34rem; }
+.tools { position: sticky; top: 0; z-index: 15; display: flex; gap: .5rem; padding: .6rem 0; margin-bottom: .5rem; }
+.tools input { flex: 0 1 19rem; min-width: 0; border: 2px solid var(--ink); background: var(--card); border-radius: 12px; padding: .42em .8em; } .tools .quiet { flex: none; border-color: var(--ink); } .tools [aria-expanded="true"] { background: var(--ink); color: var(--paper); }
+
+/* the cases: every row is a deep box, and there is another one at the back of it */
+#cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 2.1rem 1.9rem; position: relative; z-index: 0; overflow-x: clip; padding: 11px 11px 0 0; align-items: start; }
+.case { min-width: 0; position: relative; }
+/* Colour is the fourth direction here. --w is where the case itself is in it, and what lies further in is further round the wheel. All of it stands still. */
+.case { --edge: hsl(var(--w) 45% 22%); --wood: hsl(var(--w) 52% 81%); --wood2: hsl(var(--w) 42% 72%); --deep: hsl(var(--w) 34% 60%); --s: 52%; --l: 70%; --glow: 0%; }
+.dark .case { --edge: hsl(var(--w) 58% 66%); --wood: hsl(var(--w) 40% 30%); --wood2: hsl(var(--w) 38% 21%); --deep: hsl(var(--w) 42% 11%); --plate: hsl(var(--w) 34% 17%); --s: 62%; --l: 14%; --glow: 1.5%; }
+/* the same case again, a step away in a direction there is no word for, and its corners joined to this one */
+.frame { position: absolute; inset: -11px -11px 11px 11px; --edge: hsl(calc(var(--w) + 70) 60% 42%); border: 1.6px solid var(--edge); border-radius: 12px 10px 0 0; opacity: .85; pointer-events: none; z-index: -1; }
+.dark .frame { --edge: hsl(calc(var(--w) + 70) 75% 66%); } .frame i { position: absolute; width: 15.6px; height: 1.6px; background: linear-gradient(90deg, hsl(var(--w) 60% 55%), var(--edge)); transform: rotate(-45deg); transform-origin: 100% 0; } .frame i:nth-child(1) { left: -13px; top: 1px; } .frame i:nth-child(2) { right: 1px; top: 1px; } .frame i:nth-child(3) { right: 0; bottom: -2px; } .frame i:nth-child(4) { left: -13px; bottom: -2px; } .case[data-shelf="fav"] { grid-column: 1 / -1; } .case[data-shelf="fav"] h2::before { content: ""; display: inline-block; width: 10px; height: 19px; margin-right: .5rem; vertical-align: -3px; background: #ff4f73; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%); }
+.case header { display: flex; align-items: center; flex-wrap: wrap; gap: 0 .4rem; background: var(--plate); border: 2px solid var(--edge); border-bottom: 0; border-radius: 12px 10px 0 0; padding: .4rem .8rem .35rem; min-height: 3.6rem; align-content: center; }
+.case h2 { font-size: 1.1rem; } .case header p { flex-basis: 100%; margin: 0; font-size: .84rem; line-height: 1.3; color: var(--soft); }
+.pen { border: 0; background: none; cursor: pointer; padding: .3rem; margin: -.2rem 0; border-radius: 8px; line-height: 0; } .pen svg { width: 15px; height: 15px; fill: none; stroke: var(--soft); stroke-width: 1.8; stroke-linejoin: round; } .pen:hover svg { stroke: var(--ink); }
+.writing > :not(.write) { display: none; } .write { flex: 1; min-width: 0; padding: .25rem 0 .4rem; } .write label { display: block; font-size: .8rem; color: var(--soft); margin-bottom: .45rem; } .write .row { display: flex; align-items: center; gap: .9rem; }
+.write input { display: block; width: 100%; box-sizing: border-box; margin-top: .1rem; border: 1.5px solid var(--ink); background: var(--card); color: var(--ink); border-radius: 8px; padding: .25em .5em; font-family: inherit; font-size: 1rem; } .write .rename { font-family: var(--hand); font-weight: 700; font-size: 1.1rem; }
+.inside { position: relative; border: 2px solid var(--edge); background: var(--wood2); padding: 0 7px; }
+.boxes { position: absolute; inset: 0; } .boxes i { display: block; height: 152px; border: 13px solid; border-color: var(--deep) var(--wood2) var(--wood) var(--wood2); border-left-width: 9px; border-right-width: 9px; background: var(--deep); position: relative; }
+.boxes svg { display: block; width: 100%; height: 100%; opacity: .8; } .tiny { opacity: .5; } .roof, .side, .floor, .back { --hue: calc(var(--w) + var(--d) * 21); fill: hsl(var(--hue) var(--s) calc(var(--l) + var(--up) + var(--d) * var(--glow))); stroke: hsl(var(--hue) var(--s) calc(var(--l) + var(--up) + var(--d) * var(--glow))); stroke-width: .5; }
+.roof { --up: -6%; } .side { --up: 0%; } .floor { --up: 8%; } .back { --up: -7%; } .ribs { fill: none; stroke: hsl(calc(var(--w) + var(--d) * 21) 60% 35%); stroke-width: .8; stroke-opacity: .6; } .dark .ribs { stroke: hsl(calc(var(--w) + var(--d) * 21) 75% 68%); }
+.inside { background: none; } .boxes i::after { content: ""; position: absolute; left: -9px; right: -9px; bottom: -13px; height: 6px; background: var(--wood); border-top: 1.5px solid var(--edge); border-bottom: 1.5px solid var(--edge); }
+.stand { position: relative; display: flex; flex-wrap: wrap; align-content: flex-start; padding: 0 4px; }
+
+/* the books */
+.book { position: relative; flex: none; height: 152px; padding: 0 1px 9px; border: 0; background: none; display: flex; align-items: flex-end; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: pan-y; }
+.block { width: 100%; height: var(--tall); display: flex; flex-direction: column; align-items: center; color: var(--foil); border-radius: 4px 4px 2px 2px; padding: 11px 0 9px; overflow: hidden; box-shadow: 0 0 0 1.3px rgba(8, 9, 11, .75);
+  background: linear-gradient(90deg, rgba(0, 0, 0, .34), rgba(255, 255, 255, .2) 24%, rgba(255, 255, 255, .04) 55%, rgba(0, 0, 0, .32)), linear-gradient(transparent 5px, var(--foil) 5px 6.5px, transparent 6.5px calc(100% - 6.5px), var(--foil) calc(100% - 6.5px) calc(100% - 5px), transparent calc(100% - 5px)), var(--cloth); }
+.name { flex: 1; min-height: 0; width: 100%; writing-mode: vertical-rl; text-orientation: sideways; font: 600 12px/1.14 var(--type); overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; }
+.block svg { flex: none; width: 19px; height: 19px; margin-top: 4px; } .book path, .cover path { fill: none; stroke: var(--foil); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.kept::before { content: ""; position: absolute; z-index: 1; right: 6px; bottom: calc(var(--tall) + 3px); width: 9px; height: 13px; background: #ff4f73; border: 1px solid #5d0c20; border-radius: 3px 3px 0 0; }
+.book:focus-visible { outline-offset: -1px; } .book.lifted { opacity: .22; } .book.out { opacity: .15; }
+.ghost { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; filter: drop-shadow(0 12px 10px rgba(8, 9, 11, .5)); } .dragging, .dragging * { cursor: grabbing !important; }
+.here { display: none; height: 124px; margin: 17px 3px 11px; padding: 0 .7rem; border: 2px dashed var(--ink); border-radius: 8px; background: var(--card); font-weight: 600; cursor: pointer; } .holding .here { display: block; } .holding .stand { cursor: copy; } .holding .one, .dragging .one { pointer-events: none; opacity: .25; } .holding .one .bod, .dragging .one .bod { pointer-events: none; }
+
+.one { position: absolute; left: -38px; top: -61px; width: 76px; height: 76px; transform-origin: 38px 61px; z-index: 2; pointer-events: none; } .one svg { width: 100%; height: 100%; overflow: visible; } .one .bod { pointer-events: all; cursor: pointer; }
+.one .dimo { --dimo: hsl(var(--h) 62% 33%); --dimow: hsl(var(--h) 72% 87%); } .dark .one .dimo { --dimo: hsl(var(--h) 75% 72%); --dimow: hsl(var(--h) 45% 17%); }
+.one .far { stroke: hsl(calc(var(--h) + 80) 62% 40%); opacity: .75; } .dark .one .far { stroke: hsl(calc(var(--h) + 80) 80% 70%); } .one .iris { fill: hsl(var(--h) 60% 48%); } .thread .hull { fill-opacity: .35 !important; } .thread .near { stroke-width: 2.3 !important; } .thread .far { stroke-width: 1.5 !important; }
+
+/* taken out */
+#card { width: min(41rem, calc(100vw - 1.4rem)); max-height: 92dvh; border: 2px solid var(--ink); border-radius: 20px 16px 22px 15px; background: var(--card); color: var(--ink); padding: 1.5rem; } #card[open] { display: grid; grid-template-columns: 11.5rem 1fr; gap: 1.8rem; align-items: center; }
+#card::backdrop { background: rgba(8, 9, 11, .62); } #card-x { position: absolute; right: .9rem; top: .9rem; }
+#card-book { position: relative; width: 170px; height: 236px; perspective: 900px; margin: 0 auto; } #card-book > span { position: absolute; inset: 0; transform-style: preserve-3d; }
+.cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; padding: 22px 16px 18px 24px; color: var(--foil); border-radius: 3px 8px 8px 3px; font-family: var(--type); box-shadow: 0 0 0 1.5px rgba(8, 9, 11, .8); overflow: hidden;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .38), rgba(255, 255, 255, .18) 5%, rgba(0, 0, 0, .28) 9%, transparent 13%), var(--cloth); } .cover::after { content: ""; position: absolute; inset: 9px 8px 9px 20px; border: 1.5px solid var(--foil); border-radius: 4px; opacity: .65; }
+.cover .t { font-weight: 700; font-size: 15px; line-height: 1.2; } .cover svg { width: 84px; height: 84px; flex: 0 1 84px; min-height: 40px; } .cover path { stroke-width: 2; } .cover .a { font-size: 11.5px; line-height: 1.25; }
+.solid { transform: rotateY(-24deg) rotateX(3deg); } .solid .cover { transform: translateZ(14px); } .pages { position: absolute; right: -14px; top: 4px; bottom: 4px; width: 28px; transform: rotateY(90deg); background: repeating-linear-gradient(90deg, #f7f0df 0 2px, #d5c9ae 2px 3px); }
+.soul { transform: translate(-20px, -14px) rotateY(24deg) scaleX(-1) scale(.94); opacity: .2; }
+#card h2 { font-size: 1.35rem; padding-right: 6.5rem; } #card-what { color: var(--soft); margin: .3rem 0 .8rem; } #card-says { font-family: var(--hand); font-size: 1.1rem; line-height: 1.45; } #card-keep[aria-pressed="true"] { border-color: #e0355c; background: #e0355c; color: #fff; } #card-home { margin-top: .5rem; }
+#hand { position: fixed; z-index: 30; left: 50%; bottom: max(.8rem, env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: min(38rem, calc(100vw - 1.4rem)); display: flex; align-items: center; gap: 1rem; background: var(--card); border: 2px solid var(--ink); border-radius: 16px 13px 18px 12px; padding: .6rem 1rem; line-height: 1.35; } #hand button { flex: none; }
+
+#drawer { position: absolute; top: calc(100% - .2rem); left: 0; width: min(28rem, 100%); max-height: min(70vh, 38rem); overflow: auto; overscroll-behavior: contain; background: var(--card); border: 2px solid var(--ink); border-radius: 16px 13px 18px 12px; padding: 1rem 1.1rem; }
+#drawer .x { float: right; } #drawer h2 { font-size: 1.25rem; } #drawer h3 { font-size: 1rem; margin: 1.1rem 0 .2rem; } #drawer ul { list-style: none; margin: 0; padding: 0; }
+#drawer li button { display: flex; gap: .7rem; width: 100%; text-align: left; border: 0; border-top: 1.5px solid var(--grid); background: none; cursor: pointer; padding: .5rem .2rem; line-height: 1.35; } #drawer li button:hover { background: var(--grid); } #drawer li i { flex: none; width: 9px; border-radius: 2px; } #drawer li span { color: var(--soft); font-size: .88rem; } #drawer li b { display: block; color: var(--ink); font-size: 1rem; }
+
+@media (max-width: 700px) {
+  body[data-page="library"] .find { display: none; } #library { padding: 0 .7rem 5rem; }
+  .door { margin: .7rem 0 .2rem; gap: .2rem .7rem; padding: .6rem .9rem .6rem .4rem; } #gami-here { width: 106px; } .door p { font-size: .98rem; line-height: 1.32; }
+  .tools input { flex: 1; } #cases { gap: 1.9rem; }
+  #card { margin: auto auto 0; width: 100vw; max-width: 100vw; border-width: 2px 0 0; border-radius: 22px 18px 0 0; padding: 1.1rem 1.1rem max(1.1rem, env(safe-area-inset-bottom)); } #card[open] { grid-template-columns: 1fr; gap: .9rem; } #card-book { width: 140px; height: 194px; margin-top: .4rem; } .cover { padding: 18px 13px 14px 20px; } .cover .t { font-size: 13px; } .cover svg { width: 64px; height: 64px; } #card h2 { padding: 0; font-size: 1.25rem; } #card .row .btn { flex: 1 1 auto; text-align: center; }
+  #hand { width: calc(100vw - 1.4rem); justify-content: space-between; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .block { transition: transform .16s ease; } @media (hover: hover) { .book:hover .block { transform: translateY(-9px); } }
+  .look .block { animation: look .9s ease; } @keyframes look { 30% { transform: translateY(-16px); } 60% { transform: none; } 80% { transform: translateY(-7px); } }
+  #card[open] .solid { animation: takeout .5s cubic-bezier(.2, .8, .3, 1); } @keyframes takeout { from { transform: translateY(40px) rotateY(78deg); } }
+  #card[open] .soul { animation: drift 7s ease-in-out infinite alternate; } @keyframes drift { to { transform: translate(24px, -10px) rotateY(-30deg) scaleX(-1) scale(.9); opacity: .34; } }
+}

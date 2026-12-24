@@ -3,7 +3,7 @@
   var API   = '/api/sync/';
   var KEYS  = ["mathmap_progress","mathmap_activity","mathmap_prac",
                "mathmap_notes_order","mathmap_global_scroll","mathmap_gami",
-               "gami_read_pos","mwg_work","mwg_route"];
+               "gami_read_pos","mwg_work","mwg_route","mwg_seen","mwg_library"];
   var LS_ME='mathmap_sync_me', LS_GROUP='mathmap_sync_group',
       LS_BASE='mathmap_sync_base', LS_REV='mathmap_sync_rev', LS_WHEN='mathmap_sync_when',
       LS_TOUCH='mathmap_sync_touched';   
@@ -32,8 +32,8 @@
     });
   }
   function baseSnap(){ try{ return JSON.parse(get(LS_BASE)||'{}'); }catch(e){ return {}; } }
-  var GROW = {mathmap_activity:1, mathmap_gami:1, gami_read_pos:1};
-  /* For each problem, whichever device touched it last is right. */
+  var GROW = {mathmap_activity:1, mathmap_gami:1, gami_read_pos:1, mwg_seen:1};
+  /* For each problem, and each rift in the library, whichever device touched it last is right. */
   function latest(a,b){
     var o={}, k;
     for(k in a) o[k]=a[k];
@@ -87,7 +87,7 @@
       if(l===undefined){ out[k]=c; return; }
       if(c===undefined){ out[k]=l; return; }
       var lp=parse(l), cp=parse(c), bp=parse(b);
-      if(k==='mwg_work'){ out[k]=JSON.stringify(latest(lp||{},cp||{})); return; }
+      if(k==='mwg_work'||k==='mwg_library'){ out[k]=JSON.stringify(latest(lp||{},cp||{})); return; }
       if(GROW[k]){                       
         out[k]=JSON.stringify(grow(lp,cp)); return;
       }

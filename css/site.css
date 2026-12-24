@@ -67,7 +67,7 @@ main { padding: 0 clamp(1rem, 3vw, 2.2rem) 4rem; }
 
 /* ---------- home ---------- */
 .now { display: flex; align-items: center; gap: 1.2rem; margin: .4rem 0 1rem; }
-.now img { width: 104px; height: 106px; flex: none; }
+.now img { width: 124px; height: auto; flex: none; }
 .now h1 { font-size: clamp(1.35rem, 2.6vw, 1.95rem); }
 .now p { margin: .3rem 0 .8rem; color: var(--soft); max-width: 60ch; }
 .now .row { display: flex; gap: .6rem 1rem; flex-wrap: wrap; align-items: center; }
@@ -178,7 +178,6 @@ li.started > .dot { background: linear-gradient(0deg, var(--lvw) var(--p), var(-
 .body h3 { font-size: 1rem; margin: 0 0 .4rem; }
 .prob { border-top: 1.5px solid var(--grid); padding: .9rem 0 .8rem; }
 .prob .q { margin-bottom: .6rem; }
-.prob .a { border-left: 4px solid var(--mark); padding: .15rem 0 .15rem .9rem; margin: .2rem 0 .9rem; }
 .prob .q.burning { position: relative; margin: .5rem 0 1rem; padding: .8rem 1.6rem 3.4rem; border: 2px solid var(--ember); border-radius: 14px 11px 9px 8px; background: linear-gradient(transparent 35%, color-mix(in srgb, var(--ember) 26%, transparent)); }
 .burning .held { position: relative; }
 .flames { position: absolute; inset: 0 2px -4px; pointer-events: none; }
@@ -188,6 +187,11 @@ li.started > .dot { background: linear-gradient(0deg, var(--lvw) var(--p), var(-
 .btn.feed { border-color: var(--ember); color: var(--ember); } .btn.feed:hover { background: var(--ember); color: var(--paper); }
 .k-hot { width: 13px; height: 21px; vertical-align: -4px; margin-right: .45em; }
 .prob .ok { color: var(--lv); font-weight: 600; }
+.verdict { margin-top: .4rem; } .verdict p { margin: 0 0 .8rem; } .verdict .ok { color: var(--lv); font-weight: 600; margin-right: 1rem; }
+/* what Gami noticed about the pages */
+.peek { display: flex; gap: 1.1rem; align-items: flex-start; border: 2.5px solid var(--ink); border-radius: 22px 18px 24px 17px / 18px 24px 17px 22px; background: var(--paper); padding: 1rem 1.2rem; margin: 0 0 1.3rem; } .peek:focus { outline: none; }
+.peek img { width: 92px; height: auto; flex: none; } .peek p { font-family: var(--hand); font-size: 1.08rem; line-height: 1.5; margin: 0 0 .7rem; } .peek ol { margin: 0 0 1rem; padding-left: 1.4rem; } .peek li::marker, .burns li::marker { font-weight: 600; } .peek .prob, .burns .prob { border: 0; padding: .1rem 0 .9rem .2rem; } .burns { padding-left: 1.4rem; margin: 0 0 1rem; }
+@media (max-width: 700px) { .peek { flex-direction: column; gap: .5rem; padding: .9rem 1rem; } .peek img { width: 72px; } }
 .paper { color: var(--soft); font-size: .94rem; margin: .6rem 0 .3rem; }
 .finish { text-align: center; padding: 1.5rem 1rem; }
 .finish img { width: 200px; height: auto; margin: 0 auto; }
@@ -230,7 +234,7 @@ footer { padding: 1.4rem clamp(1rem, 3vw, 2.2rem) 2.2rem; color: var(--soft); fo
 /* on a desktop everything sits a step smaller, and the map stops growing with the window */
 @media (min-width: 961px) {
   html { font-size: calc(16px * var(--scale)); }
-  .now img { width: 96px; height: 98px; }
+  .now img { width: 112px; }
   .map:not(.tall) { width: clamp(860px, 93%, 1420px); max-width: 100%; margin: 0 auto; }
 }
 @media (max-width: 960px) {
@@ -244,7 +248,7 @@ footer { padding: 1.4rem clamp(1rem, 3vw, 2.2rem) 2.2rem; color: var(--soft); fo
   #theme { order: 1; margin-left: auto; } #top nav { order: 2; width: 100%; justify-content: space-between; } .find { order: 3; width: 100%; } .find input { width: 100%; max-width: none; }
   #found { left: 0; right: 0; width: auto; }
   .mapwrap { margin: .6rem -.7rem 0; } main:has(~ #panel:not([hidden])) { padding-bottom: 62vh; }
-  .now { align-items: flex-start; gap: .8rem; } .now img { width: 74px; height: 75px; }
+  .now { align-items: flex-start; gap: .8rem; } .now img { width: 88px; }
   .views .tally { display: none; }
   #panel { top: auto; left: 0; width: auto; max-height: 60vh; border-left: 0; border-top: 2px solid var(--ink); border-radius: 20px 16px 0 0; }
   .body { padding: .1rem 1rem 1.1rem; }
@@ -279,6 +283,7 @@ footer { padding: 1.4rem clamp(1rem, 3vw, 2.2rem) 2.2rem; color: var(--soft); fo
 #scene .facet { fill: none; stroke: var(--alien); stroke-width: .9; opacity: .7; }
 #scene .thorn { fill: var(--alien); } #scene .white { fill: var(--card); stroke: var(--alien); stroke-width: 2; } #scene .slit { fill: var(--alien); }
 #scene .crack { fill: none; stroke: var(--alien); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } #scene .shade { fill: var(--ink); opacity: .16; }
+#gami-wall-time { --alien: #dd7f9b; --alienw: rgba(255, 158, 186, .3); } .dark #gami-wall-time { --alien: #ffc2d2; --alienw: rgba(255, 190, 208, .24); }   /* whatever it drips, it isn't what the plant is made of */
 #scene .membrane { fill: var(--alienw); stroke: var(--alien); stroke-width: 3; } #scene .drip { fill: none; stroke: var(--alien); stroke-width: 2.4; stroke-linecap: round; }
 #scene .glyph { fill: none; stroke: var(--alien); stroke-width: 2; stroke-linecap: round; opacity: .75; } #scene .grain { fill: var(--alien); }
 #c-h, #c-m { font-size: 28px; font-weight: 700; }
@@ -292,7 +297,7 @@ footer { padding: 1.4rem clamp(1rem, 3vw, 2.2rem) 2.2rem; color: var(--soft); fo
 /* Dimo, who is only partly in the room */
 .dimo { --dimo: #0b7f86; --dimow: #d5f1f1; } .dark .dimo { --dimo: #63d8d6; --dimow: #12393d; }
 .dimo .hull { fill: var(--dimow); stroke: var(--dimo); stroke-width: 1.7; stroke-linejoin: round; fill-opacity: .82; }
-.dimo .far, .dimo .near { fill: none; stroke: var(--dimo); stroke-linecap: round; } .dimo .far { stroke-width: .8; opacity: .5; } .dimo .near { stroke-width: 1.4; }
+.dimo .far, .dimo .near { fill: none; stroke: var(--dimo); stroke-linecap: round; } .dimo .far { stroke: hsl(263 62% 45%); stroke-width: 1; opacity: .8; } .dark .dimo .far { stroke: hsl(263 85% 74%); } .dimo .near { stroke-width: 1.4; }
 #scene .dimo .white, .dimo .white { fill: #fff; stroke: var(--dimo); stroke-width: 1.5; } .dimo .iris { fill: #2fb3b3; } .dimo .pupil { fill: #0a2023; } .dimo .shade { fill: var(--ink); }
 /* room above the map for Gami's head and his jumps. It lies over the tabs, so it lets every touch through. */
 #v-map > .mapwrap { padding-top: 6.5rem; margin-top: -5.9rem; overflow-y: hidden; position: relative; pointer-events: none; }

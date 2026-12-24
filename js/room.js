@@ -10,12 +10,12 @@ var AREA_NAMES = [1, 2, 3].concat(Store.gradShown() ? 4 : []).map(function (l) {
 function gotoNode(id) { location.href = UI.topicUrl(id); }
 
 (function () {
-  /* the plant is in crown when every problem up to Advanced is solved. Graduate ones are extra, so it does not count them */
-  var total = Store.core.reduce(function (n, s) { return n + STEPS[s.id].steps.reduce(function (m, t) { return m + t.x.length; }, 0); }, 0);
-  /* The plant changes form at these many solved problems, and never goes back a form for being left alone. */
-  var PHASES = [0, 1, 12, 40, 90, 160, total], NAMES = ['a seed', 'a sprout', 'a cluster', 'a thicket', 'a biter', 'a watcher', 'in crown'];
+  /* the plant is in crown when every step up to Advanced is done. Graduate ones are extra, so it does not count them */
+  var total = Store.core.reduce(function (n, s) { return n + STEPS[s.id].steps.length; }, 0);
+  /* The plant changes form at these many steps, and never goes back a form for being left alone. */
+  var PHASES = [0, 1, 6, 20, 60, 115, total], NAMES = ['a seed', 'a sprout', 'a cluster', 'a thicket', 'a biter', 'a watcher', 'in crown'];
   window.__plantState = function () {
-    var p = 0, w = Store.work(), n = Store.core.reduce(function (n, s) { STEPS[s.id].steps.forEach(function (t, i) { t.x.forEach(function (_, x) { if (Store.solved(s.id, i, x, w)) n++; }); }); return n; }, 0);
+    var p = 0, n = Store.count(Store.core);
     PHASES.forEach(function (at, i) { if (n >= at) p = i; });
     return { best: n, phase: p, stage: p, name: NAMES[p], next: PHASES[p + 1] || 0, wilted: false };
   };
@@ -156,7 +156,7 @@ function gotoNode(id) { location.href = UI.topicUrl(id); }
     }
     var cracks = 'M421 494 L432 506 L425 514 L441 530 M432 506 L446 501' + (p >= 4 ? ' M421 494 L408 508 L414 520 L404 534' : '') + (p >= 5 ? ' M441 530 L452 522 M408 508 L396 503' : '');
     /* what it lives in: a cracked stone that has never touched the floor */
-    g.innerHTML = '<title>The Corollary, ' + st.name + '. It has had ' + UI.plural(st.best, 'problem') + (st.next ? ' and changes again at ' + st.next : '') + '.</title>' +
+    g.innerHTML = '<title>The Corollary, ' + st.name + '. It has had ' + UI.plural(st.best, 'step') + (st.next ? ' and changes again at ' + st.next : '') + '.</title>' +
       '<ellipse class="shade" cx="424" cy="560" rx="30" ry="4" transform="' + L.pot + '"/><g transform="' + L.pot + '"><g class="hover"><path class="ink inside" d="M379 474 L397 459 L451 457 L469 475 L421 494 Z"/><g transform="translate(0 7)">' + o.back + o.front + top + '</g>' +
       '<path class="ink fillcard" d="M379 474 L421 494 L469 475 L459 518 L437 545 L410 548 L388 520 Z"/><path class="ink thin" d="M421 494 L410 548"/>' +
       (p ? '<path class="crack" d="' + cracks + '"/>' : '') +

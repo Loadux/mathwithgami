@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gami’s weird library · Math with Gami</title>
+<meta name="description" content="155 free mathematics books to wander among: puzzles, logic, chance, physics and the far end. Take one off the shelf and Gami says where it really lives.">
+<link rel="canonical" href="https://mathwithgami.com/library">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math with Gami">
+<meta property="og:url" content="https://mathwithgami.com/library">
+<meta property="og:title" content="Gami’s weird library · Math with Gami">
+<meta property="og:description" content="155 free mathematics books to wander among: puzzles, logic, chance, physics and the far end. Take one off the shelf and Gami says where it really lives.">
+<meta property="og:image" content="https://mathwithgami.com/assets/app-512.png">
+<meta property="og:image:alt" content="Gami looking down at a small one-eyed creature that has one hand on Dimo, a tesseract, under three stones marked plus, integral and infinity">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f7f9fb">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/face_icon.png">
+<link rel="apple-touch-icon" href="assets/app-512.png">
+<script src="js/boot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Comic+Neue:wght@400;700&family=Fira+Sans:wght@400;600;700&family=Lora:wght@400;600;700&family=Noto+Sans:wght@400;600;700&family=Shantell+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/library.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script defer src="data/stones.js"></script>
+<script defer src="data/library.js"></script>
+<script defer src="js/store.js"></script>
+<script defer src="js/ui.js"></script>
+<script defer src="js/sync.js"></script>
+<script defer src="js/gami.js"></script>
+<script defer src="js/library.js"></script>
+<script defer src="data/steps-1.js"></script>
+<script defer src="data/steps-2.js"></script>
+<script defer src="data/steps-3.js"></script>
+<script defer src="data/steps-4.js"></script>
+</head>
+<body data-page="library">
+<header id="top"></header>
+<main id="library">
+<div class="door"><svg id="gami-here" viewBox="-66 -84 214 92" aria-hidden="true"></svg><div><h1>Gami’s weird library</h1><p id="says" aria-live="polite"></p></div></div>
+<div class="tools"><input type="search" id="seek" placeholder="Find a book" aria-label="Find a book, an author or a subject" autocomplete="off"><button type="button" class="quiet" id="b-all" aria-expanded="false" aria-controls="drawer">All books</button>
+<div id="drawer" role="region" aria-labelledby="drawer-h" hidden><button type="button" class="quiet x">Close</button><h2 id="drawer-h"></h2><div class="rows"></div></div></div>
+<div id="cases"></div>
+<div id="hand" role="status" hidden></div>
+<dialog id="card" aria-labelledby="card-title"><button type="button" class="quiet" id="card-x">Put it back</button><div id="card-book" aria-hidden="true"></div><div class="about"><h2 id="card-title"></h2><p id="card-what"></p><p id="card-says"></p>
+<div class="row"><a class="btn go" id="card-go" target="_blank" rel="noopener">Open the book</a><button type="button" class="btn" id="card-keep"></button><button type="button" class="btn" id="card-move">Move it</button></div><button type="button" class="linkish" id="card-home">Send it back to Gami’s shelf</button></div></dialog>
+</main>
+</body>
+</html>

@@ -4,348 +4,204 @@
   var JUDSON = 'pdfs/abstract_algebra_t_judson.pdf';
 
   S.real = { main: 'pdfs/basic_analysis_j_lebl.pdf', steps: [
-    { t: 'No gaps', q: 'What do the real numbers have that the fractions lack?', s: '1.1–1.2 Basic Properties; the Set of Real Numbers', p: [23, 35], x: [
-      [r`Find the supremum of $\{1 - \frac1n : n = 1,2,3,\dots\}$ and prove it. Is it a maximum?`, r`It is $1$. Every element is below $1$. If $b < 1$, choose $n > \frac{1}{1-b}$: then $1-\frac1n > b$, so $b$ is not an upper bound. It is not a maximum, because $1$ is not in the set.`] ] },
-    { t: 'Limits, for real this time', q: 'How close is close enough?', s: '2.1–2.2 Sequences and Limits', p: [51, 72], x: [
-      [r`Prove from the definition that $\dfrac{3n+1}{n+2} \to 3$.`, r`$\left|\frac{3n+1}{n+2} - 3\right| = \frac{5}{n+2}$. Given $\varepsilon>0$, take $N > \frac5\varepsilon$. For $n \ge N$ the difference is less than $\varepsilon$. Whoever chooses $\varepsilon$ goes first, and you always have an answer.`] ] },
-    { t: 'Getting a limit for free', q: 'Can you know that something converges without knowing where to?', s: '2.3–2.4 Bolzano–Weierstrass; Cauchy Sequences', p: [73, 86], x: [
-      [r`Let $x_1 = 1$ and $x_{n+1} = \sqrt{2+x_n}$. Prove that it converges, and find the limit.`, r`By induction $x_n < 2$, and $x_{n+1} > x_n$ because $2 + x > x^2$ for $0< x<2$. Increasing and bounded, so it converges. The limit satisfies $L = \sqrt{2+L}$, so $L = 2$. That last step is only allowed because we already knew there was a limit.`] ] },
-    { t: 'Continuity', q: 'Why can you not get from below zero to above it without touching zero?', s: '3.2–3.3 Continuous Functions; the Intermediate Value Theorem', p: [122, 137], x: [
-      [r`Show that $x^3 + x - 1 = 0$ has exactly one solution between $0$ and $1$.`, r`At $0$ the value is $-1$ and at $1$ it is $1$, so by the intermediate value theorem there is at least one. The function is strictly increasing, so there is at most one.`] ] },
-    { t: 'The mean value theorem', q: 'How does local information become global?', s: '4.1–4.2 The Derivative; Mean Value Theorem', p: [155, 170], x: [
-      [r`Prove that $|\sin a - \sin b| \le |a-b|$ for all real $a,b$.`, r`For $a\ne b$ there is a $c$ between them with $\sin a - \sin b = (\cos c)(a-b)$, and $|\cos c| \le 1$.`] ] },
-    { t: 'The Riemann integral', q: 'What can go wrong with area?', s: '5.1–5.3 The Riemann Integral; the Fundamental Theorem', p: [181, 206], x: [
-      [r`Let $f(x) = 1$ when $x$ is rational and $0$ when it is not. Show that $f$ is not Riemann integrable on $[0,1]$.`, r`Every interval contains both kinds of number. So every upper sum is $1$ and every lower sum is $0$, and they never meet.`] ] },
-    { t: 'Limits of functions', q: 'When may you swap two limits?', s: '6.1–6.2 Uniform Convergence; Interchange of Limits', p: [227, 245], x: [
-      [r`On $[0,1]$ let $f_n(x) = x^n$. What is the pointwise limit? Is the convergence uniform?`, r`The limit is $0$ for $x<1$ and $1$ at $x=1$. It is not uniform: a uniform limit of continuous functions is continuous, and this limit jumps.`] ] }
+    { t: 'No gaps', q: 'What do the real numbers have that the fractions lack?', s: '1.1–1.2 Basic Properties; the Set of Real Numbers', p: [23, 35] },
+    { t: 'Limits, for real this time', q: 'How close is close enough?', s: '2.1–2.2 Sequences and Limits', p: [51, 72] },
+    { t: 'Getting a limit for free', q: 'Can you know that something converges without knowing where to?', s: '2.3–2.4 Bolzano–Weierstrass; Cauchy Sequences', p: [73, 86] },
+    { t: 'Continuity', q: 'Why can you not get from below zero to above it without touching zero?', s: '3.2–3.3 Continuous Functions; the Intermediate Value Theorem', p: [122, 137] },
+    { t: 'The mean value theorem', q: 'How does local information become global?', s: '4.1–4.2 The Derivative; Mean Value Theorem', p: [155, 170] },
+    { t: 'The Riemann integral', q: 'What can go wrong with area?', s: '5.1–5.3 The Riemann Integral; the Fundamental Theorem', p: [181, 206] },
+    { t: 'Limits of functions', q: 'When may you swap two limits?', s: '6.1–6.2 Uniform Convergence; Interchange of Limits', p: [227, 245] }
   ] };
 
   S.complex = { main: 'pdfs/complex_example_a49b7f.pdf', steps: [
-    { t: 'Multiplying is turning', q: 'What does it mean to multiply by i?', s: 'Complex Numbers: Algebra and Geometry', p: [11, 20], x: [
-      [r`Work out $(1+i)^8$ without expanding.`, r`$1+i$ has length $\sqrt2$ and angle $45^\circ$. Eight times over, the length is $16$ and the angle is a full turn, so the answer is $16$.`],
-      [r`Find all three cube roots of $8i$.`, r`$\sqrt3+i$, $\;-\sqrt3+i$ and $-2i$. All have length $2$, spaced a third of a turn apart.`] ] },
-    { t: 'Differentiable, but harder', q: 'Why is this so much stricter than ordinary calculus?', s: 'Holomorphicity; the Cauchy–Riemann Equations', p: [35, 42], x: [
-      [r`Show that $f(z) = \bar z$ is not differentiable anywhere.`, r`$\dfrac{\overline{z+h}-\bar z}{h} = \dfrac{\bar h}{h}$. This is $1$ when $h$ is real and $-1$ when $h$ is imaginary, so there is no limit.`] ] },
-    { t: 'Cauchy’s formula', q: 'How can the edge know everything about the inside?', s: 'Cauchy’s Theorem and Integral Formula', p: [77, 84], x: [
-      [r`Evaluate $\displaystyle\oint_{|z|=2} \frac{e^z}{z-1}\,dz$, once anticlockwise.`, r`$2\pi i\,e^1 = 2\pi e\,i$. The point $1$ lies inside the circle, so the formula applies.`] ] },
-    { t: 'Series with a hole in the middle', q: 'What does a function look like next to a bad point?', s: 'Taylor and Laurent Series', p: [130, 141], x: [
-      [r`Find the Laurent series of $\dfrac{1}{z(1-z)}$ for $0 < |z| < 1$.`, r`$\frac1z(1 + z + z^2 + \cdots) = \frac1z + 1 + z + z^2 + \cdots$`] ] },
-    { t: 'Residues', q: 'How do imaginary numbers solve a real integral?', s: 'Classification of Singularities; Residues', p: [148, 156], x: [
-      [r`Use residues to find $\displaystyle\int_{-\infty}^{\infty}\frac{dx}{1+x^2}$.`, r`Close the line with a big half circle above it, whose contribution tends to $0$. The only singularity inside is $i$, with residue $\frac{1}{2i}$. So the integral is $2\pi i\cdot\frac{1}{2i} = \pi$.`] ] }
+    { t: 'Multiplying is turning', q: 'What does it mean to multiply by i?', s: 'Complex Numbers: Algebra and Geometry', p: [11, 20], was: 2 },
+    { t: 'Differentiable, but harder', q: 'Why is this so much stricter than ordinary calculus?', s: 'Holomorphicity; the Cauchy–Riemann Equations', p: [35, 42] },
+    { t: 'Cauchy’s formula', q: 'How can the edge know everything about the inside?', s: 'Cauchy’s Theorem and Integral Formula', p: [77, 84] },
+    { t: 'Series with a hole in the middle', q: 'What does a function look like next to a bad point?', s: 'Taylor and Laurent Series', p: [130, 141] },
+    { t: 'Residues', q: 'How do imaginary numbers solve a real integral?', s: 'Classification of Singularities; Residues', p: [148, 156] }
   ] };
 
   S.measure = { main: 'pdfs/measure_integration_real_analysis_s_axler.pdf', steps: [
-    { t: 'Why start again?', q: 'What is wrong with the integral we have?', s: '1B The Riemann Integral Is Not Good Enough', p: [24, 27], x: [
-      [r`List the rationals in $[0,1]$ as $r_1, r_2, \dots$ and let $f_n$ be $1$ at $r_1,\dots,r_n$ and $0$ elsewhere. What goes wrong with $\lim \int f_n$?`, r`Each $f_n$ is Riemann integrable with integral $0$, and they increase to a limit. That limit, $1$ on the rationals and $0$ elsewhere, is not Riemann integrable. A good theory of integration should survive taking limits.`] ] },
-    { t: 'Outer measure', q: 'How big is a cloud of points?', s: '2A Outer Measure on R', p: [29, 39], x: [
-      [r`Prove that every countable set of real numbers has outer measure zero.`, r`Given $\varepsilon > 0$, cover the $k$th point with an interval of length $\varepsilon/2^k$. The total length is $\varepsilon$, which can be as small as you like. So the rationals, although they are everywhere, take up no room.`] ] },
-    { t: 'What can be measured', q: 'Why not measure everything?', s: '2B–2C Measurable Spaces; Measures', p: [40, 61], x: [
-      [r`Find the smallest $\sigma$-algebra on $\{1,2,3\}$ that contains $\{1\}$.`, r`$\emptyset$, $\{1\}$, $\{2,3\}$ and $\{1,2,3\}$. Complements force the third, and unions add nothing new.`] ] },
-    { t: 'Lebesgue measure', q: 'Can a set be enormous and weigh nothing?', s: '2D Lebesgue Measure', p: [62, 76], x: [
-      [r`The Cantor set is what remains after removing the open middle third of $[0,1]$, then of each piece, for ever. What is its measure?`, r`$0$. After $n$ rounds the length left is $\left(\frac23\right)^n \to 0$. Yet it has as many points as the whole interval.`] ] },
-    { t: 'A better integral', q: 'When may you take the limit inside?', s: '3A–3B Integration; Limits of Integrals', p: [89, 115], x: [
-      [r`Let $f_n = n$ on $(0,\frac1n)$ and $0$ elsewhere. Compare $\lim\int f_n$ with $\int \lim f_n$. Why does dominated convergence not apply?`, r`Every $\int f_n = 1$, but $f_n(x)\to0$ for each $x$, so the other side is $0$. Any function above all of the $f_n$ has to be at least about $\frac1x$ near $0$, and that has infinite integral. So nothing integrable dominates them.`] ] }
+    { t: 'Why start again?', q: 'What is wrong with the integral we have?', s: '1B The Riemann Integral Is Not Good Enough', p: [24, 27] },
+    { t: 'Outer measure', q: 'How big is a cloud of points?', s: '2A Outer Measure on R', p: [29, 39] },
+    { t: 'What can be measured', q: 'Why not measure everything?', s: '2B–2C Measurable Spaces; Measures', p: [40, 61] },
+    { t: 'Lebesgue measure', q: 'Can a set be enormous and weigh nothing?', s: '2D Lebesgue Measure', p: [62, 76] },
+    { t: 'A better integral', q: 'When may you take the limit inside?', s: '3A–3B Integration; Limits of Integrals', p: [89, 115] }
   ] };
 
   S.group = { main: JUDSON, steps: [
-    { t: 'Symmetries', q: 'How many ways can you pick something up and put it back?', s: '3.1–3.2 Symmetries; Definitions and Examples', p: [52, 60], x: [
-      [r`How many symmetries does an equilateral triangle have? Find two for which the order matters.`, r`Six: three turns, counting “do nothing”, and three flips. Turning by $120^\circ$ and then flipping gives a different flip from flipping first and then turning.`] ] },
-    { t: 'Subgroups and cycles', q: 'What can a single element build?', s: '3.3, 4.1 Subgroups; Cyclic Subgroups', p: [61, 79], x: [
-      [r`Which elements generate $\mathbb{Z}_{12}$ under addition?`, r`$1$, $5$, $7$ and $11$: those that share no factor with $12$. For instance $4$ only ever reaches $0,4,8$.`] ] },
-    { t: 'Permutations', q: 'How long until the shuffle repeats?', s: '5.1–5.2 Permutation and Dihedral Groups', p: [100, 110], x: [
-      [r`What is the order of $(1\,3\,5)(2\,4)$?`, r`$6$. The first cycle repeats every three steps and the second every two, so both are back together after $\operatorname{lcm}(3,2) = 6$.`] ] },
-    { t: 'Lagrange', q: 'Why does size alone rule so much out?', s: '6.1–6.2 Cosets; Lagrange’s Theorem', p: [123, 126], x: [
-      [r`Prove that a group with a prime number $p$ of elements is cyclic.`, r`Take any element other than the identity. The subgroup it generates has more than one element, and by Lagrange its size divides $p$, so its size is $p$. It is the whole group.`] ] },
-    { t: 'Collapsing a group', q: 'What is left when you ignore a detail?', s: '10.1, 11.1–11.2 Factor Groups; the Isomorphism Theorems', p: [196, 213], x: [
-      [r`The determinant sends invertible $n\times n$ real matrices to nonzero real numbers. What is its kernel, and what does the first isomorphism theorem say?`, r`The kernel is $SL_n(\mathbb{R})$, the matrices with determinant $1$. The theorem says $GL_n(\mathbb{R})/SL_n(\mathbb{R}) \cong \mathbb{R}^*$: forget everything except the determinant, and what remains is multiplication of numbers.`] ] },
-    { t: 'Counting with symmetry', q: 'How many different necklaces are there?', s: '14.1–14.3 Group Actions; Burnside’s Theorem', p: [252, 261], x: [
-      [r`Four beads on a ring, each black or white. How many necklaces are there, if turning one does not make it new?`, r`$6$. Count the colourings that each of the four turns leaves unchanged: $16$, $2$, $4$, $2$. Their average is $\frac{24}{4} = 6$.`] ] }
+    { t: 'Symmetries', q: 'How many ways can you pick something up and put it back?', s: '3.1–3.2 Symmetries; Definitions and Examples', p: [52, 60] },
+    { t: 'Subgroups and cycles', q: 'What can a single element build?', s: '3.3, 4.1 Subgroups; Cyclic Subgroups', p: [61, 79] },
+    { t: 'Permutations', q: 'How long until the shuffle repeats?', s: '5.1–5.2 Permutation and Dihedral Groups', p: [100, 110] },
+    { t: 'Lagrange', q: 'Why does size alone rule so much out?', s: '6.1–6.2 Cosets; Lagrange’s Theorem', p: [123, 126] },
+    { t: 'Collapsing a group', q: 'What is left when you ignore a detail?', s: '10.1, 11.1–11.2 Factor Groups; the Isomorphism Theorems', p: [196, 213] },
+    { t: 'Counting with symmetry', q: 'How many different necklaces are there?', s: '14.1–14.3 Group Actions; Burnside’s Theorem', p: [252, 261] }
   ] };
 
   S.ring = { main: JUDSON, steps: [
-    { t: 'Rings', q: 'Where can two nonzero things multiply to zero?', s: '16.1–16.2 Rings; Integral Domains and Fields', p: [289, 293], x: [
-      [r`In $\mathbb{Z}_{12}$, which elements have a multiplicative inverse, and which are zero divisors?`, r`Inverses: $1,5,7,11$. Zero divisors: $2,3,4,6,8,9,10$, for example $3\cdot4 = 0$. In a finite ring with $1$ every nonzero element is one or the other.`] ] },
-    { t: 'Ideals', q: 'What is the right thing to divide a ring by?', s: '16.3–16.4 Homomorphisms and Ideals', p: [294, 298], x: [
-      [r`Prove that every ideal of $\mathbb{Z}$ is of the form $n\mathbb{Z}$.`, r`If the ideal is not just $\{0\}$, let $n$ be its smallest positive element. For any $a$ in the ideal write $a = qn + s$ with $0\le s< n$. Then $s = a - qn$ is in the ideal, so $s = 0$ by the choice of $n$.`] ] },
-    { t: 'Polynomials as numbers', q: 'What is a prime polynomial?', s: '17.1–17.3 Polynomial Rings; Irreducible Polynomials', p: [318, 328], x: [
-      [r`Show that $x^3 + x + 1$ is irreducible over $\mathbb{Z}_2$.`, r`If a cubic factors, one of the factors is linear, so it has a root. But at $0$ it is $1$, and at $1$ it is $1+1+1 = 1$. No roots, so it does not factor.`] ] },
-    { t: 'When factoring fails', q: 'Is unique factorisation something you can take for granted?', s: '18.1–18.2 Factorization in Integral Domains', p: [341, 350], x: [
-      [r`Find two different factorisations of $6$ in $\mathbb{Z}[\sqrt{-5}]$. Why are they really different?`, r`$2\cdot3 = (1+\sqrt{-5})(1-\sqrt{-5})$. The norm $a^2+5b^2$ is multiplicative, and the four factors have norms $4,9,6,6$. No element has norm $2$ or $3$, so none of the four breaks up further. The only units are $\pm1$, so they are not disguised copies of each other.`] ] },
-    { t: 'Making a bigger field', q: 'How do you add a missing root?', s: '21.1 Extension Fields', p: [395, 402], x: [
-      [r`Every element of $\mathbb{Q}(\sqrt2)$ is $a+b\sqrt2$ with $a,b$ rational. Find the inverse of $3+\sqrt2$ in that form.`, r`$\dfrac{3-\sqrt2}{(3+\sqrt2)(3-\sqrt2)} = \dfrac37 - \dfrac17\sqrt2$.`] ] }
+    { t: 'Rings', q: 'Where can two nonzero things multiply to zero?', s: '16.1–16.2 Rings; Integral Domains and Fields', p: [289, 293] },
+    { t: 'Ideals', q: 'What is the right thing to divide a ring by?', s: '16.3–16.4 Homomorphisms and Ideals', p: [294, 298] },
+    { t: 'Polynomials as numbers', q: 'What is a prime polynomial?', s: '17.1–17.3 Polynomial Rings; Irreducible Polynomials', p: [318, 328] },
+    { t: 'When factoring fails', q: 'Is unique factorisation something you can take for granted?', s: '18.1–18.2 Factorization in Integral Domains', p: [341, 350] },
+    { t: 'Making a bigger field', q: 'How do you add a missing root?', s: '21.1 Extension Fields', p: [395, 402] }
   ] };
 
   S.galois = { main: 'pdfs/galois_balanced_abdcfb.pdf', steps: [
-    { t: 'Numbers that cannot be told apart', q: 'Can algebra tell √2 from −√2?', s: 'Overview of Galois Theory', p: [4, 13], x: [
-      [r`A polynomial with rational coefficients has $1+\sqrt2$ as a root. Prove that $1-\sqrt2$ is one too.`, r`The map $a+b\sqrt2 \mapsto a-b\sqrt2$ respects adding and multiplying and leaves rationals alone. Apply it to $p(1+\sqrt2)=0$ and it becomes $p(1-\sqrt2)=0$.`] ] },
-    { t: 'Unbreakable polynomials', q: 'How can you be sure it does not factor?', s: 'Factorizing and Irreducible Polynomials', p: [43, 48], x: [
-      [r`Show that $x^4 + 10x + 5$ is irreducible over the rationals.`, r`Eisenstein’s criterion with the prime $5$: it divides $10$, $5$ and the missing coefficients, it does not divide the leading $1$, and $25$ does not divide the constant term $5$.`] ] },
-    { t: 'Degree', q: 'How much bigger did the field get?', s: 'The Degree of an Extension', p: [66, 75], x: [
-      [r`Find $[\mathbb{Q}(\sqrt2,\sqrt3):\mathbb{Q}]$.`, r`$4$. Adding $\sqrt2$ doubles the dimension. If $\sqrt3 = a+b\sqrt2$, squaring gives $3 = a^2+2b^2+2ab\sqrt2$, so $ab=0$, and neither case works for rationals. So $\sqrt3$ is new and doubles it again.`] ] },
-    { t: 'Ruler and compass', q: 'Why can nobody double the cube?', s: 'Ruler and Compass Constructions', p: [76, 82], x: [
-      [r`Explain why $\sqrt[3]{2}$ cannot be constructed with a ruler and compass.`, r`Each step of a construction solves at most a quadratic, so it multiplies the degree by $1$ or $2$. Constructible numbers therefore have degree a power of $2$. But $\sqrt[3]2$ is a root of the irreducible $x^3-2$, and has degree $3$.`] ] },
-    { t: 'The Galois group', q: 'What are the symmetries of an equation?', s: 'Splitting Fields; the Galois Group', p: [84, 96], x: [
-      [r`Find the Galois group of $x^3-2$ over $\mathbb{Q}$.`, r`All of $S_3$. The splitting field is $\mathbb{Q}(\sqrt[3]2,\omega)$ with $\omega = e^{2\pi i/3}$, of degree $3\cdot2 = 6$. The group has order $6$ and permutes three roots, so it is every permutation.`] ] },
-    { t: 'The correspondence, and the quintic', q: 'So why is there no formula?', s: 'The Fundamental Theorem; Solvability by Radicals', p: [114, 143], x: [
-      [r`Find every field strictly between $\mathbb{Q}$ and $\mathbb{Q}(\sqrt2,\sqrt3)$, using the subgroups of the Galois group.`, r`The group changes the signs of $\sqrt2$ and $\sqrt3$ independently, so it has order $4$ and three subgroups of order $2$. They match $\mathbb{Q}(\sqrt2)$, $\mathbb{Q}(\sqrt3)$ and $\mathbb{Q}(\sqrt6)$.`],
-      [r`Put the argument about the quintic into three sentences.`, r`Solving by roots of roots builds a field in steps, and each step matches a commutative layer of the Galois group. So a polynomial that can be solved that way has a group which breaks into commutative layers. Some quintics have group $S_5$, which does not, because $A_5$ is simple and not commutative.`] ] }
+    { t: 'Numbers that cannot be told apart', q: 'Can algebra tell √2 from −√2?', s: 'Overview of Galois Theory', p: [4, 13] },
+    { t: 'Unbreakable polynomials', q: 'How can you be sure it does not factor?', s: 'Factorizing and Irreducible Polynomials', p: [43, 48] },
+    { t: 'Degree', q: 'How much bigger did the field get?', s: 'The Degree of an Extension', p: [66, 75] },
+    { t: 'Ruler and compass', q: 'Why can nobody double the cube?', s: 'Ruler and Compass Constructions', p: [76, 82] },
+    { t: 'The Galois group', q: 'What are the symmetries of an equation?', s: 'Splitting Fields; the Galois Group', p: [84, 96] },
+    { t: 'The correspondence, and the quintic', q: 'So why is there no formula?', s: 'The Fundamental Theorem; Solvability by Radicals', p: [114, 143], was: 2 }
   ] };
 
   S.pointset = { main: 'pdfs/general_topology_p_clark.pdf', steps: [
-    { t: 'Distance, loosely', q: 'What is a circle if you can only walk along streets?', s: '2.1–2.2 Metric Geometry; Metric Topology', p: [29, 38], x: [
-      [r`Draw the points at distance $1$ from the origin in the plane when $d = |x_1-x_2|+|y_1-y_2|$, and when $d = \max(|x_1-x_2|,|y_1-y_2|)$. Do these metrics have different open sets?`, r`A diamond and a square. The open sets are the same ones: inside every diamond there is a small square and the other way round, so “near” means the same thing.`] ] },
-    { t: 'Throwing the ruler away', q: 'What is the least you need in order to talk about nearness?', s: '3.1–3.2 Topological Spaces; a Bestiary', p: [99, 103], x: [
-      [r`List every topology on the two-point set $\{a,b\}$.`, r`Four. All of them contain $\emptyset$ and $\{a,b\}$. Then you may add nothing, $\{a\}$, $\{b\}$, or both.`] ] },
-    { t: 'Continuity without epsilon', q: 'What does continuous really mean?', s: '2.4 Continuity; 3.3 Alternative Characterizations', p: [40, 42], x: [
-      [r`If $f: X\to\mathbb{R}$ is continuous, show that $\{x : f(x) < c\}$ is open.`, r`It is the preimage of $(-\infty,c)$, which is open. Continuous means exactly that preimages of open sets are open.`] ] },
-    { t: 'Compactness', q: 'When does an infinite set behave like a finite one?', s: '3.11 Compactness', p: [130, 135], x: [
-      [r`Show from the definition that $(0,1)$ is not compact.`, r`The sets $(\frac1n,1)$ for $n=2,3,\dots$ cover it. Any finite number of them only covers $(\frac1N,1)$ for the largest $N$ used, and misses $\frac{1}{2N}$.`] ] },
-    { t: 'Connectedness', q: 'How do you prove that a line is not a plane?', s: '3.12 Connectedness', p: [136, 139], x: [
-      [r`Prove that $\mathbb{R}$ and $\mathbb{R}^2$ are not homeomorphic.`, r`Remove one point from the line and it falls into two pieces. Remove the matching point from the plane and it stays connected, since you can walk around the hole. A homeomorphism would carry one situation to the other.`] ] },
-    { t: 'Gluing', q: 'How do you make a circle out of a line?', s: '3.7, 3.9 Product and Quotient Topologies', p: [113, 125], x: [
-      [r`Glue the ends of $[0,1]$ together. Which map shows that the result is a circle?`, r`$t \mapsto (\cos2\pi t,\sin2\pi t)$. It is continuous and onto, and it identifies only $0$ and $1$, so it gives a continuous bijection from the glued space. That space is compact and the circle is Hausdorff, so the inverse is continuous too.`] ] }
+    { t: 'Distance, loosely', q: 'What is a circle if you can only walk along streets?', s: '2.1–2.2 Metric Geometry; Metric Topology', p: [29, 38] },
+    { t: 'Throwing the ruler away', q: 'What is the least you need in order to talk about nearness?', s: '3.1–3.2 Topological Spaces; a Bestiary', p: [99, 103] },
+    { t: 'Continuity without epsilon', q: 'What does continuous really mean?', s: '2.4 Continuity; 3.3 Alternative Characterizations', p: [40, 42] },
+    { t: 'Compactness', q: 'When does an infinite set behave like a finite one?', s: '3.11 Compactness', p: [130, 135] },
+    { t: 'Connectedness', q: 'How do you prove that a line is not a plane?', s: '3.12 Connectedness', p: [136, 139] },
+    { t: 'Gluing', q: 'How do you make a circle out of a line?', s: '3.7, 3.9 Product and Quotient Topologies', p: [113, 125] }
   ] };
 
   S.diffgeo = { main: 'pdfs/differential_geometry_elastic_curves_pinkall_gross.pdf', steps: [
-    { t: 'Curves and their length', q: 'How long is a coiled spring?', s: '1.1–1.2 Curves; Length and Arclength', p: [13, 18], x: [
-      [r`Find the length of one turn of the helix $(\cos t, \sin t, t)$.`, r`The speed is $\sqrt{\sin^2t+\cos^2t+1} = \sqrt2$, so one turn has length $2\sqrt2\,\pi$.`] ] },
-    { t: 'Curvature', q: 'How do you put a number on a bend?', s: '3.1–3.2 Plane Curves; Area', p: [38, 44], x: [
-      [r`Show that a circle of radius $R$ has curvature $\frac1R$.`, r`At unit speed it is $R(\cos\frac sR,\sin\frac sR)$. Its unit tangent makes the angle $\frac sR + \frac\pi2$ with the axis, and that angle changes at rate $\frac1R$. Small circles bend hard.`] ] },
-    { t: 'Surfaces', q: 'What does a surface look like up close?', s: '6.1–6.2 Surfaces; Tangent Spaces', p: [94, 100], x: [
-      [r`Find a unit vector at right angles to the surface $z = x^2+y^2$ at $(1,0,1)$.`, r`The tangent vectors are $(1,0,2x) = (1,0,2)$ and $(0,1,2y) = (0,1,0)$. Their cross product is $(-2,0,1)$, so $\frac{1}{\sqrt5}(-2,0,1)$.`] ] },
-    { t: 'Curvature of a surface', q: 'In how many ways can a surface bend at once?', s: '8.1–8.2 Unit Normal; Curvature of a Surface', p: [122, 129], x: [
-      [r`Give the Gaussian curvature of a cylinder and of a sphere of radius $R$.`, r`The cylinder bends in one direction and is straight in the other: $\frac1R\cdot0 = 0$. The sphere bends by $\frac1R$ in both: $\frac1{R^2}$.`] ] },
-    { t: 'The remarkable theorem', q: 'Could an ant tell that its world is curved?', s: '9.2–9.3 Gauss and Codazzi; Theorema Egregium', p: [139, 142], x: [
-      [r`Use the Theorema Egregium to explain why every flat map of the world distorts something.`, r`Gaussian curvature depends only on distances measured inside the surface. A map that kept all distances would keep the curvature, but a sphere has $\frac1{R^2}$ and paper has $0$. A cylinder has $0$ as well, which is why paper rolls up without tearing.`] ] },
-    { t: 'Gauss–Bonnet', q: 'What do all the bends add up to?', s: '10.1–10.2 Curves on Surfaces; Gauss–Bonnet', p: [143, 149], x: [
-      [r`On a sphere of radius $1$, walk from the pole to the equator, a quarter of the way round, and back to the pole. Add up the angles and compare the excess over $180^\circ$ with the area.`, r`Three right angles, so the excess is $\frac{3\pi}2-\pi = \frac\pi2$. The triangle is one eighth of the sphere, with area $\frac{4\pi}{8} = \frac\pi2$. They agree, because the curvature is $1$ and the excess is the total curvature inside.`] ] }
+    { t: 'Curves and their length', q: 'How long is a coiled spring?', s: '1.1–1.2 Curves; Length and Arclength', p: [13, 18] },
+    { t: 'Curvature', q: 'How do you put a number on a bend?', s: '3.1–3.2 Plane Curves; Area', p: [38, 44] },
+    { t: 'Surfaces', q: 'What does a surface look like up close?', s: '6.1–6.2 Surfaces; Tangent Spaces', p: [94, 100] },
+    { t: 'Curvature of a surface', q: 'In how many ways can a surface bend at once?', s: '8.1–8.2 Unit Normal; Curvature of a Surface', p: [122, 129] },
+    { t: 'The remarkable theorem', q: 'Could an ant tell that its world is curved?', s: '9.2–9.3 Gauss and Codazzi; Theorema Egregium', p: [139, 142] },
+    { t: 'Gauss–Bonnet', q: 'What do all the bends add up to?', s: '10.1–10.2 Curves on Surfaces; Gauss–Bonnet', p: [143, 149] }
   ] };
 
   S.fourier = { main: 'pdfs/fourier_balanced_f73ce6.pdf', steps: [
-    { t: 'Fourier series', q: 'Can smooth waves add up to a jump?', s: '1.1 Fourier Series', p: [5, 6], x: [
-      [r`Let $f(x) = 1$ on $(0,\pi)$ and $-1$ on $(-\pi,0)$, repeated. Find its Fourier series.`, r`$f$ is odd, so only sines appear, with $b_n = \frac2\pi\int_0^\pi\sin nx\,dx = \frac{2(1-\cos n\pi)}{\pi n}$. That is $\frac{4}{\pi n}$ for odd $n$ and $0$ for even $n$: $\;\frac4\pi\left(\sin x+\frac{\sin3x}3+\frac{\sin5x}5+\cdots\right)$.`] ] },
-    { t: 'The Fourier transform', q: 'What if it never repeats?', s: '1.2 The Fourier Transform', p: [7, 8], x: [
-      [r`With $\hat f(p) = \int f(x)e^{-2\pi ipx}dx$, find the transform of $e^{-\pi x^2}$.`, r`It is $e^{-\pi p^2}$: this Gaussian is its own transform. Complete the square to $-\pi(x+ip)^2-\pi p^2$ and shift the line of integration. What is left is $\int e^{-\pi x^2}dx = 1$.`] ] },
-    { t: 'Poisson summation', q: 'How can two different infinite sums be equal?', s: '2.1 The Poisson Summation Formula', p: [9, 11], x: [
-      [r`Apply $\sum_n f(n) = \sum_p \hat f(p)$ to $f(x) = e^{-\pi t x^2}$ with $t>0$.`, r`Stretching gives $\hat f(p) = \frac1{\sqrt t}e^{-\pi p^2/t}$. So $\sum_n e^{-\pi tn^2} = \frac{1}{\sqrt t}\sum_n e^{-\pi n^2/t}$. When $t$ is tiny the left side converges slowly, and the right side almost at once.`] ] },
-    { t: 'Distributions', q: 'What is the derivative of a jump?', s: '3.1–3.4 Distributions and their Derivatives', p: [23, 32], x: [
-      [r`Let $H(x)=0$ for $x<0$ and $1$ for $x>0$. Find its derivative as a distribution.`, r`For a test function $\varphi$, $\langle H',\varphi\rangle = -\int_0^\infty\varphi'(x)\,dx = \varphi(0)$. So $H' = \delta$: all the change happens at one point.`] ] },
-    { t: 'The finite version', q: 'What does your phone actually compute?', s: '5.1–5.3 The Finite Fourier Transform', p: [65, 68], x: [
-      [r`Using $F(k) = \sum_{m=0}^{3} f(m)\,e^{-2\pi ikm/4}$, transform $(1,0,0,0)$ and $(1,1,1,1)$. What do you notice?`, r`$(1,1,1,1)$ and $(4,0,0,0)$. A single spike contains every frequency equally, and something constant contains only frequency zero. Sharp in one picture means spread out in the other.`] ] }
+    { t: 'Fourier series', q: 'Can smooth waves add up to a jump?', s: '1.1 Fourier Series', p: [5, 6] },
+    { t: 'The Fourier transform', q: 'What if it never repeats?', s: '1.2 The Fourier Transform', p: [7, 8] },
+    { t: 'Poisson summation', q: 'How can two different infinite sums be equal?', s: '2.1 The Poisson Summation Formula', p: [9, 11] },
+    { t: 'Distributions', q: 'What is the derivative of a jump?', s: '3.1–3.4 Distributions and their Derivatives', p: [23, 32] },
+    { t: 'The finite version', q: 'What does your phone actually compute?', s: '5.1–5.3 The Finite Fourier Transform', p: [65, 68] }
   ] };
 
   S.pde = { main: 'pdfs/pde_v_ivrii.pdf', steps: [
-    { t: 'Telling them apart', q: 'Why do heat and sound behave so differently?', s: 'Introduction; Classification of Equations', p: [11, 24], x: [
-      [r`Is $u_{xx} + 4u_{xy} + u_{yy} = 0$ elliptic, parabolic or hyperbolic?`, r`Hyperbolic. With $A=1$, $2B=4$, $C=1$ we get $B^2-AC = 3 > 0$. It behaves like a wave equation.`] ] },
-    { t: 'Carried along', q: 'What does the simplest one do?', s: '2.1 First Order PDEs', p: [37, 42], x: [
-      [r`Solve $u_t + 3u_x = 0$ with $u(x,0) = e^{-x^2}$.`, r`$u(x,t) = e^{-(x-3t)^2}$. Along the lines $x = x_0+3t$ nothing changes, so the bump just slides to the right at speed $3$.`] ] },
-    { t: 'Waves', q: 'How does a plucked string decide what to do?', s: '2.3–2.5 The Wave Equation; D’Alembert’s Formula', p: [55, 72], x: [
-      [r`Solve $u_{tt} = u_{xx}$ with $u(x,0) = 0$ and $u_t(x,0) = \cos x$.`, r`$u = \frac12\int_{x-t}^{x+t}\cos s\,ds = \frac12\bigl(\sin(x+t)-\sin(x-t)\bigr) = \cos x\sin t$.`] ] },
-    { t: 'Heat', q: 'Why does heat forget?', s: '3.1–3.2 The Heat Equation', p: [109, 123], x: [
-      [r`Let $u_t = u_{xx}$ on the whole line, with $u$ and $u_x$ vanishing far away. Show that $\int u\,dx$ never changes.`, r`$\frac{d}{dt}\int u\,dx = \int u_{xx}\,dx = \bigl[u_x\bigr]_{-\infty}^{\infty} = 0$. Heat spreads out but is never created or lost.`] ] },
-    { t: 'Separating variables', q: 'How do you split a problem into notes?', s: '4.1–4.2 Separation of Variables; Eigenvalue Problems', p: [137, 148], x: [
-      [r`Solve $u_t = u_{xx}$ for $0< x<\pi$, with both ends held at $0$ and $u(x,0) = \sin x+\frac12\sin3x$.`, r`$u = e^{-t}\sin x+\frac12e^{-9t}\sin3x$. Each wave fades at its own rate, and the wigglier one fades nine times as fast. That is why sharp details vanish first.`] ] }
+    { t: 'Telling them apart', q: 'Why do heat and sound behave so differently?', s: 'Introduction; Classification of Equations', p: [11, 24] },
+    { t: 'Carried along', q: 'What does the simplest one do?', s: '2.1 First Order PDEs', p: [37, 42] },
+    { t: 'Waves', q: 'How does a plucked string decide what to do?', s: '2.3–2.5 The Wave Equation; D’Alembert’s Formula', p: [55, 72] },
+    { t: 'Heat', q: 'Why does heat forget?', s: '3.1–3.2 The Heat Equation', p: [109, 123] },
+    { t: 'Separating variables', q: 'How do you split a problem into notes?', s: '4.1–4.2 Separation of Variables; Eigenvalue Problems', p: [137, 148] }
   ] };
 
   S.logic = { main: 'pdfs/logic_example_afb3e7.pdf', steps: [
-    { t: 'A language', q: 'Can everything in mathematics be written in one alphabet?', s: '1.3–1.4 Languages; Terms and Formulas', p: [10, 15], x: [
-      [r`Using only $0$, $1$, $\cdot$, $=$ and logical symbols, write “every nonzero element has an inverse”.`, r`$\forall x\,\bigl(\neg(x=0)\to\exists y\,(x\cdot y=1)\bigr)$.`] ] },
-    { t: 'Truth, somewhere', q: 'True where?', s: '1.7–1.8 Structures; Truth in a Structure', p: [21, 28], x: [
-      [r`Is $\forall x\,\exists y\,(y< x)$ true in the integers? In the natural numbers?`, r`True in the integers, since you can always subtract one. False in the natural numbers, because nothing lies below $0$. A sentence has no truth value until you say what it is about.`] ] },
-    { t: 'Deductions', q: 'What would a proof look like to a machine?', s: '2.2–2.5 Deductions, Axioms, Soundness', p: [35, 45], x: [
-      [r`From $A$, $A\to B$ and $B\to C$, write a deduction of $C$. What would it mean for the system to be sound?`, r`$A$; $A\to B$; so $B$; $B\to C$; so $C$. Sound means that whatever you can deduce is true in every structure where your starting sentences are true. The rules never lead from truth to falsehood.`] ] },
-    { t: 'Completeness', q: 'Is every truth that holds everywhere also provable?', s: '3.2 Completeness', p: [58, 66], x: [
-      [r`Explain why “every consistent set of sentences has a model” gives “if $\varphi$ is true in every model of $\Sigma$, then $\Sigma$ proves $\varphi$”.`, r`Suppose $\Sigma$ does not prove $\varphi$. Then $\Sigma\cup\{\neg\varphi\}$ is consistent, so it has a model. That is a model of $\Sigma$ in which $\varphi$ is false.`] ] },
-    { t: 'Compactness', q: 'What do the numbers look like from outside?', s: '3.3 Compactness', p: [67, 71], x: [
-      [r`Add a constant $c$ to the language of arithmetic, with the sentences $c>0$, $c>1$, $c>2$ and so on. Show that some structure satisfies all of these along with every true sentence of arithmetic.`, r`Any finite number of the new sentences hold in the ordinary numbers if $c$ is taken large enough. By compactness, they can all hold together. In that structure $c$ is bigger than every ordinary number, and no first-order sentence of arithmetic can tell the difference.`] ] },
-    { t: 'Incompleteness', q: 'What can never be settled?', s: '4.1–4.4 Introduction to Incompleteness', p: [80, 85], x: [
-      [r`The set of all true sentences of arithmetic is complete. Why does this not contradict Gödel’s first theorem?`, r`The theorem is about theories whose axioms can be listed by a machine. The set of all truths cannot be: no program lists exactly those. So you may have axioms you can recognise, or every truth, but not both.`] ] }
+    { t: 'A language', q: 'Can everything in mathematics be written in one alphabet?', s: '1.3–1.4 Languages; Terms and Formulas', p: [10, 15] },
+    { t: 'Truth, somewhere', q: 'True where?', s: '1.7–1.8 Structures; Truth in a Structure', p: [21, 28] },
+    { t: 'Deductions', q: 'What would a proof look like to a machine?', s: '2.2–2.5 Deductions, Axioms, Soundness', p: [35, 45] },
+    { t: 'Completeness', q: 'Is every truth that holds everywhere also provable?', s: '3.2 Completeness', p: [58, 66] },
+    { t: 'Compactness', q: 'What do the numbers look like from outside?', s: '3.3 Compactness', p: [67, 71] },
+    { t: 'Incompleteness', q: 'What can never be settled?', s: '4.1–4.4 Introduction to Incompleteness', p: [80, 85] }
   ] };
 
   S.numerical = { main: 'pdfs/tea_time_numerical_analysis_brin.pdf', steps: [
-    { t: 'Losing digits', q: 'How can correct algebra give a wrong answer?', s: '1.1 Accuracy', p: [13, 21], x: [
-      [r`For large $x$, a computer gets $\sqrt{x+1}-\sqrt x$ badly wrong. Why, and how would you rewrite it?`, r`The two roots agree in most of their digits, and subtracting cancels exactly the digits that were reliable. Use $\dfrac{1}{\sqrt{x+1}+\sqrt x}$, which is equal but never subtracts nearby numbers.`] ] },
-    { t: 'Bisection', q: 'How do you find a root with only yes-or-no questions?', s: '2.1 Bisection', p: [53, 61], x: [
-      [r`A root lies in an interval of length $1$. How many halvings until the interval is no longer than one millionth?`, r`$20$, since $2^{20} = 1{,}048{,}576$. It is slow, but it cannot fail.`] ] },
-    { t: 'Newton’s method', q: 'How do you double the correct digits every time?', s: '2.4 Newton’s Method', p: [81, 89], x: [
-      [r`Take two steps of Newton’s method for $x^2-2=0$, starting at $1.5$.`, r`$x\mapsto\frac12\left(x+\frac2x\right)$ gives $1.41667$ and then $1.414216$. The true value is $1.414214$.`] ] },
-    { t: 'Joining the dots', q: 'What passes through all of these?', s: '3.2 Lagrange Polynomials', p: [124, 134], x: [
-      [r`Find the quadratic through $(0,1)$, $(1,3)$ and $(2,7)$.`, r`$x^2+x+1$. Check: $1$, $3$, $7$. There is only one: the difference of two such quadratics would have three roots, so it is zero.`] ] },
-    { t: 'Areas by sampling', q: 'How few points can you get away with?', s: '4.4 Composite Integration', p: [180, 185], x: [
-      [r`Use Simpson’s rule with the points $0,\frac12,1$ on $\int_0^1x^3dx$. How accurate is it?`, r`$\frac16\left(0+4\cdot\frac18+1\right) = \frac14$, which is exact. Simpson’s rule is built from quadratics, but its error on a cubic cancels by symmetry.`] ] },
-    { t: 'Stepping through time', q: 'How do you follow an equation you cannot solve?', s: '6.2–6.3 Taylor Methods; Runge–Kutta', p: [221, 236], x: [
-      [r`Use Euler’s method with step $0.1$ on $y'=y$, $y(0)=1$ to estimate $y(1)$. How far off is it?`, r`Each step multiplies by $1.1$, so $1.1^{10}\approx2.594$. The truth is $e\approx2.718$. Halving the step roughly halves the error, which is why better methods are worth having.`] ] }
+    { t: 'Losing digits', q: 'How can correct algebra give a wrong answer?', s: '1.1 Accuracy', p: [13, 21] },
+    { t: 'Bisection', q: 'How do you find a root with only yes-or-no questions?', s: '2.1 Bisection', p: [53, 61] },
+    { t: 'Newton’s method', q: 'How do you double the correct digits every time?', s: '2.4 Newton’s Method', p: [81, 89] },
+    { t: 'Joining the dots', q: 'What passes through all of these?', s: '3.2 Lagrange Polynomials', p: [124, 134] },
+    { t: 'Areas by sampling', q: 'How few points can you get away with?', s: '4.4 Composite Integration', p: [180, 185] },
+    { t: 'Stepping through time', q: 'How do you follow an equation you cannot solve?', s: '6.2–6.3 Taylor Methods; Runge–Kutta', p: [221, 236] }
   ] };
 
   S.markov = { main: 'pdfs/markov_chains_mixing_times_levin_peres.pdf', steps: [
-    { t: 'No memory', q: 'What if only the present matters?', s: 'Chapter 1: Finite Markov Chains', p: [18, 24], x: [
-      [r`A sunny day is followed by sun with chance $0.9$. A rainy day is followed by sun with chance $0.5$. Today is sunny. What is the chance of sun the day after tomorrow?`, r`$0.9\cdot0.9+0.1\cdot0.5 = 0.86$. It is the top left entry of $P^2$.`] ] },
-    { t: 'Where it settles', q: 'Does it matter where you started?', s: 'Chapter 1: Stationary Distributions', p: [25, 36], x: [
-      [r`In the long run, what fraction of days are sunny?`, r`$\frac56$. The flow from sun to rain must equal the flow back: $\pi_s\cdot0.1 = \pi_r\cdot0.5$, so $\pi_s = 5\pi_r$.`] ] },
-    { t: 'The gambler', q: 'What are your chances against the house?', s: 'Chapter 2: Classical Markov Chains', p: [37, 53], x: [
-      [r`You have $k$ coins and bet one at a time on a fair toss, until you have $n$ or nothing. What is the chance that you reach $n$?`, r`$\frac kn$. If $p_k$ is that chance then $p_k = \frac12(p_{k-1}+p_{k+1})$, so $p_k$ is a straight line in $k$, with $p_0=0$ and $p_n=1$.`] ] },
-    { t: 'Building one to order', q: 'How do you sample from something you cannot list?', s: 'Chapter 3: Metropolis and Glauber Chains', p: [54, 62], x: [
-      [r`Moves are proposed symmetrically, and a move from $x$ to $y$ is accepted with chance $\min\left(1,\frac{\pi(y)}{\pi(x)}\right)$. Show that $\pi$ is stationary.`, r`If $\pi(y)\le\pi(x)$, then $\pi(x)P(x,y) = q\,\pi(y)$ and $\pi(y)P(y,x) = \pi(y)\,q$, where $q$ is the chance of the proposal. They are equal, so the flow balances between every pair. Only ratios of $\pi$ are used, so you never need the total.`] ] },
-    { t: 'How long is long enough?', q: 'How many shuffles until the cards are random?', s: 'Chapter 4: Introduction to Mixing', p: [63, 75], x: [
-      [r`Find the total variation distance between $(0.9,0.1)$ and $(0.5,0.5)$, and say what the number means.`, r`$\frac12(0.4+0.4) = 0.4$. It is the largest possible disagreement about the chance of any event.`] ] },
-    { t: 'Coupling', q: 'How does running two copies help you with one?', s: 'Chapter 5: Coupling', p: [76, 90], x: [
-      [r`Two copies of a chain start in different places and move together once they meet. Explain why the distance between their distributions at time $t$ is at most the chance that they have not met by then.`, r`For any set $A$, the chances that $X_t\in A$ and $Y_t\in A$ can only differ when $X_t\ne Y_t$. So the difference is at most $P(X_t\ne Y_t)$, and that is the chance that they have not met.`] ] }
+    { t: 'No memory', q: 'What if only the present matters?', s: 'Chapter 1: Finite Markov Chains', p: [18, 24] },
+    { t: 'Where it settles', q: 'Does it matter where you started?', s: 'Chapter 1: Stationary Distributions', p: [25, 36] },
+    { t: 'The gambler', q: 'What are your chances against the house?', s: 'Chapter 2: Classical Markov Chains', p: [37, 53] },
+    { t: 'Building one to order', q: 'How do you sample from something you cannot list?', s: 'Chapter 3: Metropolis and Glauber Chains', p: [54, 62] },
+    { t: 'How long is long enough?', q: 'How many shuffles until the cards are random?', s: 'Chapter 4: Introduction to Mixing', p: [63, 75] },
+    { t: 'Coupling', q: 'How does running two copies help you with one?', s: 'Chapter 5: Coupling', p: [76, 90] }
   ] };
 
   S.crypto = { main: 'pdfs/crypto_balanced_b78712.pdf', steps: [
-    { t: 'The perfect cipher', q: 'If it cannot be broken, why does nobody use it?', s: '2.1 Shannon Ciphers and Perfect Security', p: [20, 28], x: [
-      [r`Alice encrypts $m_1$ and $m_2$ with the same one-time pad $k$. What does an eavesdropper learn?`, r`$c_1\oplus c_2 = (m_1\oplus k)\oplus(m_2\oplus k) = m_1\oplus m_2$. The key has vanished, and with ordinary text that is often enough to recover both messages. Each pad must be used once.`] ] },
-    { t: 'Hiding patterns', q: 'Is it enough that each block looks random?', s: '5.1–5.4 Security against Chosen Plaintext Attack', p: [193, 216], x: [
-      [r`A strong block cipher is applied to each block of a picture separately. Why can you still make out the picture?`, r`Equal blocks encrypt to equal blocks, so every flat area stays flat and the outlines survive. Encryption has to be randomised: the same message, sent twice, should look different.`] ] },
-    { t: 'Tamper-proofing', q: 'How do you know nobody changed it on the way?', s: '6.1 Definition of a Message Authentication Code', p: [231, 235], x: [
-      [r`Someone suggests adding a checksum such as CRC, with no key, to detect tampering. What is wrong with that?`, r`An attacker who changes the message can work out the new checksum too. A checksum catches accidents. Catching an enemy needs something the enemy cannot compute, so there has to be a secret key.`] ] },
-    { t: 'Hashes', q: 'How big must a fingerprint be?', s: '8.1–8.4 Collision Resistant Hashing; Birthday Attacks', p: [306, 314], x: [
-      [r`A hash function has $128$-bit outputs. Roughly how many inputs must you try before two of them collide?`, r`About $2^{64}$, the square root of the number of outputs. It is the birthday problem again. That is why modern hashes have at least $256$ bits.`] ] },
-    { t: 'Agreeing on a secret in public', q: 'How can two strangers share a key while everyone listens?', s: '10.4–10.5 Diffie–Hellman; Discrete Logarithms', p: [422, 429], x: [
-      [r`With $p=23$ and $g=5$, Alice picks $6$ and Bob picks $15$. What do they send, and what key do they share?`, r`Alice sends $5^6\equiv8$ and Bob sends $5^{15}\equiv19$. Both work out $19^6\equiv8^{15}\equiv2$. An eavesdropper has $8$ and $19$, and would have to undo a power.`] ] },
-    { t: 'Signatures', q: 'What makes a signature impossible to copy?', s: '13.1–13.4 Digital Signatures', p: [544, 559], x: [
-      [r`Suppose the RSA signature of $m$ were just $m^d\bmod n$. Given signatures on $m_1$ and $m_2$, forge one on another message.`, r`Multiply them: $m_1^dm_2^d = (m_1m_2)^d$ is a valid signature on $m_1m_2$. Real schemes hash the message first, which destroys this structure.`] ] }
+    { t: 'The perfect cipher', q: 'If it cannot be broken, why does nobody use it?', s: '2.1 Shannon Ciphers and Perfect Security', p: [20, 28] },
+    { t: 'Hiding patterns', q: 'Is it enough that each block looks random?', s: '5.1–5.4 Security against Chosen Plaintext Attack', p: [193, 216] },
+    { t: 'Tamper-proofing', q: 'How do you know nobody changed it on the way?', s: '6.1 Definition of a Message Authentication Code', p: [231, 235] },
+    { t: 'Hashes', q: 'How big must a fingerprint be?', s: '8.1–8.4 Collision Resistant Hashing; Birthday Attacks', p: [306, 314] },
+    { t: 'Agreeing on a secret in public', q: 'How can two strangers share a key while everyone listens?', s: '10.4–10.5 Diffie–Hellman; Discrete Logarithms', p: [422, 429] },
+    { t: 'Signatures', q: 'What makes a signature impossible to copy?', s: '13.1–13.4 Digital Signatures', p: [544, 559] }
   ] };
   S.contopt = { main: 'pdfs/linear_programming_c_griffin.pdf', steps: [
-    { t: 'The best you can do', q: 'How do you know you are at the top, without checking everywhere else?', s: '1.1–1.3 Introduction to Optimization', p: [11, 22], x: [
-      [r`You have $100$ metres of fence and a long wall. Fence three sides of a rectangle, with the wall as the fourth. Find the largest area using gradients, and say what the gradients are doing at the answer.`, r`Maximise $xy$ with $2x + y = 100$. At the best point the gradient $(y, x)$ is a multiple of $(2, 1)$, so $y = 2x$. That gives $x = 25$, $y = 50$ and area $1250$. The two gradients point the same way. If they did not, you could slide along the fence constraint and still gain.`] ] },
-    { t: 'Corners', q: 'Why is the best answer to a problem with straight sides always at a corner?', s: '2.1–2.6 Simple Linear Programming Problems', p: [23, 35], x: [
-      [r`Maximise $3x + 2y$ subject to $x + y \le 4$, $x + 3y \le 8$, $x \le 3$ and $x, y \ge 0$. Draw it first.`, r`The corners are $(0,0)$, $(3,0)$, $(3,1)$, $(2,2)$ and $(0, \frac83)$, with values $0$, $9$, $11$, $10$ and $\frac{16}{3}$. The best is $11$, at $(3,1)$. Push the line $3x + 2y = c$ outwards and the last point it touches is a corner.`] ] },
-    { t: 'No false summits', q: 'When is a small improvement search guaranteed to find the real best?', s: '4.1–4.6 Convex Sets and Functions', p: [61, 72], x: [
-      [r`Let $f$ be a convex function on a convex set. Prove that a local minimum of $f$ is a global one.`, r`Let $a$ be a local minimum and suppose $f(b) < f(a)$ for some $b$. For $0 < t \le 1$ the point $(1-t)a + tb$ is in the set, and $f((1-t)a + tb) \le (1-t)f(a) + tf(b) < f(a)$. Taking $t$ small gives points as close to $a$ as you like that are lower than $a$, which is a contradiction.`] ] },
-    { t: 'Walking the edges', q: 'There can be more corners than atoms. Which ones do you visit?', s: '5.1–5.4 The Simplex Method', p: [79, 91], x: [
-      [r`Use the simplex method to maximise $z = 3x + 2y$ with $x + y \le 4$, $x \le 3$ and $x, y \ge 0$. How do you know when to stop?`, r`Add slacks: $x + y + s = 4$ and $x + u = 3$. Start at $x = y = 0$. Bring in $x$. The second row stops it at $x = 3$, and $z = 9 + 2y - 3u$. Now bring in $y$: the first row says $y = 1 - s + u$, so $y = 1$ and $z = 11 - 2s - u$. No variable can increase $z$ any more, so $11$ at $(3,1)$ is the best.`] ] },
-    { t: 'Proof of impossibility', q: 'How do you convince somebody that a problem has no solution at all?', s: '8.2–8.3 Farkas’ Lemma; the Karush–Kuhn–Tucker Conditions', p: [131, 141], x: [
-      [r`Show that no $x, y, z \ge 0$ satisfy both $x + y + z = 1$ and $x + 2y + 3z = 5$. Give a reason that fits on one line.`, r`Three times the first equation minus the second gives $2x + y = -2$, which cannot happen when $x, y \ge 0$. Farkas’ lemma says that a system like this one either has a solution or has a one-line refutation of exactly this kind. There is no third case.`] ] },
-    { t: 'The other side of the problem', q: 'What would somebody pay for one more unit of what is holding you back?', s: '9.1–9.5 Duality', p: [147, 162], x: [
-      [r`Write the dual of: maximise $3x + 2y$ with $x + y \le 4$, $x \le 3$, $x, y \ge 0$. Solve it. What do its variables mean?`, r`Minimise $4a + 3b$ with $a + b \ge 3$, $a \ge 2$ and $a, b \ge 0$. The answer is $a = 2$, $b = 1$, with value $11$, the same as the original. They are prices: relaxing $x + y \le 4$ to $x + y \le 5$ would gain you $2$, and relaxing $x \le 3$ to $x \le 4$ would gain you $1$.`] ] } ] };
+    { t: 'The best you can do', q: 'How do you know you are at the top, without checking everywhere else?', s: '1.1–1.3 Introduction to Optimization', p: [11, 22] },
+    { t: 'Corners', q: 'Why is the best answer to a problem with straight sides always at a corner?', s: '2.1–2.6 Simple Linear Programming Problems', p: [23, 35] },
+    { t: 'No false summits', q: 'When is a small improvement search guaranteed to find the real best?', s: '4.1–4.6 Convex Sets and Functions', p: [61, 72] },
+    { t: 'Walking the edges', q: 'There can be more corners than atoms. Which ones do you visit?', s: '5.1–5.4 The Simplex Method', p: [79, 91] },
+    { t: 'Proof of impossibility', q: 'How do you convince somebody that a problem has no solution at all?', s: '8.2–8.3 Farkas’ Lemma; the Karush–Kuhn–Tucker Conditions', p: [131, 141] },
+    { t: 'The other side of the problem', q: 'What would somebody pay for one more unit of what is holding you back?', s: '9.1–9.5 Duality', p: [147, 162] } ] };
 
   S.info = { main: 'pdfs/information_theory_d_mackay.pdf', steps: [
-    { t: 'How surprised are you?', q: 'Can surprise be measured?', s: '2.4–2.5 Definition of Entropy; Decomposability', p: [44, 46], x: [
-      [r`Four outcomes have probabilities $\frac12, \frac14, \frac18, \frac18$. Find the entropy in bits, and compare it with four equally likely outcomes. Which is harder to guess?`, r`$\frac12\cdot 1 + \frac14\cdot 2 + \frac18\cdot 3 + \frac18\cdot 3 = 1.75$ bits. Four equal outcomes have $\log_2 4 = 2$ bits, which is the most four outcomes can have, so they are harder to guess.`] ] },
-    { t: 'What usually happens', q: 'Why can a long message be squeezed at all?', s: '4.1–4.4 The Source Coding Theorem', p: [79, 92], x: [
-      [r`A bent coin lands heads one time in ten. Its entropy is about $0.469$ bits. You toss it $1000$ times. Roughly how many of the $2^{1000}$ sequences are worth preparing for?`, r`About $2^{469}$. Nearly all the probability sits on sequences with close to $100$ heads, and there are roughly $2^{1000 \times 0.469}$ of those. So about $469$ bits are enough to name what happened, in place of $1000$.`] ] },
-    { t: 'Short names for common things', q: 'How short can the names get before they run into each other?', s: '5.1–5.5 Symbol Codes', p: [103, 113], x: [
-      [r`Build a Huffman code for probabilities $0.4, 0.2, 0.2, 0.1, 0.1$. What is the average length, and how close is it to the best possible?`, r`Join the two smallest again and again: $0.1 + 0.1 = 0.2$, then $0.4$, $0.6$ and $1$. The average length is the sum of the joined weights, $0.2 + 0.4 + 0.6 + 1 = 2.2$ bits. The entropy is about $2.122$ bits, and no code of this kind can beat that. (Your code words may differ from somebody else’s. The average will not.)`] ] },
-    { t: 'What one thing says about another', q: 'If you see the reply, how much do you know about the question?', s: '8.1–8.3 Dependent Random Variables', p: [150, 153], x: [
-      [r`$X$ is a fair bit. $Y$ is $X$, but flipped with probability $f$. Find the mutual information $I(X;Y)$, and check it at $f = 0$, $f = \frac12$ and $f = 1$.`, r`$Y$ is also a fair bit, so $H(Y) = 1$. Given $X$, the only doubt left is whether a flip happened, so $H(Y \mid X) = H_2(f)$. Then $I = 1 - H_2(f)$. At $f = 0$ it is $1$. At $f = \frac12$ it is $0$, because the wire tells you nothing. At $f = 1$ it is $1$ again, because a wire that always lies is as good as one that never does.`] ] },
-    { t: 'A bad telephone', q: 'How much can you get through a line that loses things?', s: '9.1–9.6 Communication over a Noisy Channel', p: [158, 164], x: [
-      [r`An erasure channel delivers each bit correctly with probability $1 - f$. Otherwise it delivers a question mark. Find its capacity.`, r`$I(X;Y) = H(X) - H(X \mid Y)$. When a bit arrives there is no doubt left. When a question mark arrives there is all of it. So $H(X \mid Y) = f\,H(X)$ and $I = (1-f)H(X)$. The most this can be is $1 - f$, with fair bits.`] ] },
-    { t: 'Shannon’s promise', q: 'Must a clearer message always be a slower one?', s: '10.1–10.4 The Noisy-Channel Coding Theorem', p: [174, 181], x: [
-      [r`A line flips each bit with probability $0.1$. You send every bit three times and take a vote. How often is a decoded bit wrong, and at what rate are you sending? What does Shannon’s theorem say about that rate?`, r`Two or three flips fool the vote: $3(0.1)^2(0.9) + (0.1)^3 = 0.028$, at rate $\frac13$. The capacity of this line is $1 - H_2(0.1) \approx 0.531$. So codes exist that send faster than yours, at any rate below $0.531$, with errors as rare as you like. The theorem promises them without showing you one.`] ] } ] };
+    { t: 'How surprised are you?', q: 'Can surprise be measured?', s: '2.4–2.5 Definition of Entropy; Decomposability', p: [44, 46] },
+    { t: 'What usually happens', q: 'Why can a long message be squeezed at all?', s: '4.1–4.4 The Source Coding Theorem', p: [79, 92] },
+    { t: 'Short names for common things', q: 'How short can the names get before they run into each other?', s: '5.1–5.5 Symbol Codes', p: [103, 113] },
+    { t: 'What one thing says about another', q: 'If you see the reply, how much do you know about the question?', s: '8.1–8.3 Dependent Random Variables', p: [150, 153] },
+    { t: 'A bad telephone', q: 'How much can you get through a line that loses things?', s: '9.1–9.6 Communication over a Noisy Channel', p: [158, 164] },
+    { t: 'Shannon’s promise', q: 'Must a clearer message always be a slower one?', s: '10.1–10.4 The Noisy-Channel Coding Theorem', p: [174, 181] } ] };
 
   S.comput = { main: 'pdfs/models_of_computation_erickson.pdf', steps: [
-    { t: 'A machine with almost no memory', q: 'What can you decide if you may only remember a few things?', s: 'Lecture 3, Finite-State Machines', p: [36, 45], x: [
-      [r`Design a machine that reads a binary number from left to right and accepts it exactly when it is divisible by $3$.`, r`Use three states, for the remainder so far: $0$, $1$ and $2$. Reading a digit $b$ turns the number $n$ into $2n + b$, so state $r$ moves to $(2r + b) \bmod 3$. Start in $0$ and accept in $0$. The number can be a million digits long and you still only remember which of three states you are in.`] ] },
-    { t: 'What it can never do', q: 'How do you prove that no machine of this kind will work, however large?', s: 'Lecture 3, Fooling Sets', p: [49, 53], x: [
-      [r`Prove that no finite-state machine accepts exactly the strings $0^n1^n$.`, r`Suppose one does. There are infinitely many strings $0^n$ and finitely many states, so $0^i$ and $0^j$ end in the same state for some $i \ne j$. Feed $1^i$ to both. The machine must now give the same verdict on $0^i1^i$ and $0^j1^i$, but the first should be accepted and the second should not.`] ] },
-    { t: 'Turing’s machine', q: 'What is the least you must add to be able to compute anything at all?', s: 'Lecture 6, Turing Machines', p: [102, 115], x: [
-      [r`Describe, in words, a Turing machine that accepts a string of $0$s and $1$s when it has as many of one as of the other. About how many steps does it need for length $n$?`, r`Scan for the first symbol not crossed out and cross it out. Keep going until you find an uncrossed symbol of the other kind, and cross that out too. Return to the start and repeat. Accept if everything is crossed out, and reject if a symbol has no partner. There are at most $\frac n2$ rounds of at most about $2n$ steps each, so roughly $n^2$ steps.`] ] },
-    { t: 'The question no program can answer', q: 'Can a program tell whether another program will ever stop?', s: 'Lecture 7, Undecidability', p: [122, 134], x: [
-      [r`Suppose somebody sells you $H(P, x)$, which always correctly says whether program $P$ halts on input $x$. Build a program that ruins it.`, r`Let $D(P)$ ask $H(P, P)$. If the answer is “halts”, $D$ loops forever. If the answer is “loops”, $D$ stops. Now run $D(D)$. It halts exactly when $H$ says that it does not. So $H$ was wrong about $D$, and no such $H$ exists.`],
-      [r`Show that no program can always tell whether a given program will ever print the word “hello”.`, r`If one could, you could solve the halting problem. Given $P$ and $x$, write a program that runs $P$ on $x$ with its printing switched off, and then prints “hello”. It prints “hello” exactly when $P$ halts on $x$. You already know that cannot be decided.`] ] },
-    { t: 'Easy to check', q: 'Is finding an answer harder than recognising one?', s: '12.1–12.3 A Game You Can’t Win; P versus NP; NP-hard, NP-easy, NP-complete', p: [397, 402], b: 'pdfs/algorithms_j_erickson.pdf', x: [
-      [r`Suppose you are given a fast program that only says yes or no: can this formula in $n$ variables be made true? Use it to actually find values that make a formula true.`, r`Ask about the whole formula. If the answer is no, stop. Otherwise set the first variable to true and ask again. If it is still possible, keep it. If not, set it to false. Move on to the next variable. After at most $n + 1$ questions every variable has a value. So for this problem, deciding and finding are equally hard, up to a factor of about $n$.`] ] },
-    { t: 'Same difficulty, different clothes', q: 'How can a puzzle about maps be the same puzzle as one about logic?', s: '12.5–12.9 Reductions; Maximum Independent Set; Vertex Cover', p: [403, 412], b: 'pdfs/algorithms_j_erickson.pdf', x: [
-      [r`In a graph with $n$ vertices, prove that a set of vertices has no edge inside it exactly when all the other vertices together touch every edge. What does this say about the two problems “largest independent set” and “smallest vertex cover”?`, r`A set $S$ has no edge inside it exactly when every edge has at least one end outside $S$, which says that the other vertices cover every edge. So $G$ has an independent set of size $k$ exactly when it has a vertex cover of size $n - k$. A fast method for either problem gives a fast method for the other. Both are NP-hard, so nobody expects one.`] ] } ] };
+    { t: 'A machine with almost no memory', q: 'What can you decide if you may only remember a few things?', s: 'Lecture 3, Finite-State Machines', p: [36, 45] },
+    { t: 'What it can never do', q: 'How do you prove that no machine of this kind will work, however large?', s: 'Lecture 3, Fooling Sets', p: [49, 53] },
+    { t: 'Turing’s machine', q: 'What is the least you must add to be able to compute anything at all?', s: 'Lecture 6, Turing Machines', p: [102, 115] },
+    { t: 'The question no program can answer', q: 'Can a program tell whether another program will ever stop?', s: 'Lecture 7, Undecidability', p: [122, 134], was: 2 },
+    { t: 'Easy to check', q: 'Is finding an answer harder than recognising one?', s: '12.1–12.3 A Game You Can’t Win; P versus NP; NP-hard, NP-easy, NP-complete', p: [397, 402], b: 'pdfs/algorithms_j_erickson.pdf' },
+    { t: 'Same difficulty, different clothes', q: 'How can a puzzle about maps be the same puzzle as one about logic?', s: '12.5–12.9 Reductions; Maximum Independent Set; Vertex Cover', p: [403, 412], b: 'pdfs/algorithms_j_erickson.pdf' } ] };
 
   S.noneuclid = { main: 'pdfs/geometry_cosmic_topology_m_hitchman.pdf', steps: [
-    { t: 'A mirror that is round', q: 'What does a reflection look like if the mirror is a circle?', s: '3.2 Inversion', p: [48, 58], x: [
-      [r`Invert the vertical line $x = 2$ in the unit circle. What shape do you get? Give its centre and radius.`, r`A line that misses the centre becomes a circle through the centre. The nearest point $2$ goes to $\frac12$, and the far ends of the line go to $0$. So the image is the circle with diameter from $0$ to $\frac12$: centre $\frac14$, radius $\frac14$. (The point $0$ itself is where infinity lands.)`] ] },
-    { t: 'The maps that bend but do not tear', q: 'Which moves keep circles and angles intact?', s: '3.4 Möbius Transformations', p: [62, 69], x: [
-      [r`Find the Möbius transformation that sends $1 \mapsto 0$, $i \mapsto 1$ and $-1 \mapsto \infty$. Where does it send the unit circle, and the inside of it?`, r`It must be $T(z) = k\dfrac{z-1}{z+1}$, and $T(i) = ki = 1$ gives $k = -i$. Three points of the unit circle land on the real line together with $\infty$, so the whole circle becomes the real line. Since $T(0) = i$, the inside becomes the upper half of the plane.`] ] },
-    { t: 'A world inside a disk', q: 'What if there were many parallels through one point?', s: '5.1–5.2 The Poincaré Disk Model; Figures of Hyperbolic Geometry', p: [91, 100], x: [
-      [r`In the Poincaré disk, take a line and a point not on it. Show that infinitely many lines through the point never meet the first line.`, r`Move the point to the centre with a transformation of the geometry. Lines through the centre are ordinary diameters. The other line is now an arc that does not pass through the centre. Its two ends cut the rim into two unequal pieces, and it bulges towards the centre from the smaller one. Any diameter whose ends both avoid that smaller piece and its mirror image misses the arc, and there are infinitely many of those.`] ] },
-    { t: 'The rim is infinitely far away', q: 'How long is a step, near the edge of the world?', s: '5.3 Measurement in Hyperbolic Geometry', p: [101, 109], x: [
-      [r`In the Poincaré disk the distance from $0$ to $z$ is $\ln\dfrac{1+|z|}{1-|z|}$. How far is it to $\frac12$? To $\frac{9}{10}$? Where must you stop to have walked a distance of $10$?`, r`$\ln 3 \approx 1.10$ and $\ln 19 \approx 2.94$. For a distance of $10$ you need $|z| = \dfrac{e^{10}-1}{e^{10}+1} \approx 0.99991$. You would seem to an outsider to be nearly at the rim. You would have exactly as far to go as when you started.`] ] },
-    { t: 'Size from angles', q: 'Why can you not make a scale model here?', s: '5.4 Area and Triangle Trigonometry', p: [110, 123], x: [
-      [r`A hyperbolic triangle with angles $\alpha, \beta, \gamma$ has area $\pi - (\alpha + \beta + \gamma)$. Find the area of a hexagon with six right angles. Then show that no hyperbolic quadrilateral has four right angles.`, r`Cut the hexagon into $4$ triangles. Its area is $4\pi - 6\cdot\frac{\pi}{2} = \pi$. A quadrilateral is $2$ triangles, so four right angles would give area $2\pi - 4\cdot\frac\pi2 = 0$, which is impossible. In this world, a shape’s angles decide its size.`] ] },
-    { t: 'The other way to break the rule', q: 'What if there were no parallels at all?', s: '6.3–6.4 Measurement in Elliptic Geometry; Revisiting Euclid’s Postulates', p: [142, 154], x: [
-      [r`On the Earth, walk from the North Pole down to the equator, a quarter of the way around it, and back to the pole. What are the three angles, and what is the area? Take the radius to be $6371$ km.`, r`All three are right angles. On a sphere of radius $R$ the area is $R^2(\alpha + \beta + \gamma - \pi) = \frac{\pi}{2}R^2 \approx 6.4 \times 10^7$ km². That is one eighth of the Earth, which you can check by seeing that eight such triangles cover it.`] ] } ] };
+    { t: 'A mirror that is round', q: 'What does a reflection look like if the mirror is a circle?', s: '3.2 Inversion', p: [48, 58] },
+    { t: 'The maps that bend but do not tear', q: 'Which moves keep circles and angles intact?', s: '3.4 Möbius Transformations', p: [62, 69] },
+    { t: 'A world inside a disk', q: 'What if there were many parallels through one point?', s: '5.1–5.2 The Poincaré Disk Model; Figures of Hyperbolic Geometry', p: [91, 100] },
+    { t: 'The rim is infinitely far away', q: 'How long is a step, near the edge of the world?', s: '5.3 Measurement in Hyperbolic Geometry', p: [101, 109] },
+    { t: 'Size from angles', q: 'Why can you not make a scale model here?', s: '5.4 Area and Triangle Trigonometry', p: [110, 123] },
+    { t: 'The other way to break the rule', q: 'What if there were no parallels at all?', s: '6.3–6.4 Measurement in Elliptic Geometry; Revisiting Euclid’s Postulates', p: [142, 154] } ] };
 
   S.dyn = { main: 'pdfs/dynamical_systems_s_sternberg.pdf', steps: [
-    { t: 'Do it again, and again', q: 'Press the same button on a calculator forever. Where do you end up?', s: '1.1–1.5 Iterations and Fixed Points', p: [5, 24], x: [
-      [r`Let $f(x) = \frac12\left(x + \frac2x\right)$ for $x > 0$. Find its fixed point. Show that repeating $f$ closes in on it unusually fast.`, r`$x = \frac12(x + \frac2x)$ gives $x = \sqrt2$. The error after one step is $f(x) - \sqrt2 = \dfrac{(x-\sqrt2)^2}{2x}$, so each new error is about the square of the last one, and the number of correct digits roughly doubles each time. This is Newton’s method. The reason is that $f'(\sqrt2) = 0$.`] ] },
-    { t: 'One dial', q: 'What does a population do when it feeds on what limits it?', s: '2.1 The Logistic Family', p: [25, 34], x: [
-      [r`Let $L(x) = \mu x(1-x)$. Find the fixed point that is not zero, and the values of $\mu$ for which it pulls nearby points in.`, r`$x = \mu x (1-x)$ gives $x = 1 - \frac1\mu$. There $L'(x) = \mu(1-2x) = 2 - \mu$. It attracts when $|2 - \mu| < 1$, which is $1 < \mu < 3$.`] ] },
-    { t: 'The first split', q: 'What happens at the moment a steady state stops being steady?', s: '2.2 Local Bifurcations', p: [35, 42], x: [
-      [r`For $\mu > 3$ the map $L(x) = \mu x(1-x)$ jumps between two points $a$ and $b$. They are the roots of $\mu^2x^2 - \mu(\mu+1)x + (\mu+1) = 0$. For which $\mu$ is this $2$-cycle attracting?`, r`By the chain rule the slope of $L(L(x))$ at either point is $L'(a)L'(b) = \mu^2\bigl(1 - 2(a+b) + 4ab\bigr)$. With $a + b = \frac{\mu+1}{\mu}$ and $ab = \frac{\mu+1}{\mu^2}$ this is $4 + 2\mu - \mu^2 = 5 - (\mu-1)^2$. It lies between $-1$ and $1$ when $3 < \mu < 1 + \sqrt6 \approx 3.449$. After that the cycle splits again.`] ] },
-    { t: 'Period three', q: 'Why does one small cycle force every other one to exist?', s: '2.5 Period 3 Implies All Periods', p: [48, 51], x: [
-      [r`A continuous $f$ on an interval sends $a \to b \to c \to a$, where $a < b < c$. Prove that $f$ has a fixed point, and a point that returns after exactly two steps.`, r`Let $I = [a,b]$ and $J = [b,c]$. By the intermediate value theorem $f(I) \supseteq J$ and $f(J) \supseteq I \cup J$. Since $f(J) \supseteq J$, there is a fixed point in $J$. Following $I \to J \to I$ gives a point $x \in I$ with $f(x) \in J$ and $f(f(x)) = x$. If $x$ were fixed it would lie in both $I$ and $J$, so it would be $b$. But $f(b) = c \ne b$.`] ] },
-    { t: 'The same chaos in disguise', q: 'How do you show that two systems are really one?', s: '3.1–3.5 Conjugacy; Chaos', p: [59, 72], x: [
-      [r`Let $T(x) = 2x$ for $x \le \frac12$ and $T(x) = 2 - 2x$ for $x \ge \frac12$. Let $L(x) = 4x(1-x)$ and $h(x) = \sin^2\frac{\pi x}{2}$. Show that $h(T(x)) = L(h(x))$ on $[0,1]$. How many points satisfy $L^n(x) = x$?`, r`$L(h(x)) = 4\sin^2\frac{\pi x}2\cos^2\frac{\pi x}2 = \sin^2 \pi x$. Also $h(T(x)) = \sin^2 \pi x$ on the first half, and $\sin^2(\pi - \pi x)$ on the second, which is the same. The graph of $T^n$ is $2^n$ straight pieces, each going all the way across $[0,1]$, so it crosses the diagonal $2^n$ times. Since $h$ is one-to-one, $L^n$ also has $2^n$ such points.`] ] },
-    { t: 'Pictures that contain themselves', q: 'How can two simple rules draw something infinitely detailed?', s: '5.3, 6.1–6.2 The Contraction Theorem; Hutchinson’s Theorem', p: [110, 122], x: [
-      [r`The Cantor set is the only closed and bounded non-empty set $C$ with $C = f(C) \cup g(C)$, where $f(x) = \frac x3$ and $g(x) = \frac x3 + \frac23$. Find its total length. Then show that $\frac14$ belongs to it, although $\frac14$ is never the end of a removed interval.`, r`Each stage keeps $\frac23$ of the length, and $(\frac23)^n \to 0$, so the length is $0$. For $\frac14$: solve $f(g(x)) = x$, which is $\frac x9 + \frac29 = x$, so $x = \frac14$. Repeating the contraction $f \circ g$ from any point of $C$ stays in $C$ and closes in on $\frac14$, and $C$ is closed. The ends of removed intervals all have a power of $3$ on the bottom, and $\frac14$ does not.`] ] } ] };
+    { t: 'Do it again, and again', q: 'Press the same button on a calculator forever. Where do you end up?', s: '1.1–1.5 Iterations and Fixed Points', p: [5, 24] },
+    { t: 'One dial', q: 'What does a population do when it feeds on what limits it?', s: '2.1 The Logistic Family', p: [25, 34] },
+    { t: 'The first split', q: 'What happens at the moment a steady state stops being steady?', s: '2.2 Local Bifurcations', p: [35, 42] },
+    { t: 'Period three', q: 'Why does one small cycle force every other one to exist?', s: '2.5 Period 3 Implies All Periods', p: [48, 51] },
+    { t: 'The same chaos in disguise', q: 'How do you show that two systems are really one?', s: '3.1–3.5 Conjugacy; Chaos', p: [59, 72] },
+    { t: 'Pictures that contain themselves', q: 'How can two simple rules draw something infinitely detailed?', s: '5.3, 6.1–6.2 The Contraction Theorem; Hutchinson’s Theorem', p: [110, 122] } ] };
 
   S.rep = { main: 'pdfs/representation_theory_p_etingof.pdf', steps: [
-    { t: 'Groups as matrices', q: 'What do you learn about a group by watching it push things around?', s: '1.1–1.3 Basic Notions', p: [5, 10], x: [
-      [r`$S_3$ acts on $\mathbb C^3$ by permuting coordinates. Find a line that it keeps in place and a plane that it keeps in place. Show that the plane contains no smaller invariant subspace.`, r`The line is spanned by $(1,1,1)$, and the plane is $a + b + c = 0$. Take any $v = (a,b,c) \ne 0$ in the plane. Its entries are not all equal, so say $a \ne b$. Then $v$ minus $v$ with the first two entries swapped is $(a-b)(1,-1,0)$. Permuting that gives $(0,1,-1)$ as well, and the two span the plane. So any invariant subspace that contains $v$ is all of it.`] ] },
-    { t: 'Everything comes apart', q: 'When can you always split off the piece you understand?', s: '3.1 Maschke’s Theorem', p: [33, 34], x: [
-      [r`Let the integers act on $\mathbb C^2$ by $n \mapsto \begin{pmatrix} 1 & n \\ 0 & 1\end{pmatrix}$. Find an invariant line, and show that it has no invariant partner. Why does this not contradict Maschke’s theorem?`, r`The line spanned by $(1,0)$ is fixed. A partner would be a line spanned by some $(a, 1)$, but $1$ sends it to $(a+1, 1)$, which is not a multiple of $(a,1)$. Maschke’s theorem is about finite groups. Its proof averages over the group, and you cannot average over all the integers.`] ] },
-    { t: 'One number per symmetry', q: 'How can the trace of a matrix remember a whole representation?', s: '3.2–3.5 Characters; Orthogonality', p: [34, 38], x: [
-      [r`Find the character of $S_3$ acting on $\mathbb C^3$ by permutations. Use it to count the irreducible pieces.`, r`The trace counts the fixed points: $3$ for the identity, $1$ for each of the three swaps and $0$ for each of the two $3$-cycles. Then $\langle \chi, \chi \rangle = \frac16(9 + 3\cdot 1 + 2 \cdot 0) = 2$. This is the sum of the squares of the multiplicities, and $2 = 1^2 + 1^2$, so there are two different pieces.`] ] },
-    { t: 'The table', q: 'How much of a group fits in one small square of numbers?', s: '3.8–3.9 Character Tables; Tensor Products', p: [40, 43], x: [
-      [r`Let $V$ be the $2$-dimensional irreducible representation of $S_3$, with character $2, 0, -1$ on the identity, the swaps and the $3$-cycles. Break $V \otimes V$ into irreducible pieces.`, r`Characters multiply, so $V \otimes V$ has character $4, 0, 1$. Against the trivial one: $\frac16(4 + 0 + 2) = 1$. Against the sign: $\frac16(4 - 0 + 2) = 1$. Against $V$: $\frac16(8 + 0 - 2) = 1$. So $V \otimes V$ is the trivial one, the sign and $V$, once each. The dimensions agree: $4 = 1 + 1 + 2$.`] ] },
-    { t: 'Facts you could not see before', q: 'What can representations prove about groups that groups cannot prove easily themselves?', s: '4.3–4.5 Algebraic Integers; Frobenius Divisibility; Burnside’s Theorem', p: [49, 54], x: [
-      [r`The dimensions of the irreducible representations divide $|G|$, and their squares add up to $|G|$. The number of $1$-dimensional ones also divides $|G|$. Use these facts to prove that every group of order $15$ is abelian.`, r`The dimensions can be $1$, $3$, $5$ or $15$, but $5^2 > 15$, so only $1$ and $3$. Say there are $a$ of dimension $1$ and $b$ of dimension $3$: $a + 9b = 15$. If $b = 1$ then $a = 6$, which does not divide $15$. So $b = 0$, every irreducible representation is $1$-dimensional, and the group is abelian.`] ] },
-    { t: 'From a part to the whole', q: 'If you know a small piece of the symmetry, can you build the rest?', s: '4.8–4.10 Induced Representations; Frobenius Reciprocity', p: [54, 57], x: [
-      [r`Take the trivial representation of the subgroup $H = \{e, (12)\}$ of $S_3$ and induce it up to $S_3$. Use Frobenius reciprocity to break the result into pieces.`, r`The multiplicity of an irreducible $W$ is how often the trivial representation appears in $W$ when you only look at $H$. That is the average of the character over $e$ and $(12)$. Trivial: $\frac12(1+1) = 1$. Sign: $\frac12(1-1) = 0$. The $2$-dimensional one: $\frac12(2+0) = 1$. So the result is the trivial one plus the $2$-dimensional one, of dimension $3 = 6/2$. It is the permutation action on three things.`] ] } ] };
+    { t: 'Groups as matrices', q: 'What do you learn about a group by watching it push things around?', s: '1.1–1.3 Basic Notions', p: [5, 10] },
+    { t: 'Everything comes apart', q: 'When can you always split off the piece you understand?', s: '3.1 Maschke’s Theorem', p: [33, 34] },
+    { t: 'One number per symmetry', q: 'How can the trace of a matrix remember a whole representation?', s: '3.2–3.5 Characters; Orthogonality', p: [34, 38] },
+    { t: 'The table', q: 'How much of a group fits in one small square of numbers?', s: '3.8–3.9 Character Tables; Tensor Products', p: [40, 43] },
+    { t: 'Facts you could not see before', q: 'What can representations prove about groups that groups cannot prove easily themselves?', s: '4.3–4.5 Algebraic Integers; Frobenius Divisibility; Burnside’s Theorem', p: [49, 54] },
+    { t: 'From a part to the whole', q: 'If you know a small piece of the symmetry, can you build the rest?', s: '4.8–4.10 Induced Representations; Frobenius Reciprocity', p: [54, 57] } ] };
 
   S.commalg = { main: 'pdfs/commutative_algebra_a_gathmann.pdf', steps: [
-    { t: 'Ideals are shapes', q: 'What does a set of polynomials look like?', s: 'Chapter 1, Ideals', p: [9, 17], x: [
-      [r`In $K[x,y]$ let $I = (x^2, xy)$. Find its radical. Then show that $I = (x) \cap (x^2, y)$, and say what the picture is.`, r`$x^2 \in I$, so $x$ is in the radical, and $I \subseteq (x)$, which is prime. So the radical is $(x)$. For the intersection: an element of $(x)$ is $xg$. Modulo $(x^2, y)$ only the constant term of $g$ matters, so $xg \in (x^2,y)$ exactly when $g \in (x,y)$. That gives $x\cdot(x,y) = (x^2, xy)$. The picture is the line $x = 0$, with something extra stuck at the origin that the radical forgets.`] ] },
-    { t: 'Prime and maximal', q: 'Which ideals behave like points?', s: 'Chapter 2, Prime and Maximal Ideals', p: [18, 25], x: [
-      [r`Decide whether each ideal is maximal, prime but not maximal, or neither: $(x^2+1)$ in $\mathbb R[x]$, $(x^2+1)$ in $\mathbb C[x]$, and $(x)$ in $\mathbb Z[x]$.`, r`Look at the quotients. $\mathbb R[x]/(x^2+1) \cong \mathbb C$ is a field, so it is maximal. In $\mathbb C[x]$, $(x-i)(x+i)$ is in the ideal and neither factor is, so it is not even prime. $\mathbb Z[x]/(x) \cong \mathbb Z$ has no zero divisors but is not a field, so $(x)$ is prime and not maximal.`] ] },
-    { t: 'Vector spaces without division', q: 'What survives of linear algebra when you cannot divide?', s: 'Chapter 3, Modules', p: [26, 34], x: [
-      [r`Let $R$ be a ring with exactly one maximal ideal $\mathfrak m$, and $M$ a finitely generated $R$-module. Nakayama’s lemma says that $\mathfrak mM = M$ forces $M = 0$. Use it: if $m_1, \dots, m_k$ span $M/\mathfrak mM$, show that they generate $M$.`, r`Let $N$ be the submodule they generate. Every element of $M$ is something in $N$ plus something in $\mathfrak mM$, so $M = N + \mathfrak mM$. Then $\mathfrak m(M/N) = M/N$. Since $M/N$ is finitely generated, Nakayama gives $M/N = 0$, so $N = M$.`] ] },
-    { t: 'Zooming in', q: 'How do you look at one point of a shape and ignore the rest?', s: 'Chapter 6, Localization', p: [51, 60], x: [
-      [r`Let $R = K[x,y]/(xy)$, the two axes together. What ring do you get by making $x$ invertible? What has happened to the picture?`, r`In $R$ we have $xy = 0$. If $x$ has an inverse, multiply by it to get $y = 0$. What is left is $K[x, x^{-1}]$. Making $x$ invertible throws away every point where $x = 0$, so the whole vertical axis has gone, and the horizontal axis has lost the origin.`] ] },
-    { t: 'Nothing goes on forever', q: 'What stops a chain of ideals from growing without end?', s: 'Chapter 7, Chain Conditions', p: [61, 68], x: [
-      [r`Show that the polynomial ring $K[x_1, x_2, x_3, \dots]$ in infinitely many variables is not Noetherian. Then use it to show that a subring of a Noetherian ring need not be Noetherian.`, r`The chain $(x_1) \subset (x_1,x_2) \subset (x_1,x_2,x_3) \subset \cdots$ never stops: setting $x_1, \dots, x_n$ to $0$ does not make $x_{n+1}$ zero, so each step is new. But this ring has no zero divisors, so it sits inside its field of fractions, and a field is Noetherian because it has only two ideals.`] ] },
-    { t: 'Leaning on a line', q: 'How do you see any shape as a finite cover of something flat?', s: 'Chapters 9–10, Integral Ring Extensions; Noether Normalization and the Nullstellensatz', p: [79, 94], x: [
-      [r`Let $R = K[x,y]/(xy-1)$. Show that $y$ is not integral over $K[x]$. Then find an element $t$ of $R$ such that $R$ is integral over $K[t]$.`, r`If $y^n + a_1(x)y^{n-1} + \cdots + a_n(x) = 0$, multiply by $x^n$ to get $1 + a_1(x)x + \cdots + a_n(x)x^n = 0$ in $K[x]$. Putting $x = 0$ gives $1 = 0$. Now take $t = x + y$. Then $x^2 - tx + 1 = x^2 - x^2 - xy + 1 = 0$, so $x$ is integral over $K[t]$, and $y = t - x$ is too. You have tilted the hyperbola until it stopped having a vertical asymptote.`] ] } ] };
+    { t: 'Ideals are shapes', q: 'What does a set of polynomials look like?', s: 'Chapter 1, Ideals', p: [9, 17] },
+    { t: 'Prime and maximal', q: 'Which ideals behave like points?', s: 'Chapter 2, Prime and Maximal Ideals', p: [18, 25] },
+    { t: 'Vector spaces without division', q: 'What survives of linear algebra when you cannot divide?', s: 'Chapter 3, Modules', p: [26, 34] },
+    { t: 'Zooming in', q: 'How do you look at one point of a shape and ignore the rest?', s: 'Chapter 6, Localization', p: [51, 60] },
+    { t: 'Nothing goes on forever', q: 'What stops a chain of ideals from growing without end?', s: 'Chapter 7, Chain Conditions', p: [61, 68] },
+    { t: 'Leaning on a line', q: 'How do you see any shape as a finite cover of something flat?', s: 'Chapters 9–10, Integral Ring Extensions; Noether Normalization and the Nullstellensatz', p: [79, 94] } ] };
 
   S.func = { main: 'pdfs/measure_integration_real_analysis_s_axler.pdf', steps: [
-    { t: 'Functions as points', q: 'How far apart are two functions?', s: '6C Normed Vector Spaces', p: [178, 187], x: [
-      [r`On the continuous functions on $[0,1]$, compare $\|f\|_\infty = \max|f|$ and $\|f\|_1 = \int_0^1 |f|$. Use $f_n(x) = x^n$ to show that they disagree about what is small.`, r`$\|x^n\|_\infty = 1$ for every $n$, but $\|x^n\|_1 = \frac{1}{n+1} \to 0$. So $x^n$ goes to $0$ in one and stays at distance $1$ from $0$ in the other. In finitely many dimensions this cannot happen: any two norms agree about what converges.`] ] },
-    { t: 'Measuring a function with one number', q: 'Which measurements can you trust not to explode?', s: '6D Linear Functionals', p: [187, 196], x: [
-      [r`Let $\varphi(f) = f(0)$ on the continuous functions on $[0,1]$. Is $\varphi$ bounded with the norm $\max|f|$? And with $\int_0^1|f|$?`, r`With the first, $|f(0)| \le \max|f|$, so it is bounded, with norm $1$ (try $f = 1$). With the second it is not. Take $f_n(x) = \max(0, 1 - nx)$: then $\varphi(f_n) = 1$ but $\int_0^1 f_n = \frac{1}{2n}$, so no constant works.`] ] },
-    { t: 'What completeness buys', q: 'Why does having no gaps force good behaviour everywhere at once?', s: '6E Consequences of Baire’s Theorem', p: [199, 205], x: [
-      [r`Let $V$ be a Banach space, $W$ a normed space, and $T_n : V \to W$ bounded linear maps such that $T_nf$ converges for every $f \in V$. Show that $Tf = \lim T_nf$ is also bounded.`, r`$T$ is linear, because limits are. For each $f$ the sequence $\|T_nf\|$ converges, so it is bounded. By the principle of uniform boundedness there is one $C$ with $\|T_n\| \le C$ for all $n$. Then $\|Tf\| = \lim\|T_nf\| \le C\|f\|$. Without completeness this can fail.`] ] },
-    { t: 'The nearest point', q: 'What is the best approximation, and how do you know that it is best?', s: '8A–8B Inner Product Spaces; Orthogonality', p: [227, 249], x: [
-      [r`Among all functions $a + bx$, find the one closest to $x^2$ in $L^2([0,1])$.`, r`The error $x^2 - a - bx$ must be orthogonal to $1$ and to $x$. That gives $\frac13 = a + \frac b2$ and $\frac14 = \frac a2 + \frac b3$, so $b = 1$ and $a = -\frac16$. The answer is $x - \frac16$. It is best because, for any other line, the square of the distance is this one plus something positive, by Pythagoras.`] ] },
-    { t: 'Infinitely many axes', q: 'What replaces coordinates when there is no last one?', s: '8C Orthonormal Bases', p: [252, 268], x: [
-      [r`On $L^2([-\pi,\pi])$ we have $x = \displaystyle\sum_{n\ge1} \frac{2(-1)^{n+1}}{n}\sin nx$. Use Parseval’s identity to find $\displaystyle\sum_{n\ge1}\frac{1}{n^2}$.`, r`The squared length of $x$ is $\int_{-\pi}^{\pi}x^2\,dx = \frac{2\pi^3}{3}$. The functions $\sin nx$ are orthogonal, each with squared length $\pi$, so the same thing is $\pi\sum\frac{4}{n^2}$. Dividing gives $\sum\frac1{n^2} = \frac{\pi^2}{6}$. It is Pythagoras with infinitely many sides.`] ] },
-    { t: 'Eigenvalues are not enough', q: 'What takes the place of eigenvalues in infinitely many dimensions?', s: '10B Spectrum', p: [309, 320], x: [
-      [r`On $\ell^2$ let $S(a_1,a_2,\dots) = (0,a_1,a_2,\dots)$. Show that $S$ has no eigenvalues, but $0$ is in its spectrum. What are the eigenvalues of the shift the other way, $(a_1,a_2,\dots) \mapsto (a_2,a_3,\dots)$?`, r`If $Sa = \lambda a$ with $\lambda \ne 0$, then $0 = \lambda a_1$, $a_1 = \lambda a_2$ and so on, which makes every $a_k = 0$. If $\lambda = 0$ then $Sa = 0$, so $a = 0$. But $S$ is not onto, since it never reaches $(1,0,0,\dots)$, so it is not invertible and $0$ is in the spectrum. For the other shift, $a_{k+1} = \lambda a_k$ gives $a = (1,\lambda,\lambda^2,\dots)$, which is in $\ell^2$ exactly when $|\lambda| < 1$. Every such $\lambda$ is an eigenvalue.`] ] },
-    { t: 'Matrices again, at last', q: 'Which operators still behave like the ones you know?', s: '10D Spectral Theorem for Compact Operators', p: [341, 351], x: [
-      [r`On $\ell^2$ let $T(a_1,a_2,a_3,\dots) = (a_1, \frac{a_2}{2}, \frac{a_3}{3}, \dots)$. Find its eigenvalues, show that it is a limit of maps with finite-dimensional range, and explain why it has no bounded inverse.`, r`The eigenvalues are $1, \frac12, \frac13, \dots$, with the standard basis vectors. Let $T_N$ keep the first $N$ terms and set the rest to $0$. Then $\|T - T_N\| = \frac{1}{N+1} \to 0$, so $T$ is compact. An inverse would have to send $e_n$ to $ne_n$, which is unbounded. The eigenvalues close in on $0$, and that always happens for a compact operator with infinitely many of them.`] ] } ] };
+    { t: 'Functions as points', q: 'How far apart are two functions?', s: '6C Normed Vector Spaces', p: [178, 187] },
+    { t: 'Measuring a function with one number', q: 'Which measurements can you trust not to explode?', s: '6D Linear Functionals', p: [187, 196] },
+    { t: 'What completeness buys', q: 'Why does having no gaps force good behaviour everywhere at once?', s: '6E Consequences of Baire’s Theorem', p: [199, 205] },
+    { t: 'The nearest point', q: 'What is the best approximation, and how do you know that it is best?', s: '8A–8B Inner Product Spaces; Orthogonality', p: [227, 249] },
+    { t: 'Infinitely many axes', q: 'What replaces coordinates when there is no last one?', s: '8C Orthonormal Bases', p: [252, 268] },
+    { t: 'Eigenvalues are not enough', q: 'What takes the place of eigenvalues in infinitely many dimensions?', s: '10B Spectrum', p: [309, 320] },
+    { t: 'Matrices again, at last', q: 'Which operators still behave like the ones you know?', s: '10D Spectral Theorem for Compact Operators', p: [341, 351] } ] };
 
   S.manifold = { main: 'pdfs/smooth_manifolds_c_gorodski.pdf', steps: [
-    { t: 'Flat, if you stand close enough', q: 'What is a curved space, if there is nothing around it?', s: '1.1–1.2 Submanifolds of Euclidean Spaces; Abstract Smooth Manifolds', p: [9, 14], x: [
-      [r`Use $f(x,y,z) = x^2+y^2+z^2$ to show that the unit sphere is a smooth surface. Then explain why the cone $x^2+y^2 = z^2$ is not one, however you try.`, r`The gradient $(2x,2y,2z)$ is never $0$ where $f = 1$, so $1$ is a regular value and the level set is a smooth surface. For the cone, the gradient of $x^2+y^2-z^2$ vanishes at the origin, so the test says nothing there. The real reason: remove the origin and any small piece of the cone around it falls into two parts. Remove a point from a disk and it stays in one. So near the origin the cone does not look like a plane.`] ] },
-    { t: 'Directions you can leave in', q: 'What is an arrow, if the space it lives in is not flat?', s: '1.3 Tangent Space', p: [15, 19], x: [
-      [r`The orthogonal matrices are those with $A^{\mathsf T}A = I$. Find the tangent space at the identity, and the dimension of the group.`, r`Let $f(A) = A^{\mathsf T}A$, with values in the symmetric matrices. Its derivative at $I$ sends $B$ to $B^{\mathsf T} + B$. That reaches every symmetric matrix $C$, using $B = \frac12C$, so $I$ is a regular point. The tangent space is where $B^{\mathsf T} = -B$, the antisymmetric matrices, of dimension $\frac{n(n-1)}{2}$. For $n = 3$ that is $3$: one for each axis you can turn around.`] ] },
-    { t: 'Curves that almost cross', q: 'When does a smooth map draw a proper copy, and when only a tangle?', s: '1.4 Submanifolds of Smooth Manifolds', p: [20, 25], x: [
-      [r`Let $\gamma(t) = (\sin 2t, \sin t)$ for $-\pi < t < \pi$. Show that $\gamma'$ is never zero and that $\gamma$ never repeats a point. Is its image a submanifold of the plane?`, r`$\gamma' = (2\cos 2t, \cos t)$. If $\cos t = 0$ then $\cos 2t = -1$, so it is never zero. If $\gamma(t) = \gamma(s)$ with $t \neq s$, then $\sin t = \sin s$ forces $s = \pi - t$ or $s = -\pi - t$, so $\sin 2s = -\sin 2t$. Hence $\sin 2t = 0$, which leaves $t = 0$ or $t = \pm\frac\pi2$, and those give $s = \pm\pi$ or $s = t$. So it never repeats. But the image is a figure eight. As $t \to \pm\pi$ the curve comes back to the origin, so near there it looks like a cross and not like a line. It is not an embedded submanifold.`] ] },
-    { t: 'Arrows everywhere', q: 'Does it matter in which order you follow two winds?', s: '1.6–1.7 Vector Fields; Distributions and Foliations', p: [29, 42], x: [
-      [r`On $\mathbb R^3$ let $X = \partial_x$ and $Y = \partial_y + x\,\partial_z$. Find $[X,Y]$. Can there be a surface that is tangent to both everywhere?`, r`$[X,Y] = \partial_z$, because only the coefficient $x$ is differentiated. If a surface were tangent to both $X$ and $Y$, it would be tangent to $[X,Y]$ too. But $\partial_x$, $\partial_y + x\,\partial_z$ and $\partial_z$ are independent at every point, and a surface has only two directions. So there is none.`] ] },
-    { t: 'Things to integrate', q: 'What exactly is dx?', s: '2.1–2.3 Multilinear Algebra; Tensor Bundles; the Exterior Derivative', p: [51, 62], x: [
-      [r`On the plane without the origin let $\omega = \dfrac{x\,dy - y\,dx}{x^2+y^2}$. Show that $d\omega = 0$, but that $\omega$ is not $df$ for any function $f$.`, r`In polar coordinates $\omega = d\theta$ near any point, so $d\omega = 0$. Integrate $\omega$ once around the unit circle: with $x = \cos t$ and $y = \sin t$ you get $\int_0^{2\pi}1\,dt = 2\pi$. If $\omega = df$ the integral around a closed loop would be $0$. The form has noticed the hole.`] ] },
-    { t: 'One theorem for all of them', q: 'What do the big theorems of calculus have in common?', s: '4.1–4.3 Orientation; Stokes’ Theorem; de Rham Cohomology', p: [99, 110], x: [
-      [r`Prove that there is no smooth map $r$ from the closed disk to its boundary circle that leaves every boundary point where it is. Use $\omega$ from the last step and Stokes’ theorem.`, r`Suppose there is. On the boundary $r$ is the identity, so $\int_{S^1} r^*\omega = \int_{S^1}\omega = 2\pi$. By Stokes that equals $\int_D d(r^*\omega) = \int_D r^*(d\omega) = 0$, since $d\omega = 0$. So $2\pi = 0$. You cannot flatten a drum skin onto its rim without tearing it.`] ] } ] };
+    { t: 'Flat, if you stand close enough', q: 'What is a curved space, if there is nothing around it?', s: '1.1–1.2 Submanifolds of Euclidean Spaces; Abstract Smooth Manifolds', p: [9, 14] },
+    { t: 'Directions you can leave in', q: 'What is an arrow, if the space it lives in is not flat?', s: '1.3 Tangent Space', p: [15, 19] },
+    { t: 'Curves that almost cross', q: 'When does a smooth map draw a proper copy, and when only a tangle?', s: '1.4 Submanifolds of Smooth Manifolds', p: [20, 25] },
+    { t: 'Arrows everywhere', q: 'Does it matter in which order you follow two winds?', s: '1.6–1.7 Vector Fields; Distributions and Foliations', p: [29, 42] },
+    { t: 'Things to integrate', q: 'What exactly is dx?', s: '2.1–2.3 Multilinear Algebra; Tensor Bundles; the Exterior Derivative', p: [51, 62] },
+    { t: 'One theorem for all of them', q: 'What do the big theorems of calculus have in common?', s: '4.1–4.3 Orientation; Stokes’ Theorem; de Rham Cohomology', p: [99, 110] } ] };
 
   S.algnt = { main: 'pdfs/algebraic_number_theory_j_s_milne.pdf', steps: [
-    { t: 'When factoring breaks', q: 'What if a number were a product of primes in two different ways?', s: 'Introduction', p: [9, 14], x: [
-      [r`In $\mathbb Z[\sqrt{-5}]$ we have $6 = 2\cdot3 = (1+\sqrt{-5})(1-\sqrt{-5})$. Show that these are really different: none of the four factors can be broken up further.`, r`Use the norm $N(a+b\sqrt{-5}) = a^2+5b^2$, which multiplies. The four factors have norms $4$, $9$, $6$ and $6$. A proper factor would have norm $2$ or $3$, but $a^2+5b^2$ is never $2$ or $3$. So all four are irreducible. The only units are $\pm1$, so $2$ is not a disguised $1 \pm \sqrt{-5}$.`] ] },
-    { t: 'The right whole numbers', q: 'In a bigger number system, which numbers deserve to be called whole?', s: 'Chapter 2, Rings of Integers', p: [27, 39], x: [
-      [r`Show that $\varphi = \frac{1+\sqrt5}{2}$ is an algebraic integer. Then find every algebraic integer $a + b\sqrt5$ with $a, b$ rational.`, r`$\varphi^2 - \varphi - 1 = 0$, so it is one. In general $a+b\sqrt5$ is a root of $x^2 - 2ax + (a^2-5b^2)$, so we need $m = 2a$ and $a^2 - 5b^2$ to be whole numbers. Then $5(2b)^2$ is whole, so $n = 2b$ is whole, because $5$ has no square factor. Finally $m^2 - 5n^2$ must be divisible by $4$, which happens exactly when $m$ and $n$ are both even or both odd. So the integers are $\frac{m+n\sqrt5}{2}$ with $m \equiv n \pmod 2$, which is $\mathbb Z[\varphi]$.`] ] },
-    { t: 'Ideals to the rescue', q: 'How do you repair unique factorisation?', s: 'Chapter 3, Dedekind Domains; Unique Factorization', p: [48, 57], x: [
-      [r`In $\mathbb Z[\sqrt{-5}]$ let $\mathfrak p = (2, 1+\sqrt{-5})$. Show that $\mathfrak p^2 = (2)$ and that $\mathfrak p$ is not generated by one element.`, r`$\mathfrak p^2$ is generated by $4$, $2 + 2\sqrt{-5}$ and $(1+\sqrt{-5})^2 = -4+2\sqrt{-5}$. All are multiples of $2$. The second minus the third is $6$, and $6 - 4 = 2$, so $\mathfrak p^2 = (2)$. If $\mathfrak p = (\alpha)$ then $\alpha^2$ is $2$ times a unit, so $N(\alpha)^2 = 4$ and $N(\alpha) = 2$. But $a^2+5b^2 = 2$ has no solution.`] ] },
-    { t: 'How primes split', q: 'What happens to an ordinary prime in a larger world?', s: 'Chapter 3, Factorization in Extensions', p: [61, 68], x: [
-      [r`Work out how $2$, $3$ and $5$ factor in $\mathbb Z[i]$ by factoring $x^2+1$ modulo each. What does the general pattern say about writing a prime as $a^2+b^2$?`, r`Modulo $2$: $(x+1)^2$, so $(2) = (1+i)^2$. Modulo $3$ it has no roots, so $3$ stays prime. Modulo $5$: $(x-2)(x+2)$, so $(5) = (2+i)(2-i)$. For odd $p$, $-1$ is a square modulo $p$ exactly when $p \equiv 1 \pmod 4$. Then $p$ splits as $(a+bi)(a-bi)$, because every ideal here has one generator, and $p = a^2+b^2$. When $p \equiv 3 \pmod 4$ it cannot be done.`] ] },
-    { t: 'How badly it breaks', q: 'Can you measure how far a number system is from factoring properly?', s: 'Chapter 4, The Finiteness of the Class Number', p: [70, 83], x: [
-      [r`For $\mathbb Q(\sqrt{-5})$ the discriminant is $-20$, and every ideal class contains an ideal of norm at most $\frac{2}{\pi}\sqrt{20}$. Find the class number.`, r`$\frac2\pi\sqrt{20} \approx 2.85$, so only norms $1$ and $2$ matter. Norm $1$ is the whole ring. An ideal of norm $2$ divides $(2) = \mathfrak p^2$, so it is $\mathfrak p = (2,1+\sqrt{-5})$, which is not principal. So there are exactly two classes, and the class number is $2$.`] ] },
-    { t: 'The numbers that divide one', q: 'How many ways can a whole number have a whole inverse?', s: 'Chapter 5, The Unit Theorem', p: [87, 96], x: [
-      [r`Show that the units of $\mathbb Z[\sqrt2]$ are exactly $\pm(1+\sqrt2)^n$.`, r`These are units, since $(1+\sqrt2)(\sqrt2-1) = 1$. Let $u = a+b\sqrt2 > 1$ be a unit and $u' = a-b\sqrt2$. Then $uu' = \pm1$, so $|u'| < 1 < u$. So $a = \frac{u+u'}{2} > 0$ and $b = \frac{u-u'}{2\sqrt2} > 0$. Both are whole, so $a, b \ge 1$ and $u \ge 1+\sqrt2$. Now take any unit $v > 0$ and choose $n$ with $(1+\sqrt2)^n \le v < (1+\sqrt2)^{n+1}$. Then $v(1+\sqrt2)^{-n}$ is a unit that is at least $1$ and less than $1+\sqrt2$, so it is $1$.`] ] } ] };
+    { t: 'When factoring breaks', q: 'What if a number were a product of primes in two different ways?', s: 'Introduction', p: [9, 14] },
+    { t: 'The right whole numbers', q: 'In a bigger number system, which numbers deserve to be called whole?', s: 'Chapter 2, Rings of Integers', p: [27, 39] },
+    { t: 'Ideals to the rescue', q: 'How do you repair unique factorisation?', s: 'Chapter 3, Dedekind Domains; Unique Factorization', p: [48, 57] },
+    { t: 'How primes split', q: 'What happens to an ordinary prime in a larger world?', s: 'Chapter 3, Factorization in Extensions', p: [61, 68] },
+    { t: 'How badly it breaks', q: 'Can you measure how far a number system is from factoring properly?', s: 'Chapter 4, The Finiteness of the Class Number', p: [70, 83] },
+    { t: 'The numbers that divide one', q: 'How many ways can a whole number have a whole inverse?', s: 'Chapter 5, The Unit Theorem', p: [87, 96] } ] };
 }).call(typeof window !== 'undefined' ? window : globalThis, String.raw);

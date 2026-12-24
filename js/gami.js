@@ -72,16 +72,16 @@
     CORNERS.push([ci & 1 ? 1 : -1, ci & 2 ? 1 : -1, ci & 4 ? 1 : -1, ci & 8 ? 1 : -1]);
     for (var cb = 1; cb < 16; cb <<= 1) if (!(ci & cb)) EDGES.push([ci, ci | cb]);
   }
-  /* up: how high it floats. gx, gy: what the eye is on. */
+  /* up: how high it floats. gx, gy: what the eye is on. His relatives in the library bring their own corners and edges, d.V and d.E. */
   G.dimo = function (d, up, gx, gy, off) {
     var ca = Math.cos(d.a), sa = Math.sin(d.a), cb = Math.cos(d.b), sb = Math.sin(d.b), cc = Math.cos(d.c), sc = Math.sin(d.c), ct = .91, st = .41, R = 9.6;
-    var P = CORNERS.map(function (v) {
+    var P = (d.V || CORNERS).map(function (v) {
       var x = v[0] * ca - v[3] * sa, w = v[0] * sa + v[3] * ca, y = v[1] * cb - w * sb; w = v[1] * sb + w * cb;      /* turn in xw, then in yw */
       var k = 2.9 / (2.9 - w); x *= k; y *= k; var z = v[2] * k, x2 = x * cc - z * sc, z2 = x * sc + z * cc, y2 = y * ct - z2 * st, q = 7 / (7 - (y * st + z2 * ct));
       return [x2 * q * R, y2 * q * R, w];
     });
     var near = '', far = '', pts = P.slice().sort(function (p, q) { return p[0] - q[0] || p[1] - q[1]; }), low = [], high = [];
-    EDGES.forEach(function (e) { var p = P[e[0]], q = P[e[1]], s = 'M' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + 'L' + q[0].toFixed(1) + ' ' + q[1].toFixed(1); if (p[2] + q[2] > 0) near += s; else far += s; });
+    (d.E || EDGES).forEach(function (e) { var p = P[e[0]], q = P[e[1]], s = 'M' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + 'L' + q[0].toFixed(1) + ' ' + q[1].toFixed(1); if (p[2] + q[2] > 0) near += s; else far += s; });
     function side(list, p) { while (list.length > 1 && (list[list.length - 1][0] - list[list.length - 2][0]) * (p[1] - list[list.length - 2][1]) - (list[list.length - 1][1] - list[list.length - 2][1]) * (p[0] - list[list.length - 2][0]) <= 0) list.pop(); list.push(p); }
     pts.forEach(function (p) { side(low, p); }); pts.reverse().forEach(function (p) { side(high, p); });
     d.hull.setAttribute('d', 'M' + low.slice(0, -1).concat(high.slice(0, -1)).map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L') + 'Z');

@@ -1,7 +1,7 @@
 /* Taking your progress with you: a link, a file, or a ?save= link opened from the old site. */
 var Save = (function () {
   var KEYS = ['mathmap_progress', 'mathmap_activity', 'mathmap_pos', 'mathmap_prac', 'mathmap_notes_order', 'mathmap_gami', 'mathmap_theme', 'mathmap_display',
-    'gami_read_pos', 'gami_read_night', 'gami_read_spread', 'mwg_work', 'mwg_route', 'mwg_view', 'mwg_grad'];
+    'gami_read_pos', 'gami_read_night', 'gami_read_spread', 'mwg_work', 'mwg_route', 'mwg_view', 'mwg_grad', 'mwg_seen', 'mwg_library'];
   function bundle() {
     var b = {};
     KEYS.forEach(function (k) { var v = localStorage.getItem(k); if (!v) return; try { b[k] = JSON.parse(v); } catch (e) { b[k] = v; } });

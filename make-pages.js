@@ -1,7 +1,8 @@
 /* Run `node make-pages.js` after adding, renaming or removing a topic in data/stones.js.
-   Not needed for edits to steps, problems or books: those show up on their own. */
+   Not needed for edits to steps, questions or books: those show up on their own. */
 const fs = require('fs');
 const { STONES, LEVELS } = require('./data/stones.js');
+const LIBRARY = require('./data/library.js');
 [1, 2, 3, 4].forEach(n => require('./data/steps-' + n + '.js'));
 const N = STONES.filter(s => s.level < 4).length; // Graduate is not counted: it stays folded away
 const HOME = 'https://mathwithgami.com/';
@@ -48,7 +49,7 @@ const DATA = ['data/stones', 'data/steps-1', 'data/steps-2', 'data/steps-3', 'da
 const CORE = [...DATA, 'js/store', 'js/ui', 'js/sync'];
 
 fs.writeFileSync('index.html', head({ up: '', url: '', page: 'home', title: 'Math with Gami: learn mathematics step by step, free', css: ['site'], js: [...CORE, 'js/lzstring', 'js/save', 'js/gami', 'js/map-gami', 'js/home'],
-  desc: `Learn mathematics step by step on a map of ${STONES.length} topics, from counting to graduate level. Free books, short steps and problems with solutions. No account.`,
+  desc: `Learn mathematics step by step on a map of ${STONES.length} topics, from counting to graduate level. Free books, short steps and questions that make you think. No account.`,
   body: `<main>
 <div id="sheet" class="sheet" hidden></div>
 <div id="now" class="now"></div>
@@ -70,8 +71,8 @@ fs.writeFileSync('index.html', head({ up: '', url: '', page: 'home', title: 'Mat
 fs.mkdirSync('topics', { recursive: true });
 const want = new Set(STONES.map(s => s.slug + '.html'));
 fs.readdirSync('topics').forEach(f => { if (!want.has(f)) fs.unlinkSync('topics/' + f); });
-STONES.forEach(s => fs.writeFileSync(`topics/${s.slug}.html`, head({ up: '../', url: 'topics/' + s.slug, page: 'topic', topic: s.id, title: s.name + ' · Math with Gami', desc: s.idea + ' A free book, short steps and problems with solutions.', css: ['site', 'reader'],
-  js: [...CORE, 'lib/pdf.min', 'js/reader', 'js/offline', 'js/topic'],
+STONES.forEach(s => fs.writeFileSync(`topics/${s.slug}.html`, head({ up: '../', url: 'topics/' + s.slug, page: 'topic', topic: s.id, title: s.name + ' · Math with Gami', desc: s.idea + ' A free book, short steps and questions that make you think.', css: ['site', 'reader'],
+  js: [...CORE, ...(fs.existsSync(`data/ask-${s.level}.js`) ? ['data/ask-' + s.level] : []), 'lib/pdf.min', 'js/reader', 'js/pages', 'js/offline', 'js/topic'],
   body: `<main>
 <h1>${esc(s.name)}</h1>
 <p>${LEVELS[s.level].name}. ${esc(s.idea)}</p>
@@ -89,14 +90,26 @@ fs.writeFileSync('room.html', head({ up: '', url: 'room', page: 'room', title: '
 <details><summary>A note, left where you’d find it</summary>
 <p>Welcome to my home, fellow creature. A few things about the room, that nothing may surprise you.</p>
 <p><b>The shield</b> has three spaces, one for each level. They fill as you learn, and each one is finished when you are. Unfold the last part of the map and a small fourth one appears between them.</p>
-<p><b>The plant</b> does not drink water. It drinks solved problems. It has seven forms, and it takes the next one when it has had enough. From the fourth it grows sacs, and small things with legs hatch out of them and wander about. They are harmless. It never wilts and it does not count days. Come back whenever you like and it will be exactly as you left it.</p>
-<p><b>The fire</b> is a cursed thing that eats unproven questions. When a problem beats you, feed it to the fire: the question burns, and so does its stone on the map, until you prove it. If you feed the fire enough it grows a face. Prove something and watch it shrink.</p>
+<p><b>The plant</b> does not drink water. It drinks the steps you finish. It has seven forms, and it takes the next one when it has had enough. From the fourth it grows sacs, and small things with legs hatch out of them and wander about. They are harmless. It never wilts and it does not count days. Come back whenever you like and it will be exactly as you left it.</p>
+<p><b>The fire</b> is a cursed thing that eats unproven questions. When you can’t answer a question, feed it to the fire: the question burns, and so does its stone on the map, until you prove it. If you feed the fire enough it grows a face. Prove something and watch it shrink.</p>
 <p><b>The clock</b> is correct. You will have to work for it.</p>
 <p>That is the room. Sit as long as you like.</p>
 <p>Gami</p></details></div>
 </main>` }));
 
-fs.writeFileSync('you.html', head({ up: '', url: 'you', page: 'you', title: 'You · Math with Gami', css: ['site'], js: [...CORE, 'data/old-map', 'js/lzstring', 'js/save', 'js/offline', 'js/you'],
+fs.writeFileSync('library.html', head({ up: '', url: 'library', page: 'library', title: 'Gami’s weird library · Math with Gami', css: ['site', 'library'], js: ['data/stones', 'data/library', 'js/store', 'js/ui', 'js/sync', 'js/gami', 'js/library'].concat(['data/steps-1', 'data/steps-2', 'data/steps-3', 'data/steps-4']),
+  desc: `${LIBRARY.reduce((n, p) => n + (p.books || []).length, 0)} free mathematics books to wander among: puzzles, logic, chance, physics and the far end. Take one off the shelf and Gami says where it really lives.`,
+  body: `<main id="library">
+<div class="door"><svg id="gami-here" viewBox="-66 -84 214 92" aria-hidden="true"></svg><div><h1>Gami’s weird library</h1><p id="says" aria-live="polite"></p></div></div>
+<div class="tools"><input type="search" id="seek" placeholder="Find a book" aria-label="Find a book, an author or a subject" autocomplete="off"><button type="button" class="quiet" id="b-all" aria-expanded="false" aria-controls="drawer">All books</button>
+<div id="drawer" role="region" aria-labelledby="drawer-h" hidden><button type="button" class="quiet x">Close</button><h2 id="drawer-h"></h2><div class="rows"></div></div></div>
+<div id="cases"></div>
+<div id="hand" role="status" hidden></div>
+<dialog id="card" aria-labelledby="card-title"><button type="button" class="quiet" id="card-x">Put it back</button><div id="card-book" aria-hidden="true"></div><div class="about"><h2 id="card-title"></h2><p id="card-what"></p><p id="card-says"></p>
+<div class="row"><a class="btn go" id="card-go" target="_blank" rel="noopener">Open the book</a><button type="button" class="btn" id="card-keep"></button><button type="button" class="btn" id="card-move">Move it</button></div><button type="button" class="linkish" id="card-home">Send it back to Gami’s shelf</button></div></dialog>
+</main>` }));
+
+fs.writeFileSync('you.html', head({ up: '', url: 'you', page: 'you', title: 'You · Math with Gami', css: ['site'], js: [...CORE, ...[1, 2, 3, 4].map(n => 'data/ask-' + n).filter(f => fs.existsSync(f + '.js')), 'data/old-map', 'js/lzstring', 'js/save', 'js/offline', 'js/you'],
   desc: 'Your progress, your notes and your settings. All of it stays in your browser.',
   body: `<main><div class="you">
 <h1>You</h1>
@@ -127,11 +140,11 @@ fs.writeFileSync('you.html', head({ up: '', url: 'you', page: 'you', title: 'You
 <div class="sync-choice" id="sync-choice"><div class="sync-choice-in"><h3>Two devices, two sets of progress</h3><p id="sync-choice-p">Pick the one to keep. Both devices will use it, and the other is discarded.</p>
 <button type="button" class="sync-opt" id="sync-take-cloud"><b>The other device</b><span id="sync-cloud-when"></span></button><button type="button" class="sync-opt" id="sync-take-local"><b>This device</b><span id="sync-local-when"></span></button></div></div>` }));
 
-console.log('Wrote index.html, room.html, you.html and ' + STONES.length + ' topic pages.');
+console.log('Wrote index.html, room.html, library.html, you.html and ' + STONES.length + ' topic pages.');
 
 /* The list of pages for search engines. */
 fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['', 'room', ...STONES.map(s => 'topics/' + s.slug)].map(u => `<url><loc>${HOME + u}</loc></url>`).join('\n')}
+${['', 'room', 'library', ...STONES.map(s => 'topics/' + s.slug)].map(u => `<url><loc>${HOME + u}</loc></url>`).join('\n')}
 </urlset>
 `);

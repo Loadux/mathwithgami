@@ -217,11 +217,11 @@
       var s = by[id], step = Store.nextStep(id), t = STEPS[id].steps[step], first = !Store.stepsDone(id);
       h = first ? 'Next: ' + UI.esc(s.name) : UI.esc(t.t); p = first ? UI.esc(s.idea) : UI.esc(s.name) + ', step ' + (step + 1) + ' of ' + STEPS[id].steps.length + '. ' + UI.esc(t.q);
       btn = '<a class="btn go" href="' + UI.topicUrl(id, first ? null : step) + '">' + (first ? 'Start' : 'Continue') + '</a>' +
-        (due.length ? '<a href="' + SITE + 'you.html#again">' + UI.plural(due.length, 'old problem') + ' to try again</a>' : '') +
+        (due.length ? '<a href="' + SITE + 'you.html#again">' + UI.plural(due.length, 'old step') + ' to try again</a>' : '') +
         (Store.fires().length ? '<a class="hot" href="' + SITE + 'you.html#fire">' + fireline() + '</a>' : '') +
         '<button type="button" class="linkish" id="check">' + (goal ? 'Change where I’m going' : 'Choose a destination') + '</button>';
     }
-    box.innerHTML = '<img class="gami-img" src="' + SITE + 'animations/gami_t.png" alt="Gami" width="185" height="188"><div><h1>' + h + '</h1><p>' + p + '</p><div class="row">' + btn + '</div></div>';
+    box.innerHTML = '<img class="gami-img" src="' + SITE + 'assets/thumb.webp" alt="Gami, giving a thumbs up" width="474" height="290"><div><h1>' + h + '</h1><p>' + p + '</p><div class="row">' + btn + '</div></div>';
     UI.math(box);
     var c = document.getElementById('check'); if (c) c.onclick = function () { Store.isNew() ? check(0, []) : goals(); };
     var a = document.getElementById('alone'); if (a) a.onclick = function () { Store.begin(); refresh(); var n = document.querySelector('#now a'); if (n) n.focus({ preventScroll: true }); };

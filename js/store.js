@@ -1,7 +1,11 @@
 /* Everything the site remembers. It all lives in this browser.
    mathmap_progress  { topic: { status:'got'|'learning'|'want', note } }   (shared with the old site)
-   mwg_work          { 'topic/step/problem': { n: times done, t: when, f: 1 while the fire has it } }
+   mwg_work          { 'topic/step':    { n: times you said you had it, t: when },
+                       'topic/step/q3': { f: 1 while the fire has question 3 of that step, t: when, n: 1 once proved } }
+                     Older saves have 'topic/step/0' and /1 instead, from when a step was made of problems. They still count.
    mwg_route         { goal: topic, known: { topic: 1 }, asked: 1 once the welcome has been answered }
+   mwg_seen          { book: { page: 1 } }   the pages that have really been looked at (pages.js)
+   mwg_library       { book: { k: 1 if a favorite, f: place among them, s: shelf, o: place in the row, t: when }, '#shelf': { n: its new name, d: its new description } }   (library.js)
    mwg_grad          '1' while the Graduate stones are unfolded, '0' once folded away again */
 var Store = (function () {
   var DAY = 86400000, GAPS = [7, 30, 90];
@@ -31,72 +35,82 @@ var Store = (function () {
   function known(id) { return !!route().known[id]; }
   function done(id) { return learned(id) || known(id); }
   function ready(id) { return byId[id].needs.every(done); }
-  function key(id, s, x) { return id + '/' + s + '/' + x; }
-  function solved(id, s, x, w) { return !!((w || work())[key(id, s, x)] || {}).n; }
-  function stepDone(id, s, w) {
+  /* What is known about a step. The work of older saves counts when all the problems it had then were solved. */
+  function entry(id, s, w) {
     w = w || work();
-    return STEPS[id].steps[s].x.every(function (_, x) { return solved(id, s, x, w); });
+    var e = w[id + '/' + s]; if (e) return e;
+    var a = w[id + '/' + s + '/0'], b = STEPS[id].steps[s].was ? w[id + '/' + s + '/1'] : a;
+    return a && b && a.n && b.n ? { n: Math.min(a.n, b.n), t: Math.max(a.t, b.t) } : { n: 0, t: 0 };
   }
+  function stepDone(id, s, w) { return !!entry(id, s, w).n; }
   function stepsDone(id) {
     var w = work();
     return STEPS[id].steps.filter(function (_, s) { return stepDone(id, s, w); }).length;
   }
   function started(id) { return !done(id) && (stepsDone(id) > 0 || (progress()[id] || {}).status === 'learning'); }
-  /* The first step with something left to try. Steps where the fire holds all that is left come last. -1 is all done. */
+  /* The first step not done yet. Steps with a question in the fire come last. -1 is all done. */
   function nextStep(id) {
     var w = work(), n = STEPS[id].steps.length, held = -1;
     for (var s = 0; s < n; s++) if (!stepDone(id, s, w)) {
-      if (STEPS[id].steps[s].x.some(function (_, x) { return !solved(id, s, x, w) && !burning(id, s, x, w); })) return s;
+      if (!hot(id, s, w)) return s;
       if (held < 0) held = s;
     }
     return held;
   }
 
-  /* The fire takes questions nobody has proved yet, and lets go of one when it is solved. */
+  /* The fire takes questions nobody has proved yet, and lets go of one when it is proved. */
+  function key(id, s, x) { return id + '/' + s + '/q' + x; }
   function burning(id, s, x, w) { return !!((w || work())[key(id, s, x)] || {}).f; }
+  function hot(id, s, w) {
+    w = w || work(); var k = id + '/' + s + '/q';
+    return Object.keys(w).some(function (n) { return w[n].f && n.indexOf(k) === 0; });
+  }
   function feed(id, s, x) {
-    var w = work(), k = key(id, s, x);
-    w[k] = { n: Math.min(1, (w[k] || {}).n || 0), t: Date.now(), f: 1 };
+    var w = work(), e = entry(id, s, w);
+    w[key(id, s, x)] = { n: 0, t: Date.now(), f: 1 };
+    if (e.n) w[id + '/' + s] = { n: e.n, t: Date.now() };   /* a step that came back rests while its question burns */
     write('mwg_work', w);
     if (!done(id)) setStatus(id, 'learning');
   }
   function fires(id) {
-    var w = work();
-    return Object.keys(w).filter(function (k) { return w[k].f; }).map(function (k) { var p = k.split('/'); return { id: p[0], s: +p[1], x: +p[2], t: w[k].t }; })
-      .filter(function (f) { return (!id || f.id === id) && STEPS[f.id] && STEPS[f.id].steps[f.s] && STEPS[f.id].steps[f.s].x[f.x]; })
-      .sort(function (a, b) { return a.t - b.t; });
+    var w = work(), out = [];
+    Object.keys(w).forEach(function (k) {
+      var p = /^(\w+)\/(\d+)\/q(\d+)$/.exec(k);
+      if (!p || !w[k].f || (id && p[1] !== id) || !STEPS[p[1]] || !STEPS[p[1]].steps[p[2]]) return;
+      out.push({ id: p[1], s: +p[2], x: +p[3], t: w[k].t });
+    });
+    return out.sort(function (a, b) { return a.t - b.t; });
   }
+  function prove(id, s, x) { var w = work(); w[key(id, s, x)] = { n: 1, t: Date.now() }; write('mwg_work', w); }
   /* nothing left on this stone but what the fire holds */
-  function held(id) {
-    var s = nextStep(id), w = work();
-    return s >= 0 && STEPS[id].steps[s].x.every(function (_, x) { return solved(id, s, x, w) || burning(id, s, x, w); });
-  }
+  function held(id) { var s = nextStep(id); return s >= 0 && hot(id, s); }
 
-  /* Marking a problem. Returns true when that finished the whole topic. */
-  function solve(id, s, x) {
-    var was = learned(id), w = work(), k = key(id, s, x), e = w[k] || { n: 0 };
-    w[k] = { n: e.f ? 1 : e.n + 1, t: Date.now() };
+  /* "I got it" is said once for a whole step, and it puts out what burns there. Returns true when that finished the topic. */
+  function solveStep(id, s) {
+    var was = learned(id), w = work(), k = id + '/' + s;
+    w[k] = { n: entry(id, s, w).n + 1, t: Date.now() };
+    Object.keys(w).forEach(function (q) { if (w[q].f && q.indexOf(k + '/q') === 0) w[q] = { n: 1, t: Date.now() }; });
     write('mwg_work', w);
     var a = read('mathmap_activity'), d = today();
     a[d] = (a[d] || 0) + 1;
     write('mathmap_activity', a);
     if (nextStep(id) < 0) { setStatus(id, 'got'); return !was; }
-    else if (!was) setStatus(id, 'learning');
+    if (!was) setStatus(id, 'learning');
     return false;
   }
-  function unsolve(id, s, x) {
-    var was = learned(id), w = work(); w[key(id, s, x)] = { n: 0, t: Date.now() };
+  function unsolveStep(id, s) {
+    var was = learned(id), w = work(); w[id + '/' + s] = { n: 0, t: Date.now() };
     write('mwg_work', w);
     if (was) setStatus(id, 'learning');
   }
-  /* Problems worth another look: a week, a month, then three months later. */
+  /* Steps worth another look: a week, a month, then three months later. */
   function due() {
     var w = work(), now = Date.now(), out = [];
-    Object.keys(w).forEach(function (k) {
-      var e = w[k], p = k.split('/');
-      if (!e.n || e.f || e.n > GAPS.length || now - e.t < GAPS[e.n - 1] * DAY) return;
-      if (!STEPS[p[0]] || !STEPS[p[0]].steps[p[1]] || !STEPS[p[0]].steps[p[1]].x[p[2]]) return;
-      out.push({ id: p[0], s: +p[1], x: +p[2], t: e.t });
+    STONES.forEach(function (o) {
+      STEPS[o.id].steps.forEach(function (_, s) {
+        var e = entry(o.id, s, w);
+        if (e.n && e.n <= GAPS.length && now - e.t >= GAPS[e.n - 1] * DAY && !hot(o.id, s, w)) out.push({ id: o.id, s: s, n: e.n, t: e.t });
+      });
     });
     return out.sort(function (a, b) { return a.t - b.t; });
   }
@@ -149,14 +163,13 @@ var Store = (function () {
     if (e.status || e.note) p[id] = e; else delete p[id];
     write('mathmap_progress', p);
   }
-  function problemsDone() {
-    var w = work(); return Object.keys(w).filter(function (k) { return w[k].n; }).length;
-  }
+  /* steps done on these stones */
+  function count(list) { return (list || STONES).reduce(function (n, s) { return n + stepsDone(s.id); }, 0); }
 
   return { byId: byId, read: read, write: write, progress: progress, work: work, route: route, today: today,
     setStatus: setStatus, learned: learned, known: known, done: done, ready: ready, started: started,
-    solved: solved, stepDone: stepDone, stepsDone: stepsDone, nextStep: nextStep, solve: solve, unsolve: unsolve,
+    stepDone: stepDone, stepsDone: stepsDone, nextStep: nextStep, solveStep: solveStep, unsolveStep: unsolveStep, prove: prove, hot: hot,
     burning: burning, feed: feed, fires: fires, held: held, due: due, below: below, path: path, setKnown: setKnown, setGoal: setGoal, next: next, isNew: isNew, begin: begin,
     core: core, beyond: beyond, gradOpen: gradOpen, gradShown: gradShown, setGrad: setGrad, shown: shown, finished: finished,
-    note: note, problemsDone: problemsDone };
+    note: note, count: count };
 })();
